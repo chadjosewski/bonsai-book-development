@@ -1,5 +1,5 @@
 """MEC, step 5: the mechanical model coordinated with the construction issues of the other
-disciplines (V2-PLAN phase 6), answering MEC-04's part of the construction clash run:
+disciplines, answering MEC-04's part of the construction clash run:
 
 - The shops' supply ducts at x 4 and x 44 run at 3.00 m, as the one at x 24 already does under
   transfer beam B: the shops' sprinkler heads and branches (PLU-05) are above them.

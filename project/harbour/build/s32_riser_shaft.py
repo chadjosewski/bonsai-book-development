@@ -1,4 +1,4 @@
-"""ARC, step 32: a services shaft for the office risers (Chapter 75.1; decided by Chad, 2026-12-17).
+"""ARC, step 32: a services shaft for the office risers (Chapter 75.1).
 
 The mechanical engineer's construction issue found the office supply riser too small for every
 floor's air: it needs 1400 x 500 mm, the extract riser as much, and both ran inside the west core's

@@ -1,4 +1,4 @@
-"""Shared help for the construction-stage coordination steps (V2-PLAN phase 6): the boxes other
+"""Shared help for the construction-stage coordination steps: the boxes other
 models' elements occupy, and moving a small element to the nearest place clear of them.
 
 A coordination step reads the other disciplines' current issues, as a consultant reads them from

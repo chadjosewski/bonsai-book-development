@@ -13,6 +13,7 @@ Licence: GPL-3.0-or-later.
 """
 import sys
 
+import collections
 import ifcopenshell
 import ifcopenshell.api.root
 import ifcopenshell.util.element as E
@@ -62,7 +63,7 @@ for rel in rels[1:]:
 
 model.write(OUT)
 spatial = model.by_type("IfcSpatialElement")
-count = lambda c: len(model.by_type(c)) if model.schema != "IFC4" or c not in ("IfcFacility", "IfcFacilityPart") else 0
-print(f"{OUT}: {len(model.by_type('IfcElement'))} elements, {len(spatial)} spatial elements "
-      f"({count('IfcSite')} site, {count('IfcBuilding')} buildings, {count('IfcBuildingStorey')} storeys, "
-      f"{count('IfcFacility')} facility, {count('IfcFacilityPart')} areas)")
+# Exact classes, counted once each: by_type("IfcFacility") also counts the IfcBuilding, a subtype.
+classes = collections.Counter(e.is_a() for e in spatial)
+print(f"{OUT}: {len(model.by_type('IfcElement'))} elements, {len(spatial)} spatial elements: "
+      + ", ".join(f"{n} {c}" for c, n in sorted(classes.items(), key=lambda i: (-i[1], i[0]))))

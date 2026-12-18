@@ -1,5 +1,5 @@
 """ARC, step 29: the apartments' fit-out on levels 4 and 5 (BRIEF.md § 3), the start of the
-construction-stage model (V2-PLAN phase 6).
+construction-stage model.
 
 Up to step 28 each apartment is one space. Here each is divided into its rooms: IW-100 partitions
 on lines inside it, built up to the columns, the façade and the partitions already there, with a

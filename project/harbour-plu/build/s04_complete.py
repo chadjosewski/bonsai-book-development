@@ -1,4 +1,4 @@
-"""PLU, step 4: Haustechnik Süd's plumbing model, complete (BRIEF.md § 6; V2-PLAN phase 6).
+"""PLU, step 4: Haustechnik Süd's plumbing model, complete (BRIEF.md § 6).
 
 What the first three issues left out, set out from the architects' rooms and furniture in ARC-31:
 

@@ -1,4 +1,4 @@
-"""ELE, step 4: Elektroplan KA's construction-stage model (BRIEF.md § 6; V2-PLAN phase 6).
+"""ELE, step 4: Elektroplan KA's construction-stage model (BRIEF.md § 6).
 
 Everything the electrical design needs for construction, set out from the architects' rooms in
 ARC-31 (read from that file, as a consultant works from the architect's issue):

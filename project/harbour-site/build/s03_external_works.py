@@ -1,4 +1,4 @@
-"""SIT, step 3: the external works (BRIEF.md § 3, external works; V2-PLAN phase 6).
+"""SIT, step 3: the external works (BRIEF.md § 3, external works).
 
 The landscape architect's construction issue, in the site model beside the survey:
 

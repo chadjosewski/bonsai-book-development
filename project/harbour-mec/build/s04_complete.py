@@ -1,4 +1,4 @@
-"""MEC, step 4: Haustechnik Süd's mechanical model, complete (BRIEF.md § 6; V2-PLAN phase 6).
+"""MEC, step 4: Haustechnik Süd's mechanical model, complete (BRIEF.md § 6).
 
 What the first three issues left out, set out from the architects' rooms in ARC-31:
 

@@ -1,5 +1,5 @@
 """ELE, step 5: the electrical model coordinated with the construction issues of the other
-disciplines (V2-PLAN phase 6), answering ELE-03's part of the construction clash run:
+disciplines, answering ELE-03's part of the construction clash run:
 
 - The office light fittings are laid out again on the coordinated ceiling: two in each 4 m bay,
   1 m either side of the supply branches, in four rows clear of the ceiling panels, the diffusers
