@@ -17,6 +17,15 @@ Each book version has a [release](../../releases). In a release:
 
 The files are pinned to **Bonsai 0.9.0post1** on **Blender 5.2**. Open IFC files with *File › Open IFC Project* in Bonsai.
 
+## Check a download
+
+`MANIFEST.json` names the book build these files belong to (`book_build`, printed on the title page of each PDF volume) and gives every file's SHA-256. A release asset with the same name as a file here is the same file, byte for byte. To check one:
+
+- Windows (PowerShell): `Get-FileHash .\project\harbour\ARC-33-construction-issue.ifc -Algorithm SHA256`
+- macOS and Linux: `shasum -a 256 project/harbour/ARC-33-construction-issue.ifc`
+
+Compare the result with the file's entry in `MANIFEST.json`, and the release's `*-index.json` for a package. A matching name with a different checksum is a different file: say which build you have when you report a problem.
+
 ## Projects
 
 - **KMU office, Karlsruhe:** the small office and shop building of the Core tier.

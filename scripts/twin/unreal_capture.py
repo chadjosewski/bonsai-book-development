@@ -49,28 +49,82 @@ def camera_actor(name):
     return camera
 
 
+def decode_png(path):
+    """Read a PNG all the way through, as a decoder would: the signature, every chunk's CRC, IHDR first
+    and IEND last, and the image data inflated to exactly the size its header says. Returns
+    (width, height). Raises ValueError for a file that isn't a whole PNG, such as one still being
+    written: a header with the right size in it isn't an image."""
+    import struct
+    import zlib
+    data = open(path, "rb").read()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG")
+    position, chunks, idat = 8, [], []
+    while position < len(data):
+        if position + 8 > len(data):
+            raise ValueError("cut off inside a chunk header")
+        length, kind = struct.unpack(">I4s", data[position:position + 8])
+        body = data[position + 8:position + 8 + length]
+        crc = data[position + 8 + length:position + 12 + length]
+        if len(body) != length or len(crc) != 4:
+            raise ValueError(f"cut off inside {kind!r}")
+        if zlib.crc32(kind + body) != struct.unpack(">I", crc)[0]:
+            raise ValueError(f"bad CRC in {kind!r}")
+        chunks.append(kind)
+        if kind == b"IHDR":
+            width, height, depth, colour, _, _, interlace = struct.unpack(">IIBBBBB", body)
+        elif kind == b"IDAT":
+            idat.append(body)
+        position += 12 + length
+    if not chunks or chunks[0] != b"IHDR" or chunks[-1] != b"IEND" or not idat:
+        raise ValueError("missing IHDR, IDAT or IEND")
+    if interlace:
+        raise ValueError("interlaced: not what Unreal writes")
+    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[colour]
+    row = 1 + (width * channels * depth + 7) // 8
+    if len(zlib.decompress(b"".join(idat))) != row * height:
+        raise ValueError("image data doesn't match its size")
+    return width, height
+
+
 def verify(out, started):
-    """The screenshot is there, is a PNG, isn't empty and was written by this run."""
+    """The screenshot was written by this run, has stopped growing, and decodes completely as a
+    1920 x 1080 PNG. Returns (ok, reason)."""
+    import time
     try:
-        with open(out, "rb") as f:
-            head = f.read(24)
-        fresh = os.path.getmtime(out) >= started
-    except OSError:
-        return False
-    width, height = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
-    return head[:8] == b"\x89PNG\r\n\x1a\n" and fresh and (width, height) == (1920, 1080)
+        if os.path.getmtime(out) < started:
+            return False, "older than this run"
+        size = os.path.getsize(out)
+        time.sleep(0.5)
+        if os.path.getsize(out) != size:
+            return False, "still being written"
+        size_ = decode_png(out)
+    except OSError as error:
+        return False, str(error)
+    except (ValueError, KeyError, Exception) as error:   # zlib.error is an Exception too
+        return False, f"doesn't decode: {error}"
+    return (size_ == (1920, 1080)), f"{size_[0]} x {size_[1]}"
+
+
+def sha256(path):
+    import hashlib
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
 def finish():
-    """A manifest of what was asked for and what was made, beside the images, then quit."""
-    import hashlib
+    """A manifest of what was asked for and what was made, beside the images, then quit. Each image's
+    hash is of the bytes that were decoded; the stage, its state layer's moment and the views file
+    are recorded with their hashes, so the images can be tied to what they show."""
     rows = []
-    for name, out, ok in state["done"]:
-        digest = hashlib.sha256(open(out, "rb").read()).hexdigest() if ok else None
-        rows.append({"camera": name, "file": os.path.basename(out) if out else None, "ok": ok, "sha256": digest})
+    for name, out, ok, reason in state["done"]:
+        rows.append({"camera": name, "file": os.path.basename(out) if out else None, "ok": ok, "check": reason,
+                     "sha256": sha256(out) if ok else None})
     failed = [r["camera"] for r in rows if not r["ok"]]
-    manifest = {"stage": state["stage"], "state_time": os.environ.get("TWIN_TIME"), "engine": "Unreal Editor",
-                "complete": not failed, "views": rows}
+    asked = os.environ["TWIN_CAMERAS"].split(",")
+    complete = not failed and [r["camera"] for r in rows] == asked
+    manifest = {"stage": state["stage"], "stage_sha256": sha256(state["stage"]), "moment": state["moment"],
+                "views": os.environ["TWIN_VIEWS"], "views_sha256": sha256(os.environ["TWIN_VIEWS"]),
+                "engine": "Unreal Editor", "complete": complete, "images": rows}
     with open(os.path.join(state["out"], "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
     print(f"TWIN: {len(rows) - len(failed)} of {len(rows)} captured and checked"
@@ -86,14 +140,15 @@ def tick(delta):
         return
     if state["current"]:                 # a screenshot asked for: wait for its file, up to SHOT ticks
         name, out, asked = state["current"]
-        if verify(out, state["started"]):
-            print(f"TWIN: captured {name}: {out}", flush=True)
-            state["done"].append((name, out, True))
+        ok, reason = verify(out, state["started"]) if os.path.exists(out) else (False, "no file")
+        if ok:
+            print(f"TWIN: captured {name}: {out} ({reason}, decoded)", flush=True)
+            state["done"].append((name, out, True, reason))
         elif t - asked < SHOT:
             return
         else:
-            print(f"TWIN: FAILED {name}: no valid 1920 x 1080 PNG at {out} after {SHOT} ticks", flush=True)
-            state["done"].append((name, out, False))
+            print(f"TWIN: FAILED {name}: {out}: {reason} after {SHOT} ticks", flush=True)
+            state["done"].append((name, out, False, reason))
         state["current"] = None
     if not state["queue"]:
         finish()
@@ -102,7 +157,7 @@ def tick(delta):
     camera = camera_actor(name)
     if camera is None:
         print(f"TWIN: FAILED {name}: no such view in {os.environ['TWIN_VIEWS']}", flush=True)
-        state["done"].append((name, None, False))
+        state["done"].append((name, None, False, "no such view"))
         return
     out = os.path.join(state["out"], f"{name}.png")
     if os.path.exists(out):
@@ -111,13 +166,35 @@ def tick(delta):
     state["current"] = (name, out, t)
 
 
+REQUIRED = ("TWIN_STAGE", "TWIN_OUT", "TWIN_VIEWS", "TWIN_CAMERAS", "TWIN_TIME")
+
+
+def refuse(message):
+    print(f"TWIN: FAILED, nothing captured: {message}", flush=True)
+    unreal.SystemLibrary.quit_editor()
+
+
 def start():
+    import re
     import time
+    missing = [v for v in REQUIRED if not os.environ.get(v)]
+    if missing:
+        return refuse(f"set {', '.join(missing)}")
     state["started"] = time.time()
     stage_path = os.environ["TWIN_STAGE"].replace("\\", "/")
     state["stage"] = stage_path
+    # The state layer says which moment it holds (twin_state.py writes it): it must be the one asked for,
+    # or a noon stage would be captured and labelled 14:45.
+    found = re.search(r'"twin:moment" = "([^"]+)"', open(stage_path, encoding="utf-8").read())
+    state["moment"] = found[1] if found else None
+    if state["moment"] != os.environ["TWIN_TIME"]:
+        return refuse(f"the stage holds {state['moment'] or 'no moment'}, TWIN_TIME is {os.environ['TWIN_TIME']}")
     state["out"] = os.environ["TWIN_OUT"].replace("\\", "/")
+    if os.path.isdir(state["out"]) and os.listdir(state["out"]):
+        return refuse(f"{state['out']} isn't empty: give each run a new folder")
     state["queue"] = os.environ["TWIN_CAMERAS"].split(",")
+    if len(set(state["queue"])) != len(state["queue"]):
+        return refuse("a camera is named twice in TWIN_CAMERAS")
     state["views"] = json.load(open(os.environ["TWIN_VIEWS"], encoding="utf-8"))["views"]
     print(f"TWIN: stage {stage_path}, {len(state['queue'])} cameras", flush=True)
     unreal.EditorLevelLibrary.new_level("/Game/Twin")

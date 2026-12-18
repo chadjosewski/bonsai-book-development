@@ -1,0 +1,10 @@
+#!/bin/sh
+# Chapter 57's issue check, for a clone whose hooks live here (Chapter 90).
+# `git config core.hooksPath project/tools/hooks` makes Git look only in
+# this folder, so .git/hooks/pre-commit stops running: this file runs the
+# same hook, for the Rheinhafen Quarter's folder.
+# Skip once, knowingly: git commit --no-verify
+top=$(git rev-parse --show-toplevel) || exit 1
+ISSUE_ROOT=${ISSUE_ROOT:-project/harbour}
+export ISSUE_ROOT
+exec sh "$top/project/harbour/standard/pre-commit"

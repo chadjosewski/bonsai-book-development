@@ -1,6 +1,6 @@
 {
- "book_build": "3dd90de",
- "book_commit": "3dd90de56f2611d82ce0298964b75f9f3ae8aedc",
+ "book_build": "d20be9d",
+ "book_commit": "d20be9d3c0fc20c20f6679761f57ab7e88adbb77",
  "note": "Every file the book links to, as of this build of the book. Check a download with its SHA-256.",
  "files": [
   {
@@ -10,8 +10,8 @@
   },
   {
    "path": "ci/tools.yml",
-   "bytes": 3188,
-   "sha256": "d5e326304ab38ae591d970d2a5563e31149bd5b2b7d3d5a7a8585100c324ecbd"
+   "bytes": 4911,
+   "sha256": "1dd9be9039a978c96981cb787afe61d0495a40d9ad33eee717077059b66c6cf4"
   },
   {
    "path": "drawings/C01/MBR-ISO-construction-C01.pdf",
@@ -25,8 +25,8 @@
   },
   {
    "path": "drawings/C01/RHQ-A-construction-C01.pdf",
-   "bytes": 6514244,
-   "sha256": "00b0304123edaf986d12f7140ce49f32ffe4dccbe8e20f8d2172d65e2a5f3e6f"
+   "bytes": 6502163,
+   "sha256": "5e8545329aec26f1de035bb1e20546ee926ebb21c189603ffe0ccff19fe1fecd"
   },
   {
    "path": "drawings/C01/RHQ-E-construction-C01.pdf",
@@ -1340,8 +1340,8 @@
   },
   {
    "path": "project/gasplant/deliverables/check_isometrics.py",
-   "bytes": 3228,
-   "sha256": "6065d8fc29f4b4cbae2c58d6848a4a971ab0c50c48366cb4c61e3b60c95c76b4"
+   "bytes": 7170,
+   "sha256": "11aa739f026bfdac739644b506b075d214fe862a5b43e1c9b7fd49cd3028eb5c"
   },
   {
    "path": "project/gasplant/deliverables/check_lines_land.py",
@@ -1510,8 +1510,8 @@
   },
   {
    "path": "project/gasplant/twin/twin_state.py",
-   "bytes": 5645,
-   "sha256": "67c56e04e88b1b1f2c90f871ca7fc545dfb20bd04f85df0820195f5aba26897e"
+   "bytes": 7784,
+   "sha256": "ca04a6c4b2cfe80ee1b982c60761b8bea501f31171743071e4f264825120968b"
   },
   {
    "path": "project/gasplant/twin/unreal/BonsaiTwin.uproject",
@@ -1880,28 +1880,28 @@
   },
   {
    "path": "project/harbour-mec/MEC-05-coordinated.ifc",
-   "bytes": 872610,
-   "sha256": "3c6ada12a8b89059c877264d91fe951eea8c5a1d8889bef138a730d1e70dfcff"
+   "bytes": 872374,
+   "sha256": "5412dd03b7514e022c81bfd24ec97624b4271a3c61f2776945baf6f51008939f"
   },
   {
    "path": "project/harbour-mec/MEC-06-riser-shaft.ifc",
-   "bytes": 938087,
-   "sha256": "8130a368165494f796115b7e98945f0359267d036d272ee03af2595ce09ba145"
+   "bytes": 937851,
+   "sha256": "2cb069bc826bb99b8b5912a0059e81e15bbbc06051dea845367fe99e26985a4b"
   },
   {
    "path": "project/harbour-mec/MEC-07-drawings.ifc",
-   "bytes": 1021792,
-   "sha256": "a6b1e6857ebb2a41cf0e41636c50a0acbf33eb64ae5a7f4eb8786e2947be44e0"
+   "bytes": 1021556,
+   "sha256": "0fddc020113144f2db2334e7bd75b2ade73293278210172f20ff6e5118455790"
   },
   {
    "path": "project/harbour-mec/MEC-08-annotation.ifc",
-   "bytes": 1207099,
-   "sha256": "0228221df82c5380b2696786bb2bf375c17bad95d5b03bfadff0bd08724eaecc"
+   "bytes": 1206863,
+   "sha256": "3c14f6632d572ec78cd7bfa34e65e1c60f0ddcd78a992ef404a44a2469d66acc"
   },
   {
    "path": "project/harbour-mec/brick/RHQ-mechanical.ttl",
-   "bytes": 18645,
-   "sha256": "af77a88d2ce8c7c8ab94fef32dcc12293e9cd2ec19cfd9bc7bcce7c1849c4cbe"
+   "bytes": 18627,
+   "sha256": "acb368c2b250e63421056785f7f1317dd716b1a3304c1fccc9c505f475378290"
   },
   {
    "path": "project/harbour-mec/brick/RHQ-trend-2028-01-10.csv",
@@ -1935,8 +1935,8 @@
   },
   {
    "path": "project/harbour-mec/build/s05_coordinated.py",
-   "bytes": 10492,
-   "sha256": "d4cf318b03ae15533265c414191e0471efcaaaa12e986c6cdbd3d0e052b40a78"
+   "bytes": 11110,
+   "sha256": "f9ad8e34db749dd4e8e4d968f11ac707fcce5f19300b3b0a0ec35c766eae13b9"
   },
   {
    "path": "project/harbour-mec/build/s06_riser_shaft.py",
@@ -1955,18 +1955,18 @@
   },
   {
    "path": "project/harbour-mec/checks/airflow.py",
-   "bytes": 6629,
-   "sha256": "7c6ceaf15a0730f16cc51313805ddeb7001b3c17f7ed0ef54983fd9158ae43cb"
+   "bytes": 8705,
+   "sha256": "699d9f336d91f102a29dcb1e004b7dbba9690b512923fdac18d44010df4a62ef"
   },
   {
    "path": "project/harbour-mec/checks/apartments.py",
-   "bytes": 2642,
-   "sha256": "19736df1459809f3f574984913c0ba326827a3173245b822d102bccb0230c387"
+   "bytes": 6966,
+   "sha256": "3a26d2b99f40fd36775531d4c016a983a6706bf6c970199e65836b2529d5fe41"
   },
   {
    "path": "project/harbour-mec/checks/test_airflow.py",
-   "bytes": 4080,
-   "sha256": "8aec753e945c8bc30d1ff864ddf717fc3915f1c7b19149092e3ffbb7a7571e65"
+   "bytes": 6018,
+   "sha256": "7269e5f2dce97681df28316f04981d65fc77e473bf6847c1280972d9f3563a65"
   },
   {
    "path": "project/harbour-mec/drawings/assets/hts-a1.css",
@@ -2625,18 +2625,18 @@
   },
   {
    "path": "project/harbour/ARC-31-basement-and-hall.ifc",
-   "bytes": 3606038,
-   "sha256": "de77647f943617c002184e2cd04d35976cc6fe1e60fd1a47e9305094f3ad3eb8"
+   "bytes": 3606024,
+   "sha256": "94e53eb96a6432c86fc2d5f8be0e492534d1ae118f65ac436a3312e759538ea2"
   },
   {
    "path": "project/harbour/ARC-32-riser-shaft.ifc",
-   "bytes": 3635924,
-   "sha256": "f269fe26ae372785d06898c9d228c7f9eef61fec38882662dcb7a46826befac3"
+   "bytes": 3635910,
+   "sha256": "9d2f52ae7ef9c35c34ce0ada513128ad1e2d72fbe2de42ef521e3644dbbe3136"
   },
   {
    "path": "project/harbour/ARC-33-construction-issue.ifc",
-   "bytes": 3636128,
-   "sha256": "2e080a7bf4a2c120a1a43844305c376f2f3281af45fc90d285223f86cafaf91d"
+   "bytes": 3649911,
+   "sha256": "79c4c26ede207fed5e26f1bc8fe51edc9a80fcc628c7b85c80dc0e7b7ca90356"
   },
   {
    "path": "project/harbour/BRIEF.md",
@@ -2850,8 +2850,8 @@
   },
   {
    "path": "project/harbour/build/s24_schedules.py",
-   "bytes": 5896,
-   "sha256": "c5b3157e8289bea86bdd426b0ed61d1b8373fd8e1f1b18253ad18e85f5248be3"
+   "bytes": 6694,
+   "sha256": "c38f7da325446eff201eadad55868fcbb5f83d27b35a85deac89fc8228152f39"
   },
   {
    "path": "project/harbour/build/s25_linked.py",
@@ -2885,8 +2885,8 @@
   },
   {
    "path": "project/harbour/build/s31_basement_and_hall.py",
-   "bytes": 7444,
-   "sha256": "7723a11c3a6d018b7736ed1f3c8d5f159e6531f45e7f7edac853a60d8c930fa6"
+   "bytes": 9535,
+   "sha256": "21dd9522f2c2982e8a44a866a0ca203763ca08f73f48ca2166b3e7a2a6d5442b"
   },
   {
    "path": "project/harbour/build/s32_riser_shaft.py",
@@ -2895,8 +2895,8 @@
   },
   {
    "path": "project/harbour/build/s33_construction_issue.py",
-   "bytes": 2899,
-   "sha256": "28ff80e9c9e7fe7b1afecfc851915e7baff4b94f0355c2d7c0548abf752362bb"
+   "bytes": 9662,
+   "sha256": "fafda5d13e1debf4efd0eed39a92328a62b1c66d7ef2437eff8b4d7b6c9a1ede"
   },
   {
    "path": "project/harbour/cde/cde.py",
@@ -2912,6 +2912,11 @@
    "path": "project/harbour/cde/transmittal.py",
    "bytes": 3888,
    "sha256": "b2f66c982b81620bf23f82df3b7739edc94481e402b87674ea5758aa0eebd54a"
+  },
+  {
+   "path": "project/harbour/checks/federation_check.py",
+   "bytes": 3412,
+   "sha256": "6f9e62f0a2aef21a639086fb5de1b483357cad55c186d700c75823c81ee7eed1"
   },
   {
    "path": "project/harbour/checks/federation_figure.py",
@@ -2944,9 +2949,14 @@
    "sha256": "96fecf7fe727dbdeda4bb86375a884c152c626bd78685a353823299a1d32b0f0"
   },
   {
+   "path": "project/harbour/checks/marks_on_sheets.py",
+   "bytes": 4504,
+   "sha256": "220da4cd4cf2a600dce27d942aecdcb8c8461a3fb3429e3ff74e412d3cdcfb45"
+  },
+  {
    "path": "project/harbour/checks/room_schedule.py",
-   "bytes": 4028,
-   "sha256": "5166260929f8a7bb840bbc3f3cf19784e2f6d93be118ff8cdbfe4a21dcb43b30"
+   "bytes": 6322,
+   "sha256": "8817019a547bf17534909701db81565f6abaeebc74a38981cad8f11f1afd1a53"
   },
   {
    "path": "project/harbour/clash/RHQ-clash-sets.json",
@@ -3186,7 +3196,7 @@
   {
    "path": "project/harbour/layouts/A-100 - B1 PLAN.svg",
    "bytes": 692,
-   "sha256": "937cd4c7b9ac5fdbd676b2012b45f76af09412051d985b0140cec695c97fa74a"
+   "sha256": "ea810481137425fe8ffffaa006e453b9aff26ebc27304c15c9f80ccf1afaa801"
   },
   {
    "path": "project/harbour/layouts/A-101 - GROUND FLOOR PLAN.svg",
@@ -3286,7 +3296,7 @@
   {
    "path": "project/harbour/layouts/A-601 - SCHEDULES.svg",
    "bytes": 965,
-   "sha256": "76846b1cffff4d19e78eca0e6bb5b7f3d0ec7535a896f58fab68fbb7b0b63e10"
+   "sha256": "17068cfeb825c4e227a0c55c0e559e0d2e305c0bbdb6c74029dcd90d4d947517"
   },
   {
    "path": "project/harbour/layouts/assets/view-title.svg",
@@ -3435,8 +3445,8 @@
   },
   {
    "path": "project/harbour/schedules/room-schedule.ods",
-   "bytes": 3487,
-   "sha256": "4e6f81f49e203161348eb437fd562d95a54c78de48f1e1d2b142d5bdd6704b9c"
+   "bytes": 3545,
+   "sha256": "e6bb3e689f830aaa09e0fd7bf9486590bca8e954d13fdfd565cbc9be3a9f1357"
   },
   {
    "path": "project/harbour/schedules/room_sheet.py",
@@ -3480,8 +3490,8 @@
   },
   {
    "path": "project/harbour/standard/pre-commit",
-   "bytes": 3103,
-   "sha256": "c457c22ad0c38a72e4febf4b35ba233c86dbac4f20a18386b995dde85e08beea"
+   "bytes": 3998,
+   "sha256": "39a53fd0cb5a4e0cb8cbec4910f5b707e569cca6d65eff401c1ba3df9cd59401"
   },
   {
    "path": "project/harbour/standard/psets/KMU-psets.ifc",
@@ -3497,6 +3507,11 @@
    "path": "project/harbour/standard/recipes/tests/test_recipes.py",
    "bytes": 2460,
    "sha256": "6c0c22377ccc054c04dd7188aade03f32a53857d794fec3b962f09e747007396"
+  },
+  {
+   "path": "project/harbour/standard/test_pre_commit.sh",
+   "bytes": 3075,
+   "sha256": "8e6db590175ff2f2e01c46db7709b0ecbf095d9a7d490000352c0b2dfa3741d7"
   },
   {
    "path": "project/harbour/standard/training/check_exercise.py",
@@ -3760,8 +3775,13 @@
   },
   {
    "path": "project/kmu/disciplines/kmu-mep.ifc",
-   "bytes": 20384,
-   "sha256": "87358f67f422665b53f93f1f37e410d50838dd918a930621e7bcd739e1c98b35"
+   "bytes": 20017,
+   "sha256": "0ae57c2d72d6f80d19b1ee95653bcba1f011b9a4f607884cbc063509d1bce6e7"
+  },
+  {
+   "path": "project/kmu/disciplines/match_architecture_ids.py",
+   "bytes": 1668,
+   "sha256": "3e8d9461eb5af072357fe3c5ccbb2ff72584db0b0581823cf5bd7ece08b1ce88"
   },
   {
    "path": "project/kmu/drawings/assets/kmu.css",
@@ -3910,13 +3930,23 @@
   },
   {
    "path": "project/kmu/validation/42-validation-exercise.ifc",
-   "bytes": 296334,
-   "sha256": "735376f45d5c205137b0c8fd3f35e385a354b63e75e57b7b981ab19e2279bf8b"
+   "bytes": 239051,
+   "sha256": "24f61045c01812374ec6279ed0dfec1c19b09af3b2fbf27fab8b6e84a4adc5ae"
   },
   {
    "path": "project/kmu/validation/make_exercise.py",
    "bytes": 1764,
    "sha256": "5537602c96aa29f71acc8078fe9c9d39a00e880f475ec2317493f2cdae77cbbf"
+  },
+  {
+   "path": "project/kmu/validation/routes-log.txt",
+   "bytes": 711,
+   "sha256": "c6492b4b1a6ab72a0e956393618ab8581dc0781dbe8847e931b7dd764e2570a8"
+  },
+  {
+   "path": "project/kmu/validation/run_both_routes.py",
+   "bytes": 3744,
+   "sha256": "cd852c2505dbcd51409bc6611190dc06dc82c68c23d54b73f9e66b0bad99023a"
   },
   {
    "path": "project/tools/corner_curtain_wall/__init__.py",
@@ -3930,8 +3960,8 @@
   },
   {
    "path": "project/tools/corner_curtain_wall/bridge.py",
-   "bytes": 4033,
-   "sha256": "efa5c302c5b81afda02fef74816637704889aef740225322359593c342c812b6"
+   "bytes": 7439,
+   "sha256": "25d5be52b5a79d3f409303b6c08f8bfd77dc45fd192edbfa7390614c8c2c8113"
   },
   {
    "path": "project/tools/corner_curtain_wall/commands.py",
@@ -3969,6 +3999,11 @@
    "sha256": "5f6d764dac0b21be64d13cc5f79815c6cc7969828a670ebc5b6320b732143916"
   },
   {
+   "path": "project/tools/corner_curtain_wall/tests/test_bridge.py",
+   "bytes": 2859,
+   "sha256": "62ebac8b8a9c668313bba56f69bc5e4d4dc6dcf05a2285d253930f3eede54ee2"
+  },
+  {
    "path": "project/tools/corner_curtain_wall/tests/test_core.py",
    "bytes": 6390,
    "sha256": "db1ae1b0c609e856aa5c520a6b8addef8b475489b246f66be442745f645e495c"
@@ -3987,6 +4022,11 @@
    "path": "project/tools/corner_curtain_wall/ui.py",
    "bytes": 1658,
    "sha256": "5b41dfb5f51be0129f2aa26a1111904690ea1ac32aadad867bcf09949721bc44"
+  },
+  {
+   "path": "project/tools/hooks/pre-commit",
+   "bytes": 488,
+   "sha256": "775a428dcf845da11d998c0cf80292e770be8bca617b953f68467c85bd2b695a"
   },
   {
    "path": "project/tools/hooks/pre-push",
@@ -4340,8 +4380,8 @@
   },
   {
    "path": "scripts/check_checkpoints.py",
-   "bytes": 6960,
-   "sha256": "4ec839c1855ccbd072211d18eda487a872dd76b13bcfc57fbd22875c0ce591a7"
+   "bytes": 9291,
+   "sha256": "e900200999debff012f8326f8c9b48a0d45a28673f2418506a8d46ed996eeae5"
   },
   {
    "path": "scripts/drawings/create_set.py",
@@ -4369,14 +4409,19 @@
    "sha256": "5ef52248dcaf0c993634c7a47d98a38674ae692d636beacf3d4cb42d53ab218b"
   },
   {
+   "path": "scripts/twin/capture-1445.bat",
+   "bytes": 610,
+   "sha256": "1db5efea2c60d36487211cdc03798d111666ce955da1369ebcc129030314c59a"
+  },
+  {
    "path": "scripts/twin/omniverse_capture.py",
    "bytes": 2724,
    "sha256": "3506a36689cebac262ac024db21101156e0bb286b3aec8c3bbf1a8a1e9be4301"
   },
   {
    "path": "scripts/twin/unreal_capture.py",
-   "bytes": 8693,
-   "sha256": "8142db0c7676fa312220366a6e51c7d1a2eabc8f04d66da280a1b2b440278876"
+   "bytes": 12502,
+   "sha256": "b27455c033dd662965d21c845809481d17b5d2b51a939e4b83ee5ea7accf6ef3"
   },
   {
    "path": "scripts/twin/usd_export.py",

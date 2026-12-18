@@ -76,6 +76,41 @@ EXPECT = {
 KNOWN = {}
 EXERCISES = {"validation/42-validation-exercise.ifc": (0, 25)}
 
+# Files that must share one lineage: the exercise, its control and its answer, and the services
+# model merged with them (Chapter 67.1). The exercise is opened from project/kmu (the chapter
+# says to copy it there), so its links are resolved from there.
+LINEAGE = ["42-render.ifc", "validation/42-validation-exercise.ifc", "58-validated.ifc"]
+SERVICES = "disciplines/kmu-mep.ifc"
+OPENED_FROM = {"validation/42-validation-exercise.ifc": "."}
+SPATIAL = ("IfcProject", "IfcSite", "IfcBuilding", "IfcBuildingStorey")
+
+
+def spatial_ids(model):
+    return {(e.is_a(), e.Name): e.GlobalId for c in SPATIAL for e in model.by_type(c)}
+
+
+def lineage_problems():
+    """The exercise, control and answer share their spatial GlobalIds and door D01's; the services
+    model shares the architect's spatial GlobalIds; every IFC the files link resolves."""
+    problems = []
+    models = {name: ifcopenshell.open(str(PROJECT / name)) for name in LINEAGE + [SERVICES]}
+    reference = spatial_ids(models[LINEAGE[0]])
+    door = {name: [d.GlobalId for d in models[name].by_type("IfcDoor") if d.Name == "D01"] for name in LINEAGE}
+    for name in LINEAGE[1:]:
+        if spatial_ids(models[name]) != reference:
+            problems.append(f"{name}: spatial GlobalIds differ from {LINEAGE[0]}")
+        if door[name] != door[LINEAGE[0]] or len(door[name]) != 1:
+            problems.append(f"{name}: door D01 {door[name]}, {LINEAGE[0]} has {door[LINEAGE[0]]}")
+    shared = {k: v for k, v in spatial_ids(models[SERVICES]).items() if reference.get(k) == v}
+    if len(shared) != len(spatial_ids(models[SERVICES])):
+        problems.append(f"{SERVICES}: shares {len(shared)} of its spatial GlobalIds with {LINEAGE[0]}")
+    for name in LINEAGE:
+        base = PROJECT / OPENED_FROM.get(name, str(pathlib.Path(name).parent))
+        for ref in models[name].by_type("IfcDocumentReference"):
+            if ref.Location and ref.Location.lower().endswith(".ifc") and not (base / ref.Location).exists():
+                problems.append(f"{name}: links {ref.Location}, not found from {base.relative_to(PROJECT)}")
+    return problems
+
 
 def layout_problems(model):
     """Every sheet's layout SVG must exist in project/kmu/ and name the drawings, references and
@@ -132,6 +167,9 @@ def main():
             ok = len(logger.statements) == expected
             print(f"{'ok' if ok else 'FAIL':5}  {name:<28} {len(logger.statements)} issue(s), {expected} planted")
             failures += not ok
+        problems = lineage_problems()
+        print(f"{'FAIL' if problems else 'ok':5}  {'lineage of 42, exercise, 58':<28} {'; '.join(problems) or 'one set of GlobalIds, links resolve'}")
+        failures += bool(problems)
     print(f"\n{failures} checkpoint(s) failed")
     sys.exit(1 if failures else 0)
 

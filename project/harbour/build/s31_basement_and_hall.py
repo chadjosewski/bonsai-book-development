@@ -16,15 +16,28 @@ Both numberings fall outside the design-stage IDS's pattern, two digits, a dot a
 which was written before anyone numbered a basement or a second building. The construction-stage
 IDS (ids/RHQ-EIR-construction.ids) widens it, as proposed to the client.
 
+The B1 plan's view is refitted to the whole basement. It was set up at step 18 on Building A's
+footprint, like the floors above, and stopped at y = 26.4 m: the basement runs to 32 m, and the
+electrical room, its door and nine bays are in that north strip. Its reference annotations are
+made again for the new view, and sheet A-100's layout is written again at the new size.
+
 Licence: GPL-3.0-or-later.
 """
 import ifcopenshell.api.classification
+import ifcopenshell.api.geometry
 import ifcopenshell.api.root
 import shapely
 from shapely.geometry import box
 
+import pathlib
+import sys
+
 import definitions as D
 import kit
+import layouts
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "build"))
+import drawings  # noqa: E402
 import s07_interiors as interiors
 import s16_areas
 
@@ -51,6 +64,31 @@ def _space(model, container, spec, name, long_name, area, height, predefined="SP
     space = interiors._space(model, container, spec, name, long_name, area, height)
     space.PredefinedType = predefined
     return space
+
+
+B1_VIEW = (24.0, 15.0), (64.0, 40.0)    # centre and size: y -5 to 35, the 0-32 m basement and the grid bubbles at -2
+REFERENCES = ("GRID", "SECTION", "ELEVATION")
+
+
+def refit_b1_plan(model):
+    """Refit the B1 plan's view to the basement: move and resize its camera, make its reference
+    annotations again for the new bounds, and write sheet A-100's layout at the new size."""
+    camera = drawings.camera(model, "A B1 PLAN")
+    (x, y), (width, height) = B1_VIEW
+    block = camera.Representation.Representations[0].Items[0].TreeRootExpression
+    block.XLength, block.YLength = width, height
+    block.Position.Location.Coordinates = (-width / 2, -height / 2, block.Position.Location.Coordinates[2])
+    matrix = drawings._matrix(camera)
+    matrix[0, 3], matrix[1, 3] = x, y
+    ifcopenshell.api.geometry.edit_object_placement(model, product=camera, matrix=matrix, is_si=True)
+    group = drawings.drawing_group(camera)
+    for element in list(group.IsGroupedBy[0].RelatedObjects):
+        if element.is_a("IfcAnnotation") and element.ObjectType in REFERENCES:
+            ifcopenshell.api.root.remove_product(model, product=element)
+    drawings.sync_references(model, camera)
+    sheet = next(d for d in model.by_type("IfcDocumentInformation") if d.Scope == "SHEET" and d.Identification == "A-100")
+    reference = next(r for r in sheet.HasDocumentReferences if r.Location == f"drawings/{camera.Name}.svg")
+    layouts.write(sheet, "KMU-A1", "A1", [("DRAWING", reference, camera, 100.0, 60.0)])
 
 
 def build(model):
@@ -123,4 +161,5 @@ def build(model):
     import s29_fitout
     s29_fitout._mark_new_doors(model)
     print(f"  {s29_fitout._tag_new_doors(model)} new doors tagged on the plans")
+    refit_b1_plan(model)
     return model

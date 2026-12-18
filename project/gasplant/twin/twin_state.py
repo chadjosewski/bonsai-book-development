@@ -14,17 +14,28 @@ Green is inside the normal band, amber outside it, red beyond the alarm limits.
 Open OUT.usda in Omniverse or Unreal: the model, as issued, with the moment's state over it. Another
 moment is another small layer over the same model.
 
+It stops, and writes nothing, if the replay can't be trusted: no row for the moment or two of them,
+a configured tag with no instrument in the model or two instruments with the same tag, no column or
+no reading for a tag, a reading that isn't a finite number, or an instrument whose line or vessel
+has nothing in the model to colour. With --unknown it carries on instead, for a monitoring exercise:
+such an instrument gets the status "unknown", a grey material, and the reason, never a colour that
+claims a state.
+
 Licence: GPL-3.0-or-later.
 """
 import csv
 import json
+import math
 import sys
 
 from pxr import Gf, Sdf, Usd, UsdShade
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+UNKNOWN = "--unknown" in args
+args = [a for a in args if a != "--unknown"]
 MODEL, READINGS, SENSORS, MOMENT, OUT = args[:5]
-COLOURS = {"normal": (0.15, 0.65, 0.25), "warning": (0.95, 0.62, 0.05), "alarm": (0.85, 0.08, 0.06)}
+COLOURS = {"normal": (0.15, 0.65, 0.25), "warning": (0.95, 0.62, 0.05), "alarm": (0.85, 0.08, 0.06),
+           "unknown": (0.5, 0.5, 0.5)}
 
 
 def status(value, sensor):
@@ -36,7 +47,11 @@ def status(value, sensor):
 
 
 sensors = json.load(open(SENSORS, encoding="utf-8"))
-row = next(r for r in csv.DictReader(open(READINGS, encoding="utf-8")) if r["time"] == MOMENT)
+rows = [r for r in csv.DictReader(open(READINGS, encoding="utf-8")) if r["time"] == MOMENT]
+if len(rows) != 1:
+    sys.exit(f"{READINGS}: {len(rows)} rows for {MOMENT}, expected 1: stopped, nothing written")
+row = rows[0]
+problems = []
 
 model = Usd.Stage.Open(MODEL)
 by_tag, by_line, instruments = {}, {}, {}
@@ -48,7 +63,8 @@ for prim in model.Traverse():
     cls = prim.GetAttribute("ifc:class")
     cls = cls.Get() if cls and cls.IsValid() else None
     if cls == "IfcSensor" and tag:
-        instruments[tag] = prim
+        if tag in instruments:
+            problems.append(f"{tag}: two instruments in the model have this tag")
         name = prim.GetAttribute("ifc:name").Get() or ""
         if " on " in name and not line:
             line = name.split(" on ")[1]
@@ -61,6 +77,33 @@ for prim in model.Traverse():
         by_tag.setdefault(tag, []).append(prim)
     if line and cls != "IfcSensor":
         by_line.setdefault(line, []).append(prim)
+
+# Check every configured instrument before writing anything.
+checked = {}
+for tag, sensor in sensors.items():
+    reason = None
+    if tag not in instruments:
+        reason = "no instrument with this tag in the model"
+    elif tag not in row or (row[tag] or "").strip() == "":
+        reason = f"no reading at {MOMENT}"
+    else:
+        try:
+            value = float(row[tag])
+        except ValueError:
+            value = math.nan
+        if not math.isfinite(value):
+            reason = f"reading {row[tag]!r} isn't a finite number"
+    if reason is None:
+        _, line, vessel = instruments[tag]
+        if not (by_line.get(line) if line else by_tag.get(vessel)):
+            reason = f"nothing in the model on {line or vessel}"
+    checked[tag] = reason
+    if reason:
+        problems.append(f"{tag}: {reason}")
+if problems and not UNKNOWN:
+    for problem in problems:
+        print(f"FAIL  {problem}")
+    sys.exit(f"{len(problems)} problem(s): stopped, nothing written (--unknown to show them as unknown)")
 
 stage = Usd.Stage.CreateNew(OUT)
 stage.GetRootLayer().subLayerPaths.append(MODEL)
@@ -84,15 +127,18 @@ for name, colour in COLOURS.items():
 
 summary = []
 worst = {}
-SEVERITY = {"normal": 0, "warning": 1, "alarm": 2}
+SEVERITY = {"normal": 0, "unknown": 1, "warning": 2, "alarm": 3}
 for tag, sensor in sensors.items():
-    if tag not in instruments or tag not in row:
-        continue
+    if tag not in instruments:
+        continue                         # only with --unknown: there's no prim to mark
     prim, line, vessel = instruments[tag]
-    value = float(row[tag])
-    state = status(value, sensor)
+    reason = checked[tag]
+    value = math.nan if reason else float(row[tag])
+    state = "unknown" if reason else status(value, sensor)
     over = stage.OverridePrim(prim.GetPath())
     over.CreateAttribute("twin:value", Sdf.ValueTypeNames.Double, custom=True).Set(value)
+    if reason:
+        over.CreateAttribute("twin:reason", Sdf.ValueTypeNames.String, custom=True).Set(reason)
     over.CreateAttribute("twin:unit", Sdf.ValueTypeNames.String, custom=True).Set(sensor["unit"])
     over.CreateAttribute("twin:status", Sdf.ValueTypeNames.String, custom=True).Set(state)
     over.CreateAttribute("twin:measures", Sdf.ValueTypeNames.String, custom=True).Set(sensor["measures"])

@@ -6,14 +6,20 @@
 # (issue-checks.json), the IDS files and the checker they use: not
 # the files on disk, which may have changed since `git add`.
 #
-# Repository layout it expects:
-#   issue/            issued models, *.ifc, in subfolders too
+# Layout it expects, in the project's folder:
+#   issue/            issued models, *.ifc, in subfolders too, and
+#                     nothing else: any other file name is refused
 #   issue-checks.json the project's policy
 #   ids/              the IDS files the policy names
 #   standard/check_issue.py
+# The project's folder is the repository's top, or the folder named
+# by ISSUE_ROOT (for example project/harbour in the book's example
+# files).
 #
 # Install: copy to .git/hooks/pre-commit. On macOS and Linux, also
 # run: chmod +x .git/hooks/pre-commit
+# If the clone sets core.hooksPath (Chapter 90), Git no longer looks
+# in .git/hooks: put this hook in that folder instead.
 # It runs `python`; set PYTHON to use another interpreter.
 # File names with a line break in them aren't supported.
 #
@@ -22,36 +28,50 @@
 
 set -u
 PYTHON=${PYTHON:-python}
+root=${ISSUE_ROOT:-.}
+case "$root" in .|./) P= ;; */) P=$root ;; *) P=$root/ ;; esac
 snapshot=$(mktemp -d) || exit 1
 trap 'rm -rf "$snapshot"' EXIT
 trap 'exit 1' INT TERM
 changed="$snapshot/.changed"
 
 # The policy must be staged: without it nothing can be checked.
-if ! git ls-files --error-unmatch issue-checks.json >/dev/null 2>&1
+if ! git ls-files --error-unmatch "${P}issue-checks.json" >/dev/null 2>&1
 then
-    echo "issue-checks.json isn't in the repository: no policy."
+    echo "${P}issue-checks.json isn't in the repository: no policy."
+    exit 1
+fi
+
+# Only models belong in issue/, named *.ifc in lower case, as the
+# office's naming check requires. Refuse anything else staged there
+# (other.IFC, notes.txt), rather than let it pass unchecked.
+odd=$(git diff --cached --name-only --diff-filter=ACMR -- "${P}issue" |
+      grep -v '\.ifc$')
+if [ -n "$odd" ]
+then
+    echo "Not a model name (*.ifc) in ${P}issue/:"
+    echo "$odd"
     exit 1
 fi
 
 # Which models: the issued models staged in this commit. If the
 # policy, an IDS file or the checker changed, every issued model.
 rules_changed=$(git diff --cached --name-only --diff-filter=ACMRD \
-    -- issue-checks.json ids standard/check_issue.py)
+    -- "${P}issue-checks.json" "${P}ids" "${P}standard/check_issue.py")
 if [ -n "$rules_changed" ]
 then
-    git ls-files -z -- 'issue/*.ifc' > "$changed" || exit 1
+    git ls-files -z -- "${P}issue/*.ifc" > "$changed" || exit 1
 else
     git diff --cached --name-only -z --diff-filter=ACMR \
-        -- 'issue/*.ifc' > "$changed" || exit 1
+        -- "${P}issue/*.ifc" > "$changed" || exit 1
 fi
 
 # Copy the staged files into the snapshot: the models, the policy,
 # the IDS files and the checker.
 if ! { tr '\0' '\n' < "$changed"
-       echo issue-checks.json
-       echo standard/check_issue.py
-       git ls-files -- ids; } |
+       echo "${P}issue-checks.json"
+       echo "${P}standard/check_issue.py"
+       git ls-files -- "${P}ids"; } |
      git checkout-index --prefix="$snapshot/" --stdin
 then
     echo "Couldn't copy the staged files to check them."
@@ -71,8 +91,8 @@ do
         status=1
         continue
     fi
-    if ! "$PYTHON" "$snapshot/standard/check_issue.py" \
-        "$snapshot/$model" --config "$snapshot/issue-checks.json"
+    if ! "$PYTHON" "$snapshot/${P}standard/check_issue.py" \
+        "$snapshot/$model" --config "$snapshot/${P}issue-checks.json"
     then
         echo "$model fails the office's checks."
         status=1
@@ -91,7 +111,7 @@ fi
 # Removing an issued model is a decision, not an accident: commit
 # it with --no-verify, and say why in the message.
 if git diff --cached --name-only --diff-filter=D \
-    -- 'issue/*.ifc' | grep -q .
+    -- "${P}issue" | grep -q .
 then
     echo "An issued model is being deleted."
     echo "If that's intended, commit with --no-verify."

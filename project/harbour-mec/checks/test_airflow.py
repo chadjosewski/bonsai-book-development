@@ -5,6 +5,7 @@ Licence: GPL-3.0-or-later.
 """
 import ifcopenshell
 import ifcopenshell.api
+import ifcopenshell.util.element
 import ifcopenshell.util.system as S
 
 import airflow
@@ -102,6 +103,53 @@ def test_unknown_size_stops():
 def test_beyond_the_catalogue_is_reported():
     model, terminal, duct, riser, _ = network()
     assert airflow.suggest(duct, 100.0) is None      # 360,000 m³/h: no standard width fits
+
+
+def type_pset(model, element, **values):
+    kind = ifcopenshell.util.element.get_type(element)
+    pset = ifcopenshell.api.run("pset.add_pset", model, product=kind, name="Pset_DuctSegmentTypeCommon")
+    ifcopenshell.api.run("pset.edit_pset", model, pset=pset, properties=values)
+
+
+def test_generic_name_uses_properties_height():
+    # 800 x 300 at 1.5 m³/s and 5 m/s needs 0.3 m²: at 300 deep, 1000 wide. Never a new depth.
+    model, terminal, duct, riser, _ = network(duct_type="Main duct")
+    type_pset(model, duct, NominalDiameterOrWidth=0.8, NominalHeight=0.3)
+    assert airflow.label(airflow.dimensions(duct)) == "800x300"
+    assert airflow.suggest(duct, 1.5) == ("rect", 1.0, 0.3)
+
+
+def test_matching_name_and_properties():
+    model, terminal, duct, riser, _ = network(duct_type="SD-RECT-800x300")
+    type_pset(model, duct, NominalDiameterOrWidth=0.8, NominalHeight=0.3)
+    assert airflow.suggest(duct, 1.5) == ("rect", 1.0, 0.3)
+
+
+def test_stale_name_stops():
+    model, terminal, duct, riser, _ = network(duct_type="SD-RECT-800x600")
+    type_pset(model, duct, NominalDiameterOrWidth=0.8, NominalHeight=0.3)
+    try:
+        airflow.section(duct)
+    except airflow.CheckError as error:
+        assert "which is it" in str(error)
+        return
+    raise AssertionError("no error for a name that contradicts the properties")
+
+
+def test_no_type_name_stops():
+    model, terminal, duct, riser, _ = network(duct_type=None)
+    try:
+        airflow.section(duct)
+    except airflow.CheckError:
+        return
+    raise AssertionError("no error for a duct with no size")
+
+
+def test_round_duct_gets_a_diameter():
+    model, terminal, duct, riser, _ = network(duct_type="SD-RD-160")
+    assert airflow.label(airflow.dimensions(duct)) == "Ø160"
+    # 0.2 m³/s at 5 m/s needs 0.04 m²: Ø250 (0.049 m²) is the smallest in the series
+    assert airflow.suggest(duct, 0.2) == ("round", 0.25)
 
 
 if __name__ == "__main__":

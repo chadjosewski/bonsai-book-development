@@ -162,19 +162,26 @@ def build(model):
                         matrix[1, 3] = end_y
                         ifcopenshell.api.geometry.edit_object_placement(model, product=port, matrix=matrix, is_si=True)
 
-    # 6. Each apartment's supply and extract balance: the smaller side rises to the larger.
-    sides = defaultdict(lambda: ([], []))
+    # 6. Each apartment's four flows balance: the supply valves and the extract valves, the smaller
+    #    side raised to the larger, and the intake and exhaust louvres set to that same flow, so
+    #    the air drawn in and thrown out matches the air the rooms get and give.
+    sides = defaultdict(lambda: ([], [], [], []))
     for terminal in model.by_type("IfcAirTerminal"):
         room = re.match(r"(0[45])\.(\d)\d supply valve", terminal.Name)
         flat = re.match(r"(0[45])\.0(\d) (bathroom|kitchen) extract valve", terminal.Name)
+        louvre = re.match(r"(0[45]\.0\d) (intake|exhaust) louvre", terminal.Name)
         if room:
             sides[f"{room[1]}.0{room[2]}"][0].append(terminal)
         elif flat:
             sides[f"{flat[1]}.0{flat[2]}"][1].append(terminal)
-    for supplies, extracts in sides.values():
-        flow = lambda ts: sum(U.get_pset(t, "Pset_AirTerminalOccurrence", "AirFlowRate") for t in ts)
+        elif louvre:
+            sides[louvre[1]][2 if louvre[2] == "intake" else 3].append(terminal)
+    flow = lambda ts: sum(U.get_pset(t, "Pset_AirTerminalOccurrence", "AirFlowRate") for t in ts)
+    for apartment, (supplies, extracts, intakes, exhausts) in sides.items():
+        if not (supplies and extracts and len(intakes) == 1 and len(exhausts) == 1):
+            raise ValueError(f"{apartment}: expected supply and extract valves and one louvre of each kind")
         target = max(flow(supplies), flow(extracts))
-        for side in (supplies, extracts):
+        for side in (supplies, extracts, intakes, exhausts):
             factor = target / flow(side)
             for terminal in side:
                 pset = U.get_pset(terminal, "Pset_AirTerminalOccurrence")

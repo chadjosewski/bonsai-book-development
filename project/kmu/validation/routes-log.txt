@@ -1,0 +1,6 @@
+exercise: 25 issues
+route 1, repaired: 24 representations purged, 0 issues
+route 1, 58-mine.ifc merged: 6 issues {'IfcApplication': 2, 'IfcBuildingStorey': 2, 'IfcSite': 1, 'IfcBuilding': 1}, 249 KB, 4233 entities
+route 1, 58-mine.ifc optimised: 7 issues {'IfcBuilding': 1, 'IfcBuildingStorey': 2, 'IfcSite': 1, 'IfcMaterial': 1, 'IfcShapeRepresentation: rule': 2}, 155 KB, 2226 entities
+route 2, 58-validated.ifc merged: 6 issues {'IfcApplication': 2, 'IfcBuildingStorey': 2, 'IfcSite': 1, 'IfcBuilding': 1}, 249 KB, 4234 entities
+route 2, 58-validated.ifc optimised: 7 issues {'IfcBuilding': 1, 'IfcBuildingStorey': 2, 'IfcSite': 1, 'IfcMaterial': 1, 'IfcShapeRepresentation: rule': 2}, 155 KB, 2227 entities

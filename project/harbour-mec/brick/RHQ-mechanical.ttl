@@ -472,6 +472,6 @@ rhq:Level_3_offices a brick:HVAC_Zone ;
     brick:hasPoint rhq:Level3_ZAT .
 
 rhq:ifc_project_MEC-03 a ref:ifcProject ;
-    ref:ifcFileLocation "file://./harbour-mec/MEC-03-handover.ifc" ;
+    ref:ifcFileLocation "../MEC-03-handover.ifc" ;
     ref:ifcProjectID "3Ktg1EtvrQ4xVEow2sNVK_" .
 

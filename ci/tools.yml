@@ -1,14 +1,20 @@
 # The office's tools and recipes (Chapter 90): test them on every change, check the latest model
-# as it would be issued, and on a release tag package the corner curtain wall extension.
+# as it would be issued, check the issue as Chapter 57's pre-commit hook does, and on a release tag
+# package the corner curtain wall extension. Run it by hand from the Actions tab (workflow_dispatch).
 name: tools
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "project/tools/**"
       - "project/harbour/standard/**"
       - "project/harbour/ARC-2*.ifc"
+      - "project/harbour/ARC-33-*.ifc"
+      - "project/harbour/issue/**"
+      - "project/harbour/ids/**"
+      - "project/harbour/issue-checks*.json"
       - ".github/workflows/tools.yml"
     tags: ["corner-curtain-wall-v*"]
   pull_request:
@@ -16,6 +22,10 @@ on:
       - "project/tools/**"
       - "project/harbour/standard/**"
       - "project/harbour/ARC-2*.ifc"
+      - "project/harbour/ARC-33-*.ifc"
+      - "project/harbour/issue/**"
+      - "project/harbour/ids/**"
+      - "project/harbour/issue-checks*.json"
 
 permissions:
   contents: read
@@ -51,6 +61,35 @@ jobs:
           name: ids-failures-${{ matrix.os }}
           path: ids-failures.bcf
           if-no-files-found: ignore
+
+  # The same check as Chapter 57's pre-commit hook, on what was pushed: a commit made with
+  # --no-verify, or from a clone without the hook, still gets checked here. Every model in issue/
+  # against the design policy, and the construction issue against its own policy.
+  issue:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: pip install ifcopenshell==0.9.0.post1 ifctester==0.9.0
+      - name: Check every issued model
+        shell: bash
+        working-directory: project/harbour
+        run: |
+          status=0
+          if [ -d issue ]; then
+            odd=$(find issue -type f ! -name '*.ifc')
+            if [ -n "$odd" ]; then echo "Not a model name (*.ifc) in issue/:"; echo "$odd"; status=1; fi
+            while IFS= read -r -d '' model; do
+              python standard/check_issue.py "$model" --config issue-checks.json || status=1
+            done < <(find issue -type f -name '*.ifc' -print0)
+          fi
+          python standard/check_issue.py ARC-33-construction-issue.ifc --config issue-checks-construction.json \
+            --as RHQ-KMU-A-ZZ-M3-ARC-0001.ifc || status=1
+          exit $status
 
   package:
     needs: test

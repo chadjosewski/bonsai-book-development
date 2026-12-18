@@ -11,8 +11,11 @@ It's the same walk as the one printed in Chapter 75, with the same rules:
 - an element with two connected inlets (SINK ports) stops the check: which way the air comes is
   ambiguous;
 - a path that comes back to an element it has already passed stops the check;
-- a duct's section comes from its type's Pset_DuctSegmentTypeCommon, or a type name that follows the
-  convention exactly (SD-RECT-500x300, SD-RD-125); anything else stops the check;
+- a duct's shape and size are resolved once, from its type's Pset_DuctSegmentTypeCommon or a type
+  name that follows the convention exactly (SD-RECT-500x300, SD-RD-125); the section, the printed
+  size and any suggestion all come from that one result. A name and properties that disagree, or
+  neither, stop the check. A suggestion keeps a rectangular duct's height and changes its width,
+  or picks a round duct's diameter from the round series; it never invents a new height;
 - a riser is a duct whose name contains "riser", in any case; every other duct is in a ceiling;
 - a demand wider than the largest standard size is reported for the engineer, not left out.
 
@@ -28,6 +31,7 @@ from collections import defaultdict
 import ifcopenshell
 import ifcopenshell.util.element as U
 import ifcopenshell.util.system as S
+import ifcopenshell.util.unit
 
 # The project's velocity limits, in m/s: this project's assumptions, not a standard.
 LIMITS = {"riser": 6.0, "ceiling": 5.0}
@@ -72,30 +76,57 @@ def walk(model):
     return flow, unknown, ends
 
 
-def section(element):
-    """The duct's section in m²: from its type's properties, or a type name that follows the convention."""
+def dimensions(element):
+    """The duct's shape and size, resolved once: ("rect", width, height) or ("round", diameter), in
+    metres. From its type's Pset_DuctSegmentTypeCommon (in the project's length unit), or from a type
+    name that follows the convention exactly (SD-RECT-500x300, SD-RD-125). If both are there and
+    disagree, the check stops: a stale name and a valid property can't both be right."""
     kind = U.get_type(element)
-    common = U.get_pset(kind, "Pset_DuctSegmentTypeCommon") or {} if kind else {}
-    w, h = common.get("NominalDiameterOrWidth"), common.get("NominalHeight")
-    if w and h:
-        return w * h
-    name = kind.Name if kind else ""
+    name = (kind.Name or "") if kind else ""
+    from_name = None
     if match := re.fullmatch(r"SD-RECT-(\d+)x(\d+)", name):
-        return int(match[1]) / 1000 * int(match[2]) / 1000
-    if match := re.fullmatch(r"SD-RD-(\d+)", name):
-        return math.pi * (int(match[1]) / 2000) ** 2
-    raise CheckError(f"{element.Name}: no size in its type's properties or name ({name or 'no type'})")
+        from_name = ("rect", int(match[1]) / 1000, int(match[2]) / 1000)
+    elif match := re.fullmatch(r"SD-RD-(\d+)", name):
+        from_name = ("round", int(match[1]) / 1000)
+    common = (U.get_pset(kind, "Pset_DuctSegmentTypeCommon") or {}) if kind else {}
+    w, h = common.get("NominalDiameterOrWidth"), common.get("NominalHeight")
+    from_pset = None
+    if w:
+        scale = ifcopenshell.util.unit.calculate_unit_scale(element.file)
+        from_pset = ("rect", w * scale, h * scale) if h else ("round", w * scale)
+    if from_pset and from_name and any(abs(a - b) > 0.0005 for a, b in zip(from_pset[1:], from_name[1:])) \
+            or from_pset and from_name and from_pset[0] != from_name[0]:
+        raise CheckError(f"{element.Name}: its type's name says {name}, its properties say "
+                         f"{label(from_pset)}: which is it?")
+    found = from_pset or from_name
+    if not found:
+        raise CheckError(f"{element.Name}: no size in its type's properties or name ({name or 'no type'})")
+    return found
 
 
-def depth(element):
-    match = re.fullmatch(r"SD-RECT-\d+x(\d+)", U.get_type(element).Name)
-    return int(match[1]) / 1000 if match else math.sqrt(section(element))
+def label(dims):
+    return f"{dims[1] * 1000:.0f}x{dims[2] * 1000:.0f}" if dims[0] == "rect" else f"Ø{dims[1] * 1000:.0f}"
+
+
+def section(element):
+    """The duct's section in m², from its resolved dimensions."""
+    dims = dimensions(element)
+    return dims[1] * dims[2] if dims[0] == "rect" else math.pi * (dims[1] / 2) ** 2
+
+
+DIAMETERS = (100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250)   # the round series, mm
 
 
 def suggest(element, q):
-    """The narrowest standard width at the duct's depth within its limit, or None if there's none."""
-    d = depth(element)
-    return next((w for w in WIDTHS if q / (w / 1000 * d) <= limit(element)), None)
+    """A size within the duct's limit: for a rectangular duct, the narrowest standard width at its
+    present height (the height a ceiling void sets); for a round duct, the smallest standard diameter.
+    None if there's none in the catalogue. Returned as dimensions, like dimensions()."""
+    dims = dimensions(element)
+    if dims[0] == "rect":
+        width = next((w for w in WIDTHS if q / (w / 1000 * dims[2]) <= limit(element)), None)
+        return ("rect", width / 1000, dims[2]) if width else None
+    diameter = next((d for d in DIAMETERS if q / (math.pi * (d / 2000) ** 2) <= limit(element)), None)
+    return ("round", diameter / 1000) if diameter else None
 
 
 def main():
@@ -114,21 +145,22 @@ def main():
             if v > limit(element):
                 fast.append(element)
             if i < args.top:
-                print(f"{element.Name:<30}{flow[element] * 3600:>12.0f}{U.get_type(element).Name[8:]:>10}{v:>9.1f}"
+                print(f"{element.Name:<30}{flow[element] * 3600:>12.0f}{label(dimensions(element)):>10}{v:>9.1f}"
                       f"{f'  over {limit(element):g}' if v > limit(element) else ''}")
     except CheckError as error:
         raise SystemExit(f"Check stopped: {error}")
 
     all_ducts = model.by_type("IfcDuctSegment")
     terminals = model.by_type("IfcAirTerminal")
-    risers = defaultdict(list)
+    risers = defaultdict(list)                  # by the riser itself, not its name: two can share one
     for terminal, end in ends.items():
         if end.is_a("IfcDuctSegment") and "riser" in (end.Name or "").lower():
-            risers[end.Name].append(terminal)
+            risers[end].append(terminal)
     print(f"… {len(ducts)} of {len(all_ducts)} ducts carry air; {len(fast)} over their limit")
-    for name, served in sorted(risers.items()):
+    for riser, served in sorted(risers.items(), key=lambda item: (item[0].Name or "", item[0].id())):
         total = sum(U.get_pset(t, "Pset_AirTerminalOccurrence", "AirFlowRate") for t in served) * 3600
-        print(f"{len(served)} of {len(terminals)} terminals reach {name}: {total:,.0f} m³/h there; the walk ends at it")
+        print(f"{len(served)} of {len(terminals)} terminals reach {riser.Name} (#{riser.id()}): "
+              f"{total:,.0f} m³/h there; the walk ends at it")
     print(f"{len(unknown)} terminals with no airflow")
     print(f"{sum(1 for e in all_ducts if not S.get_ports(e))} ducts and "
           f"{sum(1 for e in terminals if not S.get_ports(e))} terminals with no ports: outside the network, not checked")
@@ -136,9 +168,9 @@ def main():
                  if not S.get_connected_port(p)]
     print(f"{len(open_ends)} unconnected ports")
     for element in fast:
-        width = suggest(element, flow[element])
-        print(f"{element.Name}: " + (f"{width}x{depth(element) * 1000:.0f} for {limit(element):g} m/s" if width
-                                     else f"wider than {WIDTHS[-1]} mm: for the engineer"))
+        size = suggest(element, flow[element])
+        print(f"{element.Name}: " + (f"{label(size)} for {limit(element):g} m/s" if size
+                                     else "beyond the standard sizes: for the engineer"))
 
 
 if __name__ == "__main__":

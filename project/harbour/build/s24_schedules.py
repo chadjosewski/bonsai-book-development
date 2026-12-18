@@ -56,6 +56,19 @@ def write_schedules(model, root):
 
     # Only the apartments' zones become rows (step 29 names them by the apartment's number, with
     # its long name); a room in two of them would be counted twice, so that stops the schedule.
+    # A parking bay is a space of its own (step 31) inside the car park's: it's listed, for the bay
+    # inventory, but its area is already in the car park's, so the "Counted" column says where. Add
+    # only the rows marked "yes" for a total.
+    car_parks = {ifcopenshell.util.element.get_aggregate(s): s for s in model.by_type("IfcSpace") if s.LongName == "Car park"}
+
+    def counted(space):
+        if (space.LongName or "").startswith("Parking bay"):
+            parent = car_parks.get(ifcopenshell.util.element.get_aggregate(space))
+            if parent is None:
+                raise ValueError(f"{space.Name} is a parking bay with no car park on its storey")
+            return f"in {parent.Name}"
+        return "yes"
+
     rows, grouped = [], set()
     for zone in model.by_type("IfcZone"):
         if "apartment" not in (zone.LongName or ""):
@@ -67,11 +80,12 @@ def write_schedules(model, root):
             raise ValueError(f"{', '.join(r.Name for r in twice)} in more than one apartment")
         grouped.update(rooms)
         rows.append({"Room": zone.Name, "Use": f"{zone.LongName} ({len(rooms)} rooms)",
-                     "Codes": codes(rooms, uniclass=False), "Area (m²)": round(sum(area(r) for r in rooms), 1)})   # summed unrounded, rounded once
+                     "Codes": codes(rooms, uniclass=False), "Area (m²)": round(sum(area(r) for r in rooms), 1),
+                     "Counted": "yes"})   # summed unrounded, rounded once
     for space in model.by_type("IfcSpace"):
         if space not in grouped:
             rows.append({"Room": space.Name, "Use": space.LongName, "Codes": codes([space]),
-                         "Area (m²)": round(area(space), 1)})
+                         "Area (m²)": round(area(space), 1), "Counted": counted(space)})
     # An apartment's row has its rooms' DIN 277 groups only: their Uniclass codes, one per room type, made
     # a list of seven codes on every apartment row. The rooms keep theirs in the model.
     drawings.write_schedule(pandas.DataFrame(sorted(rows, key=lambda r: r["Room"])),
@@ -97,6 +111,6 @@ def build(model):
     sheet = drawings.add_sheet(model, "A-601", "SCHEDULES", "KMU-A1")
     s22_titleblock.stamp(model, sheet, [("P01", "2026-12-22", "Schedules added")])
     items = [("SCHEDULE", drawings.add_schedule_to_sheet(model, sheet, door_schedule), door_schedule, 40.0, 40.0, 235.0, 220.0),
-             ("SCHEDULE", drawings.add_schedule_to_sheet(model, sheet, room_schedule), room_schedule, 300.0, 40.0, 190.0, 470.0)]
+             ("SCHEDULE", drawings.add_schedule_to_sheet(model, sheet, room_schedule), room_schedule, 300.0, 40.0, 240.0, 470.0)]
     layouts.write(sheet, "KMU-A1", "A1", items)
     return model
