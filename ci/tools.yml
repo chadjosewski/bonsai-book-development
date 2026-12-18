@@ -1,0 +1,79 @@
+# The office's tools and recipes (Chapter 90): test them on every change, check the latest model
+# as it would be issued, and on a release tag package the corner curtain wall extension.
+name: tools
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "project/tools/**"
+      - "project/harbour/standard/**"
+      - "project/harbour/ARC-2*.ifc"
+      - ".github/workflows/tools.yml"
+    tags: ["corner-curtain-wall-v*"]
+  pull_request:
+    paths:
+      - "project/tools/**"
+      - "project/harbour/standard/**"
+      - "project/harbour/ARC-2*.ifc"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: pip install ifcopenshell==0.9.0.post1 ifctester==0.9.0 ifcpatch==0.9.0 pytest==9.1.1 numpy==2.5.3 shapely==2.2.0 trimesh==5.2.5 manifold3d==4.0.0
+      - name: Test the tools and the office's recipes
+        run: python -m pytest project/tools project/harbour/standard/recipes/tests project/harbour/standard/training/tests -q -p no:cacheprovider
+      - name: Check the latest architecture model as it would be issued
+        run: python project/harbour/standard/check_issue.py project/harbour/ARC-28-sustainability.ifc --as RHQ-KMU-A-ZZ-M3-ARC-0001.ifc
+      - name: Report the IDS check where a reviewer will see it
+        if: always()
+        shell: bash
+        run: >
+          python project/harbour/standard/ids_report.py project/harbour/ARC-28-sustainability.ifc
+          project/harbour/ids/RHQ-EIR-design.ids --summary "$GITHUB_STEP_SUMMARY" --bcf ids-failures.bcf
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ids-failures-${{ matrix.os }}
+          path: ids-failures.bcf
+          if-no-files-found: ignore
+
+  package:
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write          # only to attach the package to a release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build the extension and its repository listing
+        run: python project/tools/scripts/build_extension.py project/tools/corner_curtain_wall dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corner-curtain-wall
+          path: dist/
+          retention-days: 14
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/corner-curtain-wall-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('project/tools/corner_curtain_wall/blender_manifest.toml','rb'))['version'])")
+          test "corner-curtain-wall-v$version" = "${GITHUB_REF_NAME}" || { echo "tag doesn't match the manifest's version $version"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/index.json --title "Corner Curtain Wall $version" --notes "Built from $GITHUB_SHA and tested on Bonsai 0.9."
