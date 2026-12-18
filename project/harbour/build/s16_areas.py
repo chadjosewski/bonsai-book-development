@@ -39,7 +39,7 @@ SPACES = {
     "West shop": "NUF 4", "Double shop": "NUF 4", "East shop": "NUF 4",
     "West shop back of house": "NUF 4", "Double shop back of house": "NUF 4", "East shop back of house": "NUF 4",
     "Refuse store": "NUF 7",
-    "Office lobby": "VF 9", "Apartment lobby": "VF 9", "Corridor": "VF 9", "West core": "VF 9", "East core": "VF 9",
+    "Office lobby": "VF 9", "Apartment lobby": "VF 9", "Corridor": "VF 9", "Bridge": "VF 9", "West core": "VF 9", "East core": "VF 9",
     **{f"{n}-room apartment {side}": "NUF 1" for n in (2, 3, 4) for side in ("west", "east")},
 }
 

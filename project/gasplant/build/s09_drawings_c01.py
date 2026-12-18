@@ -246,8 +246,9 @@ def _section_text(model, camera, point, text, classes=None):
                                    properties={"Classes": classes} if classes else None)
 
 
-def _sheet(model, folder, identification, name, issue, views):
-    """A sheet with several drawings, its layout written as Bonsai writes one: views are (camera, x, y) in mm."""
+def _sheet(model, folder, identification, name, issue, cameras, columns=None):
+    """A sheet with several drawings, its layout written as Bonsai writes one: the views in rows of
+    `columns`, at the largest standard scale that fits, centred (drawing_sets.fit_views)."""
     revision, date, description = issue
     sheet = drawings.add_sheet(model, identification, name, "EAP-A1")
     ifcopenshell.api.document.edit_information(model, information=sheet, attributes={
@@ -256,7 +257,7 @@ def _sheet(model, folder, identification, name, issue, views):
     w, h = DS.PAPER
     svg = (DS.HEADER.format(w=w, h=h) + '    <g data-type="titleblock" ns1:insensitive="true">\n'
            f'        <image xlink:href="titleblocks/EAP-A1.svg" x="0" y="0" width="{w:g}" height="{h:g}" />\n    </g>\n')
-    for camera, x, y in views:
+    for camera, x, y in DS.fit_views(model, cameras, columns=columns):
         reference = drawings.add_drawing_to_sheet(model, sheet, camera)
         bw, bh, _ = drawings._block(camera)
         denominator = float(ifcopenshell.util.element.get_pset(camera, "EPset_Drawing", "Scale").split("/")[1])
@@ -288,7 +289,7 @@ def sections(model, folder):
     _section_text(model, shelter, (52.0, 36.2, 0.1), "GRADE +0.000")
     for camera, *_ in _plans(model):
         drawings.sync_references(model, camera)
-    return _sheet(model, folder, "PL-108", "SECTIONS", L.ISSUE, [(rack, 50.0, 60.0), (shelter, 410.0, 60.0)])
+    return _sheet(model, folder, "PL-108", "SECTIONS", L.ISSUE, [rack, shelter])
 
 
 def details(model, folder, found):
@@ -313,15 +314,15 @@ def details(model, folder, found):
                                       {**SECTION, "Scale": "1/20", "HumanScale": "1:20",
                                        "Stylesheet": "drawings/assets/eap-a1-details.css", "GlobalReferencing": False})
         camera.GlobalId = DS.stable_guid(CHECKPOINT, camera)
-        views.append((camera, 60.0 + (n % 3) * 160.0, 60.0 + (n // 3) * 190.0))
+        views.append(camera)
     # Each detail's note, top left: what it's made of; PS-6's makes the rack's shoes a standard, so none is
     # marked on the layouts.
-    for (camera, *_), mark in zip(views, MARKS.values()):
+    for camera, mark in zip(views, MARKS.values()):
         m = drawings._matrix(camera)
         width, height, _ = drawings._block(camera)
         corner = m[:3, 3] - m[:3, 0] * (width / 2 - 0.08) + m[:3, 1] * (height / 2 - 0.2)
         _section_text(model, camera, corner, NOTES[mark[0]], "small")
-    return _sheet(model, folder, "PL-109", "TYPICAL PIPE SUPPORT DETAILS", L.ISSUE, views)
+    return _sheet(model, folder, "PL-109", "TYPICAL PIPE SUPPORT DETAILS", L.ISSUE, views, columns=3)
 
 
 def view_titles(folder):

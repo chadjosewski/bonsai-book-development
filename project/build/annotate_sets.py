@@ -310,8 +310,8 @@ def add_sections(model, checkpoint, folder, letter, discipline, titleblock, issu
             "Revision": revision, "LastRevisionTime": f"{date}T00:00:00", "Description": f"{revision} {description}",
             "Purpose": "A1 For construction", "IntendedUse": "Construction stage"})
         reference = drawings.add_drawing_to_sheet(model, sheet, camera)
-        dw = 1000.0 * width / 100.0
-        DS.write_layout(folder, sheet, titleblock, reference, camera, max(40.0, (DS.PAPER[0] - dw) / 2), 60.0)
+        (_, x, y), = DS.fit_views(model, [camera])
+        DS.write_layout(folder, sheet, titleblock, reference, camera, x, y)
         rows.append({"Sheet": identification, "Title": name, "Discipline": discipline, "Revision": revision,
                      "Date": date, "Description": description})
     # Once both sections exist, each gets the other's mark: synced as it was made, the first had none

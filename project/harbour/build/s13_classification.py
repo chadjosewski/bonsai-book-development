@@ -45,6 +45,7 @@ DIN276 = {
     "344": ("Innenwandöffnungen", "Internal wall openings"),
     "350": ("Decken/Horizontale Baukonstruktionen", "Floors and horizontal construction"),
     "351": ("Deckenkonstruktionen", "Floor structures, stairs and ramps"),
+    "359": ("Sonstiges zur KG 350", "Other horizontal construction"),
     "360": ("Dächer", "Roofs"),
     "361": ("Dachkonstruktionen", "Roof structures"),
     "500": ("Außenanlagen und Freiflächen", "External works"),
@@ -81,6 +82,10 @@ TYPES = {
     "TB-600x900": ("EF_20_10_30", "Framed structures", "351"),
     "SB-150x300": ("EF_20_10_30", "Framed structures", "351"),
     "HEA-300": ("EF_30_10_64", "Pitched roofs", "361"),
+    "HEB-200": ("EF_20_10_30", "Framed structures", "359"),
+    "SHS-120": ("EF_20_10_30", "Framed structures", "359"),
+    "BF-200": ("EF_30_20", "Floors", "351"),
+    "BR-200": ("EF_30_10_30", "Flat roofs", "361"),
     "CWP-1350": ("EF_25_10_25", "External walls", "337"),
     "MU-60x200": ("EF_25_10_25", "External walls", "337"),
     "GL-40": ("EF_25_10_25", "External walls", "337"),
@@ -115,6 +120,7 @@ SPACES = {
     "West core": ("SL_90_10_87", "Stairways"),
     "East core": ("SL_90_10_87", "Stairways"),
     "Corridor": ("SL_90_10_15", "Corridors"),
+    "Bridge": ("SL_90_10_15", "Corridors"),
     **{f"{n}-room apartment {side}": ("SL_45", "Residential spaces") for n in (2, 3, 4) for side in ("west", "east")},
 }
 

@@ -157,10 +157,10 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
 .scale-50 .cut { stroke-width: 0.7; }
 .scale-50 .IfcMaterialLayer.cut { stroke-width: 0.18; }
 
-/* 1:20 details: full line weights */
-.scale-20 .cut { stroke-width: 1.0; }
-.scale-20 .IfcMaterialLayer.cut { stroke-width: 0.35; }
-.scale-20 .projection { stroke-width: 0.25; }
+/* 1:20 and 1:10 details: full line weights */
+.scale-10 .cut, .scale-20 .cut { stroke-width: 1.0; }
+.scale-10 .IfcMaterialLayer.cut, .scale-20 .IfcMaterialLayer.cut { stroke-width: 0.35; }
+.scale-10 .projection, .scale-20 .projection { stroke-width: 0.25; }
 
 /* The Rheinhafen Quarter's own material names (Chapter 61): the office's
    hatches, for the names this project's materials have. */

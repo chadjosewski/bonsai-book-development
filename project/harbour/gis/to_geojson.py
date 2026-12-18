@@ -36,7 +36,9 @@ def lon_lat(model, x, y, z=0.0):
 
 def footprint(building):
     """The plan outline of a building above ground: its walls, curtain walls, roofs and roof slabs
-    (not the floor slabs, which on Building A include the yard's podium), with the holes filled."""
+    (not the floor slabs, which on Building A include the yard's podium), with the holes filled. The
+    bridge to the warehouse is left out: it's in Building A's level 1, but an LoD1 block made from a
+    footprint that includes it would stand the bridge 25 m tall."""
     triangles, top = [], 0.0
     for storey in U.get_decomposition(building, is_recursive=False):
         if not storey.is_a("IfcBuildingStorey") or storey.Elevation < 0:
@@ -44,6 +46,8 @@ def footprint(building):
         for element in U.get_decomposition(storey):
             roof_slab = element.is_a("IfcSlab") and U.get_predefined_type(element) == "ROOF"
             if not (element.is_a() in ("IfcWall", "IfcPlate", "IfcMember", "IfcCovering") or roof_slab) or not element.Representation:
+                continue
+            if (element.Name or "").startswith("Bridge "):
                 continue
             geometry = ifcopenshell.geom.create_shape(settings, element).geometry
             verts = np.array(geometry.verts).reshape(-1, 3)

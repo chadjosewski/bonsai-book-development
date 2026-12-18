@@ -5,7 +5,8 @@ the shed, the cross walls, the ground slab, the old windows and the first floor 
 gallery; EXISTING for what's kept; NEW for the steel roof (HEA rafters on a ridge beam, under a
 standing-seam roof), the insulated ground slab, the internal insulation, the new steel windows
 in the old openings, a steel column under the gallery's new edge, the stair, the lift and the
-gallery's guard rail, and the opening for the bridge. The first floor and its structure are split
+gallery's guard rail, and the bridge (BRIEF.md § 3, The bridge): its doorways in both buildings,
+its floor and roof, two Warren trusses, their bearings, its glazing and its space. The first floor and its structure are split
 at the gallery's edge, so each part has one status. Chapter 46 works through it in Bonsai.
 
 Licence: GPL-3.0-or-later.
@@ -25,6 +26,11 @@ import s06_openings as openings
 import s07_interiors as interiors
 
 CHECKPOINT = "ARC-09-warehouse-phases"
+
+BRIDGE_SLOPE = math.degrees(math.atan(D.bridge_slope()))   # 1:30, about 1.91°
+BRIDGE_PANELS = 4                                           # truss panels, and glass panes a side
+BRIDGE_HEADROOM = 2.90                                      # floor to the roof's underside
+TRUSS_INSET = 0.15                                          # truss centre lines inside the bridge's sides
 
 WINDOWS = {name: openings.WINDOWS["W-135-200"] for name in ("W-ST-160-240", "W-ST-160-200")}
 GALLERY_EDGE = D.ORIGIN_B[0] + D.GALLERY_LENGTH          # x = 69, on the third bay line
@@ -185,6 +191,8 @@ def build(model):
                              (x0 + t3 - 0.05, y + half)], gallery.Elevation, gallery.Elevation + 2.6,
              name="Bridge opening, lining")
 
+    new += _bridge(model, types, hall, gallery, x0, t3, d)
+
     # The stair along the north wall, down eastwards from the gallery's edge, and the lift at the
     # edge on the south side.
     risers, riser, going, width = STAIR
@@ -207,3 +215,103 @@ def build(model):
     kit.status(model, demolish, "DEMOLISH")
     kit.status(model, new, "NEW")
     return model
+
+
+def _bridge(model, types, hall, gallery, x0, t3, d):
+    """The glazed steel bridge at level 1, from Building A's east face to the warehouse's west gable
+    (BRIEF.md § 3): 9.0 m long, 3.0 m wide, its floor falling 1:30 from +4.50 to +4.20.
+
+    It belongs to Building A's Level 1. Building A's window east 1 on Level 1 gives way to a doorway
+    the size of the warehouse's, 3.0 x 2.6 m. Two Warren trusses, one in each side, carry the floor
+    on their bottom chords and the roof on their top chords: HEB 200 chords, SHS 120 diagonals and
+    end posts, four panels. They bear on a steel bracket on Building A's face and, in the warehouse,
+    on a bearing beam between two new steel columns inside the west wall, the bottom chords passing
+    through pockets in the wall under the doorway. The sides are glazed, four panes each, leaning
+    with the fall; the space is 01.07 Bridge."""
+    import ifcopenshell.api.feature
+    import shapely
+    level1 = kit.storey(model, "Level 1")
+    (xa, y, za), (xb, _, zb) = D.BRIDGE_START, D.BRIDGE_END
+    half = D.BRIDGE_WIDTH / 2
+    y_south, y_north = y - half, y + half
+    run = xb - xa
+    slope = BRIDGE_SLOPE
+    along = run / math.cos(math.radians(slope))                  # the bridge's length on its slope
+    floor = lambda x: za - (x - xa) * D.bridge_slope()           # the floor's top at x
+    made = []
+
+    # Building A's doorway: window east 1 on Level 1 goes, a 3.0 x 2.6 m opening takes its place.
+    window = next(w for w in model.by_type("IfcWindow") if w.Name == "Level 1 window east 1")
+    old = [r.RelatingOpeningElement for r in window.FillsVoids]
+    ifcopenshell.api.root.remove_product(model, product=window)
+    for opening in old:
+        ifcopenshell.api.feature.remove_feature(model, feature=opening)
+    east = next(w for w in model.by_type("IfcWall") if w.Name == "Level 1 external wall east")
+    thickness = D.thickness("EW-385")
+    kit.void(model, east, [(xa - thickness - 0.05, y_south), (xa + 0.05, y_south), (xa + 0.05, y_north),
+                           (xa - thickness - 0.05, y_north)], za, za + 2.6, name="Bridge opening, Building A")
+
+    # Floor and roof, laid on the slope.
+    made.append(kit.tilted_slab(model, "BF-200", level1, (xa, y_south, za), (0.0, slope, 0.0), along, D.BRIDGE_WIDTH,
+                                name="Bridge floor", direction_sense="NEGATIVE"))
+    made.append(kit.tilted_slab(model, "BR-200", level1, (xa, y_south, za + BRIDGE_HEADROOM), (0.0, slope, 0.0),
+                                along, D.BRIDGE_WIDTH, name="Bridge roof"))
+
+    # The trusses. Chords on the slope; bottom chord under the floor, top chord under the roof.
+    chord_depth = D.TYPES_BY_NAME["HEB-200"].size[1]
+    below = D.thickness("BF-200") + chord_depth / 2              # floor top to the bottom chord's centre
+    above = BRIDGE_HEADROOM - chord_depth / 2                    # floor top to the top chord's centre
+    frame = x0 + 0.75                                            # the warehouse's bearing beam, inside the wall
+    for side, ty in (("south", y_south + TRUSS_INSET), ("north", y_north - TRUSS_INSET)):
+        bottom_length = (frame - xa) / math.cos(math.radians(slope))
+        made.append(kit.member(model, "HEB-200", level1, (xa, ty, za - below), (0.0, 90.0 + slope, 0.0), bottom_length,
+                               name=f"Bridge truss {side} bottom chord", predefined_type="BEAM", ifc_class="IfcBeam"))
+        made.append(kit.member(model, "HEB-200", level1, (xa, ty, za + above), (0.0, 90.0 + slope, 0.0), along,
+                               name=f"Bridge truss {side} top chord", predefined_type="BEAM", ifc_class="IfcBeam"))
+        nodes = [xa + 0.1 + k * (run - 0.2) / BRIDGE_PANELS for k in range(BRIDGE_PANELS + 1)]
+        for k, (x1, x2) in enumerate(zip(nodes, nodes[1:]), start=1):
+            # Warren: up from the bottom chord, down to it, in turn
+            (p, q) = ((x1, floor(x1) - below), (x2, floor(x2) + above)) if k % 2 else \
+                     ((x1, floor(x1) + above), (x2, floor(x2) - below))
+            start = p if p[1] < q[1] else q
+            end = q if start is p else p
+            dx, dz = end[0] - start[0], end[1] - start[1]
+            made.append(kit.member(model, "SHS-120", level1, (start[0], ty, start[1]),
+                                   (0.0, math.degrees(math.atan2(dx, dz)), 0.0), math.hypot(dx, dz),
+                                   name=f"Bridge truss {side} diagonal {k}", predefined_type="MEMBER"))
+        for label, x in (("west", nodes[0]), ("east", nodes[-1])):
+            made.append(kit.member(model, "SHS-120", level1, (x, ty, floor(x) - below), (0.0, 0.0, 0.0),
+                                   below + above, name=f"Bridge truss {side} post {label}", predefined_type="MEMBER"))
+
+    # Bearings: a bracket on Building A's face; in the warehouse a beam on two new columns, the bottom
+    # chords through pockets in the west wall under the doorway, and through its lining.
+    bearing_top = za - below - chord_depth / 2
+    made.append(kit.beam(model, "HEB-200", level1, (xa + 0.10, y_south - 0.30), (xa + 0.10, y_north + 0.30),
+                         bearing_top, name="Bridge bracket, Building A"))
+    warehouse_top = zb - below - chord_depth / 2 - (frame - xb) * D.bridge_slope()
+    made.append(kit.beam(model, "HEB-200", hall, (frame, y_south - 0.30), (frame, y_north + 0.30), warehouse_top,
+                         name="Bridge bearing beam, warehouse"))
+    for side, cy in (("south", y_south - 0.20), ("north", y_north + 0.20)):
+        made.append(kit.column(model, "SC-200", hall, frame, cy, warehouse_top - chord_depth - hall.Elevation,
+                               name=f"Bridge column {side}, warehouse"))
+    wall = next(w for w in model.by_type("IfcWall") if w.Name == "Warehouse wall west ground floor")
+    lining = next((c for c in model.by_type("IfcCovering") if c.Name == "Internal insulation west ground floor"), None)
+    for side, ty in (("south", y_south + TRUSS_INSET), ("north", y_north - TRUSS_INSET)):
+        pocket = [(x0 - 0.05, ty - 0.15), (frame - 0.1, ty - 0.15), (frame - 0.1, ty + 0.15), (x0 - 0.05, ty + 0.15)]
+        top = zb - D.thickness("BF-200") + 0.02
+        kit.void(model, wall, pocket, top - 0.30, top, name=f"Bridge chord pocket {side}")
+        if lining is not None:
+            kit.void(model, lining, pocket, top - 0.30, top, name=f"Bridge chord pocket {side}, lining")
+
+    # Glazing: four panes a side, from the floor to the roof, leaning with the fall.
+    pane = along / BRIDGE_PANELS
+    for side, face in (("south", y_south + D.thickness("GL-40")), ("north", y_north)):
+        for k in range(BRIDGE_PANELS):
+            x = xa + k * run / BRIDGE_PANELS
+            made.append(kit.plate(model, "GL-40", level1, (x, face, floor(x)), (90.0, slope, 0.0), pane,
+                                  BRIDGE_HEADROOM, name=f"Bridge glazing {side} {k + 1}"))
+
+    # The space: its floor's plan, as high as the lower end's headroom.
+    space = interiors._space(model, level1, next(s for s in D.STOREYS_A if s.name == "Level 1"), "01.07", "Bridge",
+                             shapely.box(xa, y_south + 0.05, xb, y_north - 0.05), BRIDGE_HEADROOM - (za - zb))
+    return made

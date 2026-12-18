@@ -58,7 +58,8 @@ ENGINE = {"IfcWallType": "Bonsai.DumbLayer2", "IfcSlabType": "Bonsai.DumbLayer3"
           "IfcColumnType": "Bonsai.DumbProfile", "IfcBeamType": "Bonsai.DumbProfile",
           "IfcMemberType": "Bonsai.DumbProfile", "IfcPlateType": "Bonsai.DumbLayer3"}
 PROFILE_MATERIAL = {"IfcMemberType": "Aluminium", "SB-150x300": "Steel", "CI-200": "Steel", "TM-100x250": "Timber",
-                    "HEA-200": "Steel", "HEA-300": "Steel", "SC-200": "Steel"}
+                    "HEA-200": "Steel", "HEA-300": "Steel", "SC-200": "Steel",
+                    "HEB-200": "Steel", "SHS-120": "Steel"}
 
 
 # ---------------------------------------------------------------- lookups

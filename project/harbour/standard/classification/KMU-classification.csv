@@ -55,6 +55,14 @@ SB-150x300,Uniclass,EF_20_10_30,Framed structures
 SB-150x300,DIN 276,351,Deckenkonstruktionen
 HEA-300,Uniclass,EF_30_10_64,Pitched roofs
 HEA-300,DIN 276,361,Dachkonstruktionen
+HEB-200,Uniclass,EF_20_10_30,Framed structures
+HEB-200,DIN 276,359,Sonstiges zur KG 350
+SHS-120,Uniclass,EF_20_10_30,Framed structures
+SHS-120,DIN 276,359,Sonstiges zur KG 350
+BF-200,Uniclass,EF_30_20,Floors
+BF-200,DIN 276,351,Deckenkonstruktionen
+BR-200,Uniclass,EF_30_10_30,Flat roofs
+BR-200,DIN 276,361,Dachkonstruktionen
 CWP-1350,Uniclass,EF_25_10_25,External walls
 CWP-1350,DIN 276,337,Elementierte Außenwandkonstruktionen
 MU-60x200,Uniclass,EF_25_10_25,External walls
@@ -100,6 +108,7 @@ Refuse store,Uniclass,SL_50_40_72,Refuse storage space
 West core,Uniclass,SL_90_10_87,Stairways
 East core,Uniclass,SL_90_10_87,Stairways
 Corridor,Uniclass,SL_90_10_15,Corridors
+Bridge,Uniclass,SL_90_10_15,Corridors
 2-room apartment west,Uniclass,SL_45,Residential spaces
 2-room apartment east,Uniclass,SL_45,Residential spaces
 3-room apartment west,Uniclass,SL_45,Residential spaces

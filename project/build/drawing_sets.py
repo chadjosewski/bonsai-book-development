@@ -22,6 +22,7 @@ import numpy as np
 import ifcopenshell.api.document
 import ifcopenshell.guid
 import ifcopenshell.api.geometry
+import ifcopenshell.api.pset
 import ifcopenshell.api.grid
 import ifcopenshell.api.root
 import ifcopenshell.api.spatial
@@ -144,6 +145,66 @@ def write_view_title(folder):
     (assets / "view-title.svg").write_text(VIEW_TITLE.format(w=VIEW_TITLE_WIDTH, line=VIEW_TITLE_WIDTH - 2), encoding="utf-8")
 
 
+# ISO 5455's scales: the only ones a view may be drawn at.
+SCALES = (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000)
+FIT_MARGIN = 10.0    # mm kept clear inside the border and round the title block
+FIT_GAP = 20.0       # mm between two views on one sheet
+FIT_TITLE = 13.0     # the view title under each view, 3 mm gap and 10 mm high
+# Where views can go on the A1 title blocks of the Rheinhafen Quarter's firms, in mm from the top
+# left: the border is 20-831 x 10-584 and the title block fills its bottom right corner from
+# (651, 510). Above the title block is the full width; to its left is the full height.
+FIT_AREAS = ((20 + FIT_MARGIN, 10 + FIT_MARGIN, 831 - FIT_MARGIN, 510 - FIT_MARGIN),
+             (20 + FIT_MARGIN, 10 + FIT_MARGIN, 651 - FIT_MARGIN, 584 - FIT_MARGIN))
+
+
+def _paper(camera, denominator):
+    block = camera.Representation.Representations[0].Items[0].TreeRootExpression
+    return 1000.0 * block.XLength / denominator, 1000.0 * block.YLength / denominator
+
+
+def fit_views(model, cameras, stacked=False, columns=None):
+    """Lay out one sheet's views: each at the largest ISO 5455 scale at which they all fit inside the
+    border, clear of the title block, and the views centred in that space. The views go in rows of
+    `columns` (all in one row by default; one per row if `stacked`), each column as wide as its widest
+    view. Every view goes up or down the same number of steps of the series, so views drawn at one
+    scale stay at one scale. Sets each camera's scale and returns [(camera, x, y)], the top left of each
+    view in mm, or None if nothing fits."""
+    columns = 1 if stacked else (columns or len(cameras))
+    current = [int(float(ifcopenshell.util.element.get_pset(c, "EPset_Drawing", "Scale").split("/")[1])) for c in cameras]
+    best = None
+    for steps in range(-4, 5):
+        indices = [SCALES.index(d) - steps for d in current]
+        if not all(0 <= i < len(SCALES) for i in indices):
+            continue
+        denominators = [SCALES[i] for i in indices]
+        sizes = [_paper(c, d) for c, d in zip(cameras, denominators)]
+        rows = [sizes[k:k + columns] for k in range(0, len(sizes), columns)]
+        widths = [max(row[c][0] for row in rows if c < len(row)) for c in range(columns)]
+        heights = [max(h for _, h in row) + FIT_TITLE for row in rows]
+        width = sum(widths) + FIT_GAP * (columns - 1)
+        height = sum(heights) + FIT_GAP * (len(rows) - 1)
+        area = next((a for a in FIT_AREAS if width <= a[2] - a[0] and height <= a[3] - a[1]), None)
+        if area and (best is None or steps > best[0]):
+            best = (steps, denominators, sizes, widths, heights, area, width, height)
+    if best is None:
+        return None
+    _, denominators, sizes, widths, heights, area, width, height = best
+    left = area[0] + (area[2] - area[0] - width) / 2
+    top = area[1] + (area[3] - area[1] - height) / 2
+    placed = []
+    for n, (camera, denominator, (w, h)) in enumerate(zip(cameras, denominators, sizes)):
+        pset = ifcopenshell.util.element.get_pset(camera, "EPset_Drawing")
+        if pset["Scale"] != f"1/{denominator}":
+            ifcopenshell.api.pset.edit_pset(model, pset=model.by_id(pset["id"]), properties={
+                "Scale": f"1/{denominator}", "HumanScale": f"1:{denominator}"})
+        row, column = divmod(n, columns)
+        # Each view centred in its cell: its column's width and its row's height, less the view title.
+        x = left + sum(widths[:column]) + FIT_GAP * column + (widths[column] - w) / 2
+        y = top + sum(heights[:row]) + FIT_GAP * row + (heights[row] - FIT_TITLE - h) / 2
+        placed.append((camera, round(x, 1), round(y, 1)))
+    return placed
+
+
 def write_layout(folder, sheet, titleblock, reference, camera, x, y):
     """The sheet's layout, as Bonsai writes it: the title block and the drawing, placed in mm."""
     block = camera.Representation.Representations[0].Items[0].TreeRootExpression
@@ -217,8 +278,8 @@ def build_set(model, checkpoint, folder, letter, discipline, office, titleblock,
             "Revision": revision, "LastRevisionTime": f"{date}T00:00:00", "Description": f"{revision} {description}",
             "Purpose": "A1 For construction", "IntendedUse": "Construction stage"})
         reference = drawings.add_drawing_to_sheet(model, sheet, camera)
-        dw = 1000.0 * w / float(ifcopenshell.util.element.get_pset(camera, "EPset_Drawing", "Scale").split("/")[1])
-        write_layout(folder, sheet, titleblock, reference, camera, max(40.0, (PAPER[0] - dw) / 2), 60.0)
+        (_, x, y), = fit_views(model, [camera])
+        write_layout(folder, sheet, titleblock, reference, camera, x, y)
         rows.append({"Sheet": identification, "Title": title, "Discipline": discipline, "Revision": revision,
                      "Date": date, "Description": description})
     with open(folder / "drawings" / "register.csv", "w", newline="", encoding="utf-8") as f:

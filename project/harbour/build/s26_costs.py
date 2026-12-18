@@ -62,9 +62,11 @@ COSTS = [
     ("343", "Innenstützen", 650, "IfcColumn, type=CO-400", "NetVolume"),
     ("344", "Innenwandöffnungen (doors)", 1100, "IfcDoor", ""),
     ("350", "Decken", None, None, None),
-    ("351", "Deckenkonstruktionen", 190, "IfcSlab, type=SL-250 + IfcSlab, type=LD-250", "NetArea"),
+    ("351", "Deckenkonstruktionen", 190, "IfcSlab, type=SL-250 + IfcSlab, type=LD-250 + IfcSlab, type=BF-200", "NetArea"),
+    ("359", "Decken, sonstiges (bridge steelwork)", 40000,
+     "IfcBeam, type=HEB-200 + IfcMember, type=SHS-120 + IfcColumn, Name=/Bridge.*/", "NetVolume"),
     ("360", "Dächer", None, None, None),
-    ("361", "Dachkonstruktionen", 230, "IfcSlab, type=RS-280 + IfcSlab, type=RM-300", "NetArea"),
+    ("361", "Dachkonstruktionen", 230, "IfcSlab, type=RS-280 + IfcSlab, type=RM-300 + IfcSlab, type=BR-200", "NetArea"),
 ]
 
 

@@ -21,12 +21,21 @@ rooms, the riser shaft has taken area from six spaces (00.07, 01.02, 02.02, 03.0
 04.54 and 05.54, the living rooms of apartments 04.05 and 05.05) and new doors have marks, and a schedule left
 as step 24 wrote it would issue the design figures.
 
+Last, every sheet of drawings is laid out again (fit_sheets): each view at the largest ISO 5455
+scale at which the sheet's views fit inside the border, clear of the title block, and the views
+centred in that space. The design issue kept each view where step 23 put it, at the scale step 18
+gave it: the site plan was 1:500 in a corner of an A1 sheet that holds it at 1:200.
+
 Licence: GPL-3.0-or-later.
 """
+import re
+
 import ifcopenshell.api.document
+import ifcopenshell.util.element
 import pandas
 
 import annotate_sets  # noqa: E402
+import drawing_sets  # noqa: E402
 import drawings  # noqa: E402
 import layouts
 import s22_titleblock
@@ -140,6 +149,14 @@ def build(model):
         if camera.ObjectType == "DRAWING" and drawings.target_view(camera) == "PLAN_VIEW" and camera.Name != "SITE PLAN":
             annotate_sets.inset_references(camera)
     placed, crowded = place_room_tags(model)
+    # The bridge's tag, from its centre on the section line B-B, to the south half of the bridge.
+    level1 = drawings.camera(model, "A LEVEL 1 PLAN")
+    for rel in drawings.drawing_group(level1).IsGroupedBy:
+        for tag in rel.RelatedObjects:
+            if tag.is_a("IfcAnnotation") and tag.ObjectType == "TEXT" and any(
+                    r.RelatingProduct.is_a("IfcSpace") and r.RelatingProduct.Name == "01.07"
+                    for r in tag.HasAssignments if r.is_a("IfcRelAssignsToProduct")):
+                drawings.move(model, tag, (51.2, 7.6, drawings._matrix(tag)[2, 3]))
     print(f"  {placed} room tags placed on the apartment plans; no clear place: {crowded or 'none'}")
     s23_sheet_set.update_register(model)
     s24_schedules.write_schedules(model, layouts.ROOT)
@@ -154,4 +171,35 @@ def build(model):
     schedule = next(d for d in model.by_type("IfcDocumentInformation") if d.Scope == "SCHEDULE"
                     and d.Name == "RHQ DRAWING REGISTER")
     layouts.write(cover, "KMU-A1", "A1", [("SCHEDULE", reference, schedule, 40.0, 40.0, 300.0, 420.0)])
+    fit_sheets(model)
     return model
+
+
+
+def _views(sheet):
+    """The sheet's drawings from its layout, in order, and whether they're stacked (one above the other)
+    rather than side by side; nothing for a sheet that holds a schedule."""
+    text = (layouts.ROOT / "layouts" / f"{sheet.Identification} - {sheet.Name}.svg").read_text(encoding="utf-8")
+    if 'data-type="schedule"' in text:
+        return None, None
+    found = re.findall(r'data-drawing="([^"]+)"><image data-type="foreground" xlink:href="[^"]*" x="[^"]+" y="([^"]+)"', text)
+    return [guid for guid, _ in found], len({y for _, y in found}) > 1
+
+
+def fit_sheets(model):
+    """Each sheet of drawings: its views at the largest standard scales that fit, centred
+    (drawing_sets.fit_views, the rule every Rheinhafen Quarter set follows)."""
+    for sheet in sorted((d for d in model.by_type("IfcDocumentInformation") if d.Scope == "SHEET"),
+                        key=lambda d: d.Identification):
+        guids, stacked = _views(sheet)
+        if not guids:
+            continue
+        placed = drawing_sets.fit_views(model, [model.by_guid(g) for g in guids], stacked)
+        if placed is None:
+            print(f"  {sheet.Identification}: its views don't fit at any standard scale")
+            continue
+        items = [("DRAWING", next(r for r in sheet.HasDocumentReferences if r.Location == f"drawings/{camera.Name}.svg"),
+                  camera, x, y) for camera, x, y in placed]
+        layouts.write(sheet, "KMU-A1", "A1", items)
+        print(f"  {sheet.Identification}: " + ", ".join(
+            ifcopenshell.util.element.get_pset(c, "EPset_Drawing", "HumanScale") for c, _, _ in placed))
