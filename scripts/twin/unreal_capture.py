@@ -23,7 +23,8 @@ import unreal
 
 WAIT = 1800     # editor ticks for the stage to load, shaders to compile and Lumen to settle
 SHOT = 600      # ticks per view
-state = {"tick": 0, "queue": [], "current": None, "out": None, "handle": None}
+state = {"tick": 0, "queue": [], "current": None, "out": None, "handle": None, "done": [], "started": 0.0,
+         "stage": None}
 
 
 def camera_actor(name):
@@ -48,31 +49,73 @@ def camera_actor(name):
     return camera
 
 
+def verify(out, started):
+    """The screenshot is there, is a PNG, isn't empty and was written by this run."""
+    try:
+        with open(out, "rb") as f:
+            head = f.read(24)
+        fresh = os.path.getmtime(out) >= started
+    except OSError:
+        return False
+    width, height = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    return head[:8] == b"\x89PNG\r\n\x1a\n" and fresh and (width, height) == (1920, 1080)
+
+
+def finish():
+    """A manifest of what was asked for and what was made, beside the images, then quit."""
+    import hashlib
+    rows = []
+    for name, out, ok in state["done"]:
+        digest = hashlib.sha256(open(out, "rb").read()).hexdigest() if ok else None
+        rows.append({"camera": name, "file": os.path.basename(out) if out else None, "ok": ok, "sha256": digest})
+    failed = [r["camera"] for r in rows if not r["ok"]]
+    manifest = {"stage": state["stage"], "state_time": os.environ.get("TWIN_TIME"), "engine": "Unreal Editor",
+                "complete": not failed, "views": rows}
+    with open(os.path.join(state["out"], "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+    print(f"TWIN: {len(rows) - len(failed)} of {len(rows)} captured and checked"
+          + (f"; FAILED: {', '.join(failed)}" if failed else ""), flush=True)
+    unreal.unregister_slate_post_tick_callback(state["handle"])
+    unreal.SystemLibrary.quit_editor()
+
+
 def tick(delta):
     state["tick"] += 1
     t = state["tick"]
-    if t < WAIT or (t - WAIT) % SHOT:
+    if t < WAIT:
         return
-    if state["current"]:
-        print(f"TWIN: captured {state['current']}", flush=True)
+    if state["current"]:                 # a screenshot asked for: wait for its file, up to SHOT ticks
+        name, out, asked = state["current"]
+        if verify(out, state["started"]):
+            print(f"TWIN: captured {name}: {out}", flush=True)
+            state["done"].append((name, out, True))
+        elif t - asked < SHOT:
+            return
+        else:
+            print(f"TWIN: FAILED {name}: no valid 1920 x 1080 PNG at {out} after {SHOT} ticks", flush=True)
+            state["done"].append((name, out, False))
+        state["current"] = None
     if not state["queue"]:
-        unreal.unregister_slate_post_tick_callback(state["handle"])
-        unreal.SystemLibrary.quit_editor()
+        finish()
         return
     name = state["queue"].pop(0)
     camera = camera_actor(name)
     if camera is None:
-        print(f"TWIN: no view {name} in {os.environ['TWIN_VIEWS']}", flush=True)
-        state["current"] = None
+        print(f"TWIN: FAILED {name}: no such view in {os.environ['TWIN_VIEWS']}", flush=True)
+        state["done"].append((name, None, False))
         return
     out = os.path.join(state["out"], f"{name}.png")
+    if os.path.exists(out):
+        os.remove(out)                   # an old image must not pass for this run's
     unreal.AutomationLibrary.take_high_res_screenshot(1920, 1080, out, camera)
-    state["current"] = out
-
+    state["current"] = (name, out, t)
 
 
 def start():
+    import time
+    state["started"] = time.time()
     stage_path = os.environ["TWIN_STAGE"].replace("\\", "/")
+    state["stage"] = stage_path
     state["out"] = os.environ["TWIN_OUT"].replace("\\", "/")
     state["queue"] = os.environ["TWIN_CAMERAS"].split(",")
     state["views"] = json.load(open(os.environ["TWIN_VIEWS"], encoding="utf-8"))["views"]

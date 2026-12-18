@@ -58,7 +58,21 @@ def build(model):
     DS.build_set(model, CHECKPOINT, HERE.parent, "PL", "Piping", OFFICE, "EAP-A1", views, ISSUE,
                  properties={"Exclude": "IfcSpace + IfcOpeningElement + IfcDistributionPort"},
                  underlay=LAYOUT_CSS, grid=False, project="Moorbrück gas plant")
+    LOG.clear()
     label(model)
+    import collections
+    import csv
+    with open(HERE.parent / "layouts" / f"line-labels-{CHECKPOINT}.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["Layout", "Line", "Result", "Reason"])
+        writer.writeheader()
+        writer.writerows(LOG)
+    results = collections.Counter(row["Result"] for row in LOG)
+    print(f"  line numbers: {len(LOG)} eligible, {results['clear of pipes']} clear of pipes, "
+          f"{results['on a pipe: no clear place']} on a pipe, {results['omitted']} omitted; "
+          f"{len({row['Line'] for row in LOG if row['Result'] != 'omitted'})} lines numbered somewhere")
+    for row in LOG:
+        if row["Result"] != "clear of pipes":
+            print(f"    {row['Layout']}: {row['Line']}, {row['Result']}")
     return model
 
 
@@ -93,6 +107,9 @@ def _candidates(mine, length, placed, others):
                            (c - HEIGHT / 2, mid - length / 2, c + HEIGHT / 2, mid + length / 2))
                     if not _overlaps(box, placed) and not _overlaps(box, others):
                         yield k, mid, c, box
+
+
+LOG = []   # one row per eligible line and layout: written to layouts/line-labels.csv
 
 
 def label(model):
@@ -135,6 +152,8 @@ def label(model):
                 runs.append((r, k, lo, hi, other, half, box))
         for r in sorted(routes, key=lambda r: -RT.od(r.line.dn)):          # the big lines choose first
             mine = sorted((x for x in runs if x[0] is r), key=lambda x: -(x[3] - x[2]))
+            if not mine:
+                continue                      # no run of 2 m or more above grade here: not eligible
             others = [x[6] for x in runs if x[0] is not r]
             length = len(r.line.number) * CHAR
             found = None
@@ -142,6 +161,9 @@ def label(model):
                 found = next(_candidates(mine, length, placed, others if strict else []), None)
                 if found:
                     break
+            LOG.append({"Layout": camera.Name, "Line": r.line.number,
+                        "Result": ("clear of pipes" if strict else "on a pipe: no clear place") if found else "omitted",
+                        "Reason": "" if found else "no place on its runs clear of the other labels"})
             if not found:
                 continue
             k, mid, c, box = found

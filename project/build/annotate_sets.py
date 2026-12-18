@@ -21,6 +21,7 @@ import numpy as np
 import ifcopenshell.api.document
 import ifcopenshell.geom
 import ifcopenshell.util.element
+import ifcopenshell.util.placement
 
 import drawing_sets as DS
 import drawings
@@ -168,7 +169,8 @@ def tag_runs(model, classes):
 
 
 # --- electrical symbols ------------------------------------------------------------------------
-SYMBOLS = {   # IFC class (and a name that picks a variant): symbol id
+EMERGENCY_TYPES = {"EM-3"}   # luminaire types that are emergency luminaires: the symbol with the bar
+SYMBOLS = {   # IFC class: symbol id
     "IfcOutlet": "ele-socket", "IfcLightFixture": "ele-luminaire", "IfcSensor": "ele-detector",
     "IfcAlarm": "ele-call-point", "IfcElectricDistributionBoard": "ele-board"}
 SYMBOLS_SVG = """<?xml version="1.0" encoding="utf-8" ?>
@@ -192,8 +194,10 @@ SYMBOLS_SVG = """<?xml version="1.0" encoding="utf-8" ?>
 """
 # The fittings' own outlines give way to the symbols.
 SYMBOL_CSS = """
-/* Chapter 77.3: electrical fittings are drawn as symbols, so their outlines are left out. */
-.IfcOutlet, .IfcLightFixture, .IfcSensor, .IfcAlarm, .IfcProtectiveDevice, .IfcSwitchingDevice { display: none !important; }
+/* Chapter 77.3: the electrical fittings that get a symbol have their outlines left out, exactly
+   the classes in SYMBOLS. Protective and switching devices get no symbol of their own: they are
+   inside their boards, and the boards' symbols stand for them, so they aren't drawn at all. */
+.IfcOutlet, .IfcLightFixture, .IfcSensor, .IfcAlarm, .IfcElectricDistributionBoard { display: none !important; }
 """
 
 
@@ -206,32 +210,62 @@ def symbols(model, folder, stylesheet):
     if SYMBOL_CSS.strip() not in css.read_text(encoding="utf-8"):
         css.write_text(css.read_text(encoding="utf-8") + SYMBOL_CSS, encoding="utf-8")
     plan_context = drawings.context(model, "Plan", "PLAN_VIEW")
-    fittings = [(e, lo, hi) for e, lo, hi in _shapes(model, [e for c in SYMBOLS for e in model.by_type(c)])]
-    placed = 0
-    for camera, (x0, y0, x1, y1), z_lo, z_hi in _plans(model):
-        z = z_hi - OFFSET
-        for element, lo, hi in fittings:
-            cx, cy, cz = (lo + hi) / 2
-            if not (x0 <= cx <= x1 and y0 <= cy <= y1 and z_lo <= cz <= z_hi):
-                continue
-            symbol = next(s for c, s in SYMBOLS.items() if element.is_a(c))
-            if symbol == "ele-luminaire" and "emergency" in (element.Name or "").lower():
+    # Each fitting goes on the plan of the storey it's contained in, and on no other: choosing by
+    # where its middle falls between a plan's cut and its depth put Level 5's ceiling lights on the
+    # roof plan as well, since the two plans' ranges overlap, and left out fittings outside them.
+    plans = list(_plans(model))
+    storeys = model.by_type("IfcBuildingStorey")
+    plan_storey = {}
+    for camera, *_ in plans:
+        named = [s for s in storeys if s.Name.upper() in camera.Name.upper()]
+        plan_storey[camera.id()] = max(named, key=lambda s: len(s.Name)) if named else None
+    elements = [e for c in SYMBOLS for e in model.by_type(c)]
+    centres = {e: (lo + hi) / 2 for e, lo, hi in _shapes(model, elements)}
+    for element in elements:
+        if element not in centres:   # no body: its placement
+            centres[element] = np.array(ifcopenshell.util.placement.get_local_placement(element.ObjectPlacement)[:3, 3])
+    placed, omitted, by_name = 0, [], 0
+    for element in elements:
+        storey = ifcopenshell.util.element.get_container(element)
+        while storey is not None and not storey.is_a("IfcBuildingStorey"):
+            storey = ifcopenshell.util.element.get_aggregate(storey)
+        cx, cy, cz = centres[element]
+        views = [(camera, z_hi) for camera, (x0, y0, x1, y1), z_lo, z_hi in plans
+                 if plan_storey[camera.id()] == storey and x0 <= cx <= x1 and y0 <= cy <= y1]
+        if not views:
+            omitted.append(f"#{element.id()} {element.Name}")
+            continue
+        symbol = next(s for c, s in SYMBOLS.items() if element.is_a(c))
+        if symbol == "ele-luminaire":
+            kind = ifcopenshell.util.element.get_type(element)
+            if kind and kind.Name in EMERGENCY_TYPES:
                 symbol = "ele-luminaire-emergency"
-            drawings.add_annotation(model, camera, "TEXT", _at(cx, cy, z), plan_context,
+            elif "emergency" in (element.Name or "").lower():
+                symbol, by_name = "ele-luminaire-emergency", by_name + 1
+        for camera, z_hi in views:
+            drawings.add_annotation(model, camera, "TEXT", _at(cx, cy, z_hi - OFFSET), plan_context,
                                     [drawings.text_literal(model, " ")], product=element,
                                     properties={"Symbol": symbol})
             placed += 1
+    print(f"  symbols: {placed} placed for {len(elements)} fittings, {len(omitted)} on no plan")
+    for name in omitted:
+        print(f"    no plan for {name}")
+    if by_name:
+        print(f"  warning: {by_name} emergency luminaires found by name only, not by type")
     return placed
 
 
 # --- sections ------------------------------------------------------------------------------------
 def inset_references(camera, inset=1.5):
-    """Pull the ends of a section's vertical reference lines (the other section, the grid) inside its crop.
+    """Pull the ends of a drawing's reference lines (sections, and on sections the grid) inside its crop.
 
-    Bonsai draws them the full height of the section's box, so their bubbles sit on the crop's top and
-    bottom edges, and the crop cuts them in half: the first issue's six section sheets printed the
-    reciprocal section mark and the grid bubbles cut. Moving each end in by `inset` metres (1.5 m is
-    15 mm at 1:100) leaves room for a bubble."""
+    Bonsai draws a reference line to the edge of the view, so the bubble at its end sits on the crop's
+    edge and the crop cuts it in half: the first issue's six section sheets printed the reciprocal
+    section mark cut, and every Building A plan printed the top end of the section through the shaft
+    cut. Each end of an axis-aligned line that's within `inset` of the crop is moved to `inset` metres
+    inside it (1.5 m is 15 mm at 1:100), leaving room for the whole bubble and its number."""
+    block = camera.Representation.Representations[0].Items[0].TreeRootExpression
+    half = (block.XLength / 2, block.YLength / 2)
     for rel in drawings.drawing_group(camera).IsGroupedBy:
         for annotation in rel.RelatedObjects:
             if not annotation.is_a("IfcAnnotation") or annotation.ObjectType not in ("SECTION", "GRID"):
@@ -242,13 +276,17 @@ def inset_references(camera, inset=1.5):
                         if not curve.is_a("IfcIndexedPolyCurve"):
                             continue
                         points = [list(p) for p in curve.Points.CoordList]
-                        if len(points) != 2 or abs(points[0][0] - points[1][0]) > 1e-6:
-                            continue          # only vertical lines: the ones that run to the crop's top and bottom
-                        lo, hi = sorted((0, 1), key=lambda i: points[i][1])
-                        if points[hi][1] - points[lo][1] <= 4 * inset:
+                        if len(points) != 2:
                             continue
-                        points[lo][1] += inset
-                        points[hi][1] -= inset
+                        for axis in (0, 1):
+                            other = 1 - axis
+                            if abs(points[0][other] - points[1][other]) > 1e-6:
+                                continue          # not a line along this axis
+                            limit = half[axis] - inset
+                            if abs(points[0][axis] - points[1][axis]) <= 2 * inset:
+                                continue
+                            for point in points:
+                                point[axis] = max(-limit, min(limit, point[axis]))
                         curve.Points.CoordList = [tuple(p) for p in points]
 
 
@@ -276,8 +314,15 @@ def add_sections(model, checkpoint, folder, letter, discipline, titleblock, issu
         DS.write_layout(folder, sheet, titleblock, reference, camera, max(40.0, (DS.PAPER[0] - dw) / 2), 60.0)
         rows.append({"Sheet": identification, "Title": name, "Discipline": discipline, "Revision": revision,
                      "Date": date, "Description": description})
-    for camera, *_ in _plans(model):
+    # Once both sections exist, each gets the other's mark: synced as it was made, the first had none
+    # for the second, and Bonsai added it later, at full height, cut by the crop on the corridor
+    # sections. Then every plan gets both, and every end is pulled inside its crop.
+    sections = [c for c in model.by_type("IfcAnnotation") if c.ObjectType == "DRAWING"
+                and (ifcopenshell.util.element.get_pset(c, "EPset_Drawing") or {}).get("TargetView") == "SECTION_VIEW"
+                and c.Name.startswith(f"{letter} SECTION")]
+    for camera in sections + [c for c, *_ in _plans(model)]:
         drawings.sync_references(model, camera)
+        inset_references(camera)
     register = folder / "drawings" / "register.csv"
     existing = list(csv.DictReader(open(register, encoding="utf-8"))) if register.exists() else []
     keep = [r for r in existing if r["Sheet"] not in {row["Sheet"] for row in rows}]

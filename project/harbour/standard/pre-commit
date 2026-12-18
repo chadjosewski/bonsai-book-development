@@ -1,0 +1,102 @@
+#!/bin/sh
+# Pre-commit hook: refuse a commit if an issued model, as staged,
+# fails the office's checks (Chapter 57).
+#
+# It checks the staged copies of the models, and of the policy
+# (issue-checks.json), the IDS files and the checker they use: not
+# the files on disk, which may have changed since `git add`.
+#
+# Repository layout it expects:
+#   issue/            issued models, *.ifc, in subfolders too
+#   issue-checks.json the project's policy
+#   ids/              the IDS files the policy names
+#   standard/check_issue.py
+#
+# Install: copy to .git/hooks/pre-commit. On macOS and Linux, also
+# run: chmod +x .git/hooks/pre-commit
+# It runs `python`; set PYTHON to use another interpreter.
+# File names with a line break in them aren't supported.
+#
+# A hook can be skipped (git commit --no-verify): run the same check
+# again in CI on what's pushed (Chapter 90).
+
+set -u
+PYTHON=${PYTHON:-python}
+snapshot=$(mktemp -d) || exit 1
+trap 'rm -rf "$snapshot"' EXIT
+trap 'exit 1' INT TERM
+changed="$snapshot/.changed"
+
+# The policy must be staged: without it nothing can be checked.
+if ! git ls-files --error-unmatch issue-checks.json >/dev/null 2>&1
+then
+    echo "issue-checks.json isn't in the repository: no policy."
+    exit 1
+fi
+
+# Which models: the issued models staged in this commit. If the
+# policy, an IDS file or the checker changed, every issued model.
+rules_changed=$(git diff --cached --name-only --diff-filter=ACMRD \
+    -- issue-checks.json ids standard/check_issue.py)
+if [ -n "$rules_changed" ]
+then
+    git ls-files -z -- 'issue/*.ifc' > "$changed" || exit 1
+else
+    git diff --cached --name-only -z --diff-filter=ACMR \
+        -- 'issue/*.ifc' > "$changed" || exit 1
+fi
+
+# Copy the staged files into the snapshot: the models, the policy,
+# the IDS files and the checker.
+if ! { tr '\0' '\n' < "$changed"
+       echo issue-checks.json
+       echo standard/check_issue.py
+       git ls-files -- ids; } |
+     git checkout-index --prefix="$snapshot/" --stdin
+then
+    echo "Couldn't copy the staged files to check them."
+    exit 1
+fi
+
+status=0
+selected=0
+checked=0
+while IFS= read -r model
+do
+    [ -n "$model" ] || continue
+    selected=$((selected + 1))
+    if [ ! -f "$snapshot/$model" ]
+    then
+        echo "$model: not copied, so not checked."
+        status=1
+        continue
+    fi
+    if ! "$PYTHON" "$snapshot/standard/check_issue.py" \
+        "$snapshot/$model" --config "$snapshot/issue-checks.json"
+    then
+        echo "$model fails the office's checks."
+        status=1
+    fi
+    checked=$((checked + 1))
+done <<EOF
+$(tr '\0' '\n' < "$changed")
+EOF
+
+if [ "$checked" -ne "$selected" ]
+then
+    echo "$selected model(s) staged, $checked checked."
+    status=1
+fi
+
+# Removing an issued model is a decision, not an accident: commit
+# it with --no-verify, and say why in the message.
+if git diff --cached --name-only --diff-filter=D \
+    -- 'issue/*.ifc' | grep -q .
+then
+    echo "An issued model is being deleted."
+    echo "If that's intended, commit with --no-verify."
+    status=1
+fi
+
+[ "$status" -eq 0 ] && echo "$checked issued model(s) pass."
+exit $status

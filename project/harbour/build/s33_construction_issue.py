@@ -7,7 +7,8 @@ register gets a row for each. The sheets are created by scripts/drawings/create_
 site model linked for the site plan as Chapter 65 does. The register is sorted by date, and the
 register sheet's schedule is made big enough to show it all. The door and room schedules on A-601 are
 written again from this model (step 24's write_schedules): since step 24 the apartments have become
-rooms, the riser shaft has taken area from eight rooms and new doors have marks, and a schedule left
+rooms, the riser shaft has taken area from six spaces (00.07, 01.02, 02.02, 03.02, and
+04.54 and 05.54, the living rooms of apartments 04.05 and 05.05) and new doors have marks, and a schedule left
 as step 24 wrote it would issue the design figures.
 
 Licence: GPL-3.0-or-later.

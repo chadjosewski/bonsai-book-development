@@ -191,5 +191,7 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
 .cut.IfcPlate, .cut.IfcCurtainWall { fill: #e4e4e4 !important; }
 .IfcAnnotation.PredefinedType-GRID path { stroke: #707070 !important; }
 
-/* Chapter 77.3: electrical fittings are drawn as symbols, so their outlines are left out. */
-.IfcOutlet, .IfcLightFixture, .IfcSensor, .IfcAlarm, .IfcProtectiveDevice, .IfcSwitchingDevice { display: none !important; }
+/* Chapter 77.3: the electrical fittings that get a symbol have their outlines left out, exactly
+   the classes in SYMBOLS. Protective and switching devices get no symbol of their own: they are
+   inside their boards, and the boards' symbols stand for them, so they aren't drawn at all. */
+.IfcOutlet, .IfcLightFixture, .IfcSensor, .IfcAlarm, .IfcElectricDistributionBoard { display: none !important; }

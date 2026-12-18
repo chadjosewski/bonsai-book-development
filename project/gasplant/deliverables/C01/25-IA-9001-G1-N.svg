@@ -24,6 +24,7 @@
 <text x="650" y="216">PIPE-G1-DN25</text><text x="975" y="216" text-anchor="end">2.4 m</text>
 <text x="650" y="232">BALL-CL150-DN25</text><text x="975" y="232" text-anchor="end">1</text>
 <text x="650" y="262" font-weight="bold">Pipe class</text><text x="975" y="262" text-anchor="end">G1, Class 150</text>
-<text x="650" y="292" font-weight="bold">Spools</text><text x="975" y="292" text-anchor="end">1, 0 field welds</text>
+<text x="650" y="292" font-weight="bold">Spools</text><text x="975" y="292" text-anchor="end">1, 0 field joints, threaded</text>
 <text x="650" y="308">S1: 2.2 m</text>
+<text x="650" y="324">Loose pipe, with the valves</text><text x="975" y="324" text-anchor="end">0.1 m</text>
 </svg>

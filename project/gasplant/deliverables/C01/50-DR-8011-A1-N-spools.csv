@@ -1,5 +1,6 @@
-Line,Spool,PipeLength_m,Fittings,Envelope_m
-50-DR-8011-A1-N,S1,11.44,2,10.5 x 1.2 x 0.1
-50-DR-8011-A1-N,S2,8.34,0,8.3 x 0.0 x 0.0
-50-DR-8011-A1-N,S3,8.34,0,8.3 x 0.0 x 0.0
-50-DR-8011-A1-N,S4,8.64,1,8.4 x 0.4 x 0.0
+Line,Spool,Kind,PipeLength_m,Fittings,CentrelineExtents_m
+50-DR-8011-A1-N,S1,spool,11.44,2,10.5 x 1.2 x 0.1
+50-DR-8011-A1-N,S2,spool,8.34,0,8.3 x 0.0 x 0.0
+50-DR-8011-A1-N,S3,spool,8.34,0,8.3 x 0.0 x 0.0
+50-DR-8011-A1-N,S4,spool,8.64,1,8.4 x 0.4 x 0.0
+50-DR-8011-A1-N,L1,loose pipe,0.10,0,0.1 x 0.0 x 0.0

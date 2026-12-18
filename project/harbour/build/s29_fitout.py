@@ -163,6 +163,7 @@ def build(model):
             ifcopenshell.api.root.remove_product(model, product=apartment)
 
     _mark_new_doors(model)
+    print(f"  {_tag_new_doors(model)} new doors tagged on the plans")
     for rel in model.by_type("IfcRelAssociatesClassification"):     # the apartments' Uniclass code, now unused
         if not rel.RelatedObjects:
             reference = rel.RelatingClassification
@@ -194,6 +195,38 @@ def _retag(model, apartment, rooms, centres):
                                         [drawings.text_literal(model, t) for t in texts], product=room,
                                         properties=properties)
             ifcopenshell.api.root.remove_product(model, product=tag)
+
+
+def _tag_new_doors(model):
+    """A plan tag on each marked door that has none, on its storey's plan, as Chapter 62's doors have:
+    the fit-out's and the basement's new doors were marked and scheduled, but not tagged, so 54 marks
+    on A-601 led to no plan."""
+    import ifcopenshell.geom
+    settings = ifcopenshell.geom.settings()
+    settings.set("use-world-coords", True)
+    tagged = {r.RelatingProduct for r in model.by_type("IfcRelAssignsToProduct")
+              if any(o.is_a("IfcAnnotation") for o in r.RelatedObjects)}
+    cameras = [c for c in model.by_type("IfcAnnotation") if c.ObjectType == "DRAWING"
+               and (ifcopenshell.util.element.get_pset(c, "EPset_Drawing") or {}).get("TargetView") == "PLAN_VIEW"]
+    plan_context = drawings.context(model, "Plan", "PLAN_VIEW")
+    added = 0
+    for door in model.by_type("IfcDoor"):
+        if not door.Tag or door in tagged:
+            continue
+        storey = ifcopenshell.util.element.get_container(door)
+        while storey is not None and not storey.is_a("IfcBuildingStorey"):
+            storey = ifcopenshell.util.element.get_aggregate(storey)
+        camera = next((c for c in cameras if storey and f" {storey.Name.upper()} PLAN" in c.Name), None)
+        if camera is None:
+            print(f"  no plan for door {door.Tag}")
+            continue
+        x, y, _ = annotation._centre(settings, door)
+        z = float(drawings._matrix(camera)[2][3]) - annotation.OFFSET
+        drawings.add_annotation(model, camera, "TEXT", annotation._at(x, y, z), plan_context,
+                                [drawings.text_literal(model, "{{Tag}}")], product=door,
+                                properties={**annotation.TAG, "Symbol": "door-tag"})
+        added += 1
+    return added
 
 
 def _mark_new_doors(model):

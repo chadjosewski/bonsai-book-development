@@ -29,4 +29,5 @@
 <text x="650" y="278" font-weight="bold">Pipe class</text><text x="975" y="278" text-anchor="end">A1, Class 150</text>
 <text x="650" y="308" font-weight="bold">Spools</text><text x="975" y="308" text-anchor="end">1, 0 field welds</text>
 <text x="650" y="324">S1: 2.8 m</text>
+<text x="650" y="340">Loose pipe, with the valves</text><text x="975" y="340" text-anchor="end">0.1 m</text>
 </svg>

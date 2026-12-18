@@ -1,4 +1,4 @@
-"""Chapter 57: validating before patching. Validate, purge unused representations, give the
+"""Chapter 67.1: validating before patching. Validate, purge unused representations, give the
 railing type its ElementType, validate again. In v1 the validation found 24 unused axis
 representations and RL01 missing the ElementType its USERDEFINED type requires; the build
 scripts never leave orphaned representations, and Chapter 19's step already gives RL01 an

@@ -45,4 +45,5 @@
 <text x="650" y="324" font-weight="bold">Spools</text><text x="975" y="324" text-anchor="end">2, 1 field welds</text>
 <text x="650" y="340">S1: 5.2 m</text>
 <text x="760" y="340">S2: 3.8 m</text>
+<text x="650" y="356">Loose pipe, with the valves</text><text x="975" y="356" text-anchor="end">0.1 m</text>
 </svg>

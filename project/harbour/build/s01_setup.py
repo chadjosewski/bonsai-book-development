@@ -3,7 +3,7 @@
 IFC4 in metres; georeferenced to EPSG:25832 with grid A/1 at the project origin and the grid
 turned 2.3° from the map's north; the site, Building A with its eight storeys and Building B (the
 warehouse) with its two; Building A's grid; and every type in § 5 with its materials. Part 7's
-first chapter (42) makes the same in Bonsai.
+first chapter (44) makes the same in Bonsai.
 
 Licence: GPL-3.0-or-later.
 """

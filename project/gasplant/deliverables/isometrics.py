@@ -9,7 +9,7 @@ For each line, follows its elements port to port from the start, and writes:
 - <line>.pcf: the same line as a Piping Component File, the plain-text format that isometric
   generators and many plant design tools read: one block per component, with its end points.
 With --spools (Chapter 105.2) the line is also split into shop spools, and the sketch marks each spool
-and every field weld, with a spool list beside the bill of materials and in <line>-spools.csv.
+and every site joint (a field weld, or for the threaded class G1 a threaded field joint), with a spool list beside the bill of materials and in <line>-spools.csv.
 
 Licence: GPL-3.0-or-later.
 """
@@ -28,6 +28,26 @@ model = ifcopenshell.open(sys.argv[1])
 SPOOLS = "--spools" in sys.argv
 ENVELOPE = (12.0, 3.0, 3.0)   # what a spool may measure to go on a lorry and through a galvanising bath, in m
 COS, SIN = math.cos(math.radians(30)), math.sin(math.radians(30))
+
+
+# How each class's pieces are joined, for the PCF's SKEYs and the sketch's marks. A1, B1 and C1 are
+# butt-welded with flanged valves (pipe-classes.csv); G1, instrument air, is galvanised and threaded,
+# with threaded ball valves: its site joints are threaded unions, not welds, and its PCF symbols are
+# the screwed ones. A transport split is a site joint of the class's kind.
+WELDED = {"valve": "VVFL", "elbow": "ELBW", "tee": "TEBW", "flange": "FLWN", "cap": "CPBW",
+          "mark": "FW", "joints": "field welds"}
+JOINTS = collections.defaultdict(lambda: WELDED, {
+    "G1": {"valve": "VBSC", "elbow": "ELSC", "tee": "TESC", "flange": "FLSC", "cap": "CPSC",
+           "mark": "FJ", "joints": "field joints, threaded"}})
+
+
+def class_code(number, parts):
+    """The line's one pipe class code, from its pipe segments. A line with two (a specification break)
+    stops here: this demonstration's joint rules and PCF header assume one class per line."""
+    codes = {E.get_pset(E.get_type(e), "MBR_PipeClass", "PipeClass") for e, *_ in parts if e.is_a("IfcPipeSegment")}
+    if len(codes) != 1 or None in codes:
+        raise ValueError(f"{number}: pipe classes {sorted(map(str, codes))}: one expected")
+    return codes.pop()
 
 
 def pipe_class(number, parts):
@@ -129,19 +149,27 @@ def spools(parts):
         result.append(current)
     # A short piece of pipe alone between two flanged joints isn't worth a spool of its own: a pup,
     # supplied loose with the valve, as the bill of materials already counts its pipe.
+    # It's listed as loose pipe, so the spool list and the PCF's pipe lengths reconcile.
     pup = lambda g: all(kind(e) == "PIPE" for e, *_ in g) and sum(np.linalg.norm(b - a) for _, (a, _), (b, _), _ in g) < 0.3
-    return [g for g in result if not pup(g)], welds
+    return [g for g in result if not pup(g)], welds, [g for g in result if pup(g)]
 
 
-def spool_rows(number, groups):
+def spool_rows(number, groups, loose=()):
+    """One row per spool, then one per loose piece of pipe. CentrelineExtents_m is the spread of the
+    pieces' centreline end points along each axis, largest first: an approximate test against the
+    transport envelope, which leaves out the pipe's outside diameter, the fittings' bodies, branch
+    stubs and packing. A straight spool has two zero extents. Check the real size on the model
+    before booking the lorry."""
     rows = []
-    for n, group in enumerate(groups, start=1):
+    for n, group in enumerate(list(groups) + list(loose), start=1):
+        is_loose = n > len(groups)
         pipe = sum(np.linalg.norm(b - a) for e, (a, _), (b, _), _ in group if kind(e) == "PIPE")
         fittings = sum(1 for e, *_ in group if kind(e) != "PIPE")
         pts = np.array([p for _, (a, _), (b, _), _ in group for p in (a, b)])
         size = sorted(pts.max(axis=0) - pts.min(axis=0), reverse=True)
-        rows.append({"Line": number, "Spool": f"S{n}", "PipeLength_m": f"{pipe:.2f}", "Fittings": fittings,
-                     "Envelope_m": " x ".join(f"{v:.1f}" for v in size)})
+        rows.append({"Line": number, "Spool": f"L{n - len(groups)}" if is_loose else f"S{n}",
+                     "Kind": "loose pipe" if is_loose else "spool", "PipeLength_m": f"{pipe:.2f}", "Fittings": fittings,
+                     "CentrelineExtents_m": " x ".join(f"{v:.1f}" for v in size)})
     return rows
 
 
@@ -171,27 +199,30 @@ def corner(inlet, outlet):
 def pcf(number, parts):
     out = ["ISOGEN-FILES ISOGEN.FLS", "UNITS-BORE MM", "UNITS-CO-ORDS MM", "UNITS-WEIGHT KGS", "UNITS-BOLT-DIA MM",
            "UNITS-BOLT-LENGTH MM", f"PIPELINE-REFERENCE {number}",
-           f"    PIPING-SPEC {E.get_pset(parts[0][0], 'MBR_Line', 'PipeClass')}"]
+           f"    PIPING-SPEC {class_code(number, parts)}"]
+    joint = JOINTS[class_code(number, parts)]
     mm = lambda p: " ".join(f"{v * 1000:.1f}" for v in p)
     for e, (a, da), (b, db), branch in parts:
         k, d = kind(e), bore(e)
-        if k == "CAP":
-            continue
         out.append(k)
+        if k == "CAP":                 # a cap has one end
+            out.append(f"    END-POINT {mm(a)} {d}")
+            out.append(f"    SKEY {joint['cap']}")
+            continue
         out.append(f"    END-POINT {mm(a)} {d}")
         out.append(f"    END-POINT {mm(b)} {d}")
         if k == "ELBOW":
             out.append(f"    CENTRE-POINT {mm(corner((a, da), (b, db)))}")
-            out.append("    SKEY ELBW")
+            out.append(f"    SKEY {joint['elbow']}")
         elif k == "TEE":
             out.append(f"    CENTRE-POINT {mm((a + b) / 2)}")
             out.append(f"    BRANCH1-POINT {mm(branch[0][0])} {d}")
-            out.append("    SKEY TEBW")
+            out.append(f"    SKEY {joint['tee']}")
         elif k == "VALVE":
-            out.append("    SKEY VVFL")
+            out.append(f"    SKEY {joint['valve']}")
             out.append(f"    ITEM-DESCRIPTION {E.get_type(e).Name if E.get_type(e) else e.Name}")
         elif k == "FLANGE":
-            out.append("    SKEY FLWN")
+            out.append(f"    SKEY {joint['flange']}")
     with open(f"{number}.pcf", "w", encoding="utf-8", newline="\r\n") as stream:
         stream.write("\n".join(out) + "\n")
 
@@ -274,7 +305,8 @@ def svg(number, parts):
     s.append('<polygon points="' + " ".join(f"{v[0]:.1f},{v[1]:.1f}" for v in head) + '" fill="#1a1a1a"/>')
     s.append(f'<text x="{tip[0] - 4:.1f}" y="{tip[1] - 6:.1f}" text-anchor="end" font-weight="bold">N</text>')
     if SPOOLS:
-        groups, welds = spools(parts)
+        groups, welds, loose = spools(parts)
+        joint = JOINTS[class_code(number, parts)]
         def below(a, b):                    # the side of a run away from its dimension, as a unit vector
             u = (b - a) / (np.linalg.norm(b - a) or 1)
             n = np.array([u[1], -u[0]]) if u[1] <= 0 or abs(u[0]) < 0.2 else np.array([-u[1], u[0]])
@@ -290,7 +322,7 @@ def svg(number, parts):
             v = np.array([-u[1], u[0]]) * 7
             t = c + below(a_, b_) * 16
             s.append(f'<line x1="{c[0] - v[0]:.1f}" y1="{c[1] - v[1]:.1f}" x2="{c[0] + v[0]:.1f}" y2="{c[1] + v[1]:.1f}" stroke="#c0392b" stroke-width="2"/>')
-            s.append(f'<text class="l" x="{t[0]:.1f}" y="{t[1] + 4:.1f}" text-anchor="middle" fill="#c0392b" font-size="10" font-weight="bold">FW</text>')
+            s.append(f'<text class="l" x="{t[0]:.1f}" y="{t[1] + 4:.1f}" text-anchor="middle" fill="#c0392b" font-size="10" font-weight="bold">{joint["mark"]}</text>')
         for n, group in enumerate(groups, start=1):   # each spool's mark beside its longest piece, away from the dimension
             e, (a, _), (b, _), _ = max(group, key=lambda g: np.linalg.norm(g[2][0] - g[1][0]))
             a_, b_ = to_svg(iso(a)), to_svg(iso(b))
@@ -318,13 +350,17 @@ def svg(number, parts):
     s.append(f'<text x="650" y="{y}" font-weight="bold">Pipe class</text><text x="975" y="{y}" text-anchor="end">'
              f'{pipe_class(number, parts)}</text>')
     if SPOOLS:
-        rows_ = spool_rows(number, groups)
+        rows_ = spool_rows(number, groups, loose)
+        shop = [r for r in rows_ if r["Kind"] == "spool"]
         y += 30
-        s.append(f'<text x="650" y="{y}" font-weight="bold">Spools</text><text x="975" y="{y}" text-anchor="end">{len(rows_)}, {len(welds)} field welds</text>')
-        for i, row in enumerate(rows_):     # three to a row: mark and pipe length
+        s.append(f'<text x="650" y="{y}" font-weight="bold">Spools</text><text x="975" y="{y}" text-anchor="end">{len(shop)}, {len(welds)} {joint["joints"]}</text>')
+        for i, row in enumerate(shop):     # three to a row: mark and pipe length
             if i % 3 == 0:
                 y += 16
             s.append(f'<text x="{650 + (i % 3) * 110}" y="{y}">{row["Spool"]}: {float(row["PipeLength_m"]):.1f} m</text>')
+        if loose_m := sum(float(r["PipeLength_m"]) for r in rows_ if r["Kind"] == "loose pipe"):
+            y += 16
+            s.append(f'<text x="650" y="{y}">Loose pipe, with the valves</text><text x="975" y="{y}" text-anchor="end">{loose_m:.1f} m</text>')
         with open(f"{number}-spools.csv", "w", encoding="utf-8", newline="") as stream:
             import csv
             writer = csv.DictWriter(stream, fieldnames=list(rows_[0]))

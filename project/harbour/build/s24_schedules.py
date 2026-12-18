@@ -45,20 +45,29 @@ def write_schedules(model, root):
     drawings.write_schedule(doors, root / "schedules" / "door-schedule.ods", wrap=["Marks"], limit=30)
 
     def area(space):
-        return ifcopenshell.util.element.get_pset(space, "Qto_SpaceBaseQuantities", "NetFloorArea") or 0.0
+        value = ifcopenshell.util.element.get_pset(space, "Qto_SpaceBaseQuantities", "NetFloorArea")
+        if value is None:   # unmeasured is an error, not a zero
+            raise ValueError(f"{space.Name} {space.LongName} has no NetFloorArea: quantify it before the schedule")
+        return value
 
     def codes(spaces, uniclass=True):
         return ", ".join(sorted({r.Identification for s in spaces for r in ifcopenshell.util.classification.get_references(s)
                                  if uniclass or not r.Identification.startswith("SL_")}))
 
+    # Only the apartments' zones become rows (step 29 names them by the apartment's number, with
+    # its long name); a room in two of them would be counted twice, so that stops the schedule.
     rows, grouped = [], set()
     for zone in model.by_type("IfcZone"):
+        if "apartment" not in (zone.LongName or ""):
+            continue
         rooms = [o for rel in zone.IsGroupedBy for o in rel.RelatedObjects if o.is_a("IfcSpace")]
         if not rooms:
             continue
+        if twice := grouped.intersection(rooms):
+            raise ValueError(f"{', '.join(r.Name for r in twice)} in more than one apartment")
         grouped.update(rooms)
         rows.append({"Room": zone.Name, "Use": f"{zone.LongName} ({len(rooms)} rooms)",
-                     "Codes": codes(rooms, uniclass=False), "Area (m²)": round(sum(area(r) for r in rooms), 1)})
+                     "Codes": codes(rooms, uniclass=False), "Area (m²)": round(sum(area(r) for r in rooms), 1)})   # summed unrounded, rounded once
     for space in model.by_type("IfcSpace"):
         if space not in grouped:
             rows.append({"Room": space.Name, "Use": space.LongName, "Codes": codes([space]),

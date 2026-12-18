@@ -122,4 +122,5 @@ def build(model):
     ifc5d.qto.edit_qtos(model, ifc5d.qto.quantify(model, set(made), ifc5d.qto.rules["IFC4QtoBaseQuantities"]))
     import s29_fitout
     s29_fitout._mark_new_doors(model)
+    print(f"  {s29_fitout._tag_new_doors(model)} new doors tagged on the plans")
     return model

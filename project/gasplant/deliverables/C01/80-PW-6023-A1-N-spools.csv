@@ -1,2 +1,4 @@
-Line,Spool,PipeLength_m,Fittings,Envelope_m
-80-PW-6023-A1-N,S1,2.13,0,2.1 x 0.0 x 0.0
+Line,Spool,Kind,PipeLength_m,Fittings,CentrelineExtents_m
+80-PW-6023-A1-N,S1,spool,2.13,0,2.1 x 0.0 x 0.0
+80-PW-6023-A1-N,L1,loose pipe,0.10,0,0.1 x 0.0 x 0.0
+80-PW-6023-A1-N,L2,loose pipe,0.10,0,0.1 x 0.0 x 0.0

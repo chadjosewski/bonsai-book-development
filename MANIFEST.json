@@ -1,0 +1,4387 @@
+{
+ "book_build": "69354ae",
+ "book_commit": "69354ae33967b54738529c1e82261930eb2eb553",
+ "note": "Every file the book links to, as of this build of the book. Check a download with its SHA-256.",
+ "files": [
+  {
+   "path": "LICENSE-CODE",
+   "bytes": 35149,
+   "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  {
+   "path": "ci/tools.yml",
+   "bytes": 3188,
+   "sha256": "d5e326304ab38ae591d970d2a5563e31149bd5b2b7d3d5a7a8585100c324ecbd"
+  },
+  {
+   "path": "drawings/C01/MBR-ISO-construction-C01.pdf",
+   "bytes": 1210836,
+   "sha256": "74a48fc531e649b3b4bf095a0a956ffadd69e9929c32a0421170f1084c0432eb"
+  },
+  {
+   "path": "drawings/C01/MBR-PL-construction-C01.pdf",
+   "bytes": 567154,
+   "sha256": "dfb63b09972074a6865a399e2d047a40ec49f0ba568f474f4ae27e93856946f0"
+  },
+  {
+   "path": "drawings/C01/RHQ-A-construction-C01.pdf",
+   "bytes": 6514244,
+   "sha256": "00b0304123edaf986d12f7140ce49f32ffe4dccbe8e20f8d2172d65e2a5f3e6f"
+  },
+  {
+   "path": "drawings/C01/RHQ-E-construction-C01.pdf",
+   "bytes": 278852,
+   "sha256": "6ce37d090f7df3f4f7f1b63ecb1f06029217b2046bf2600ecf364739248eb590"
+  },
+  {
+   "path": "drawings/C01/RHQ-L-construction-C01.pdf",
+   "bytes": 39727,
+   "sha256": "da1ee8d0b8d6c5df9157f01f6e6b89e9f110f94356ede0202956b296e1877532"
+  },
+  {
+   "path": "drawings/C01/RHQ-M-construction-C01.pdf",
+   "bytes": 304254,
+   "sha256": "0fb22f7f6b872faab1f883ed9da4bda71a1651179eb8e619c04faf8c9969de11"
+  },
+  {
+   "path": "drawings/C01/RHQ-P-construction-C01.pdf",
+   "bytes": 366222,
+   "sha256": "67e349a375a95385b0bb08fa0502673e63e30db0b429c5253c934f65f3bdaaf5"
+  },
+  {
+   "path": "drawings/C01/RHQ-S-construction-C01.pdf",
+   "bytes": 2608272,
+   "sha256": "df2dbb581839ccb360f76624d525f4d735b34d378d3719fb294e546c54ce6fb5"
+  },
+  {
+   "path": "project/README.md",
+   "bytes": 6624,
+   "sha256": "8b4966ec0c92efe991d09ecc64943866e48e170cb29196d7256f303b063bde0c"
+  },
+  {
+   "path": "project/build/annotate_sets.py",
+   "bytes": 20445,
+   "sha256": "6232a9c8ba12e884e42ea7f9f72fb2e09b0dd20bd9e0f0cc1b4e02b442d69913"
+  },
+  {
+   "path": "project/build/common.py",
+   "bytes": 6404,
+   "sha256": "3c2544d13e0e8c4f8b633696d9a84796718ba9548d2aec662190775793c69daa"
+  },
+  {
+   "path": "project/build/drawing_sets.py",
+   "bytes": 13363,
+   "sha256": "3a3492828fc36cceff4c9d272dd36d17d781af0c8808163f7996a1ee0e330912"
+  },
+  {
+   "path": "project/build/drawings.py",
+   "bytes": 25894,
+   "sha256": "711e727dd2b2654cba783b09e253db3d0bf7719c7170fc26896ad806f46470fe"
+  },
+  {
+   "path": "project/build/extract_assets.py",
+   "bytes": 3562,
+   "sha256": "af85ae9f49d090d5d2085c231021a0f5b1784496c1a55d6e60e1cc58e7d1db1c"
+  },
+  {
+   "path": "project/build/first/s08_first_project.py",
+   "bytes": 2197,
+   "sha256": "b891bdae143164f59aa1c0e1f69002b8fe0ae076ce89c546e048a4fb26ee7c10"
+  },
+  {
+   "path": "project/build/kmu/s09_project_setup.py",
+   "bytes": 2874,
+   "sha256": "a78e376f904749f28989b86d41a027dad44b7137b6e325456423e560859e969f"
+  },
+  {
+   "path": "project/build/kmu/s10_spatial_structure.py",
+   "bytes": 1336,
+   "sha256": "26fe7fd0251a4030251b075edb9832e016ed4871e27d60cfd85e0fa277a25cef"
+  },
+  {
+   "path": "project/build/kmu/s11_grids.py",
+   "bytes": 1505,
+   "sha256": "c380eeb84a2e15a4626c15df0094252896550e454cbe4a2501726adf3aa02c69"
+  },
+  {
+   "path": "project/build/kmu/s12_georeferenced.py",
+   "bytes": 702,
+   "sha256": "33e15848b690e811b90df17eb7a2cdca7cf5bf85d244350d9539181f71cf5747"
+  },
+  {
+   "path": "project/build/kmu/s13_libraries.py",
+   "bytes": 585,
+   "sha256": "8ea3857cbd40e3295f65d0338da6d2ad59631bcf35f377baa6e189322942a7b3"
+  },
+  {
+   "path": "project/build/kmu/s14_walls.py",
+   "bytes": 5107,
+   "sha256": "a009ad2e899274838da32d24f30f2d7374f384d33ed57b20db7e40d1bca9aae4"
+  },
+  {
+   "path": "project/build/kmu/s15_slabs.py",
+   "bytes": 4440,
+   "sha256": "e95ca46c5133ce73b2f7e949d33ee9e80b3eef6570102a2b0ea29b9677cf6b67"
+  },
+  {
+   "path": "project/build/kmu/s16_roofs.py",
+   "bytes": 582,
+   "sha256": "1d2870337d7fe875abc2912c93f31e931986d5d14f4d27d4adfdd57c2f034513"
+  },
+  {
+   "path": "project/build/kmu/s17_structure.py",
+   "bytes": 4712,
+   "sha256": "f11c0c4aad1c2602c4db2fa3a791cea7ebe220ac379bb2ac74eb7d27d11b1466"
+  },
+  {
+   "path": "project/build/kmu/s18_openings.py",
+   "bytes": 10744,
+   "sha256": "acb625d35fe7d10485642e9af60ce6e94219c9191b71e6bb7340d6f00d2dfa7e"
+  },
+  {
+   "path": "project/build/kmu/s19_stair.py",
+   "bytes": 5102,
+   "sha256": "b5b579640e11b28cd14d6af317a466c829b6535d474d844deb6789a8aecf862b"
+  },
+  {
+   "path": "project/build/kmu/s20_coverings.py",
+   "bytes": 5131,
+   "sha256": "91d6bbe028fe83d8351db626b32e8829088c8756440c958f2969e0ae89891dae"
+  },
+  {
+   "path": "project/build/kmu/s21_spaces.py",
+   "bytes": 3478,
+   "sha256": "7872c1346f12cb0ce89c4672d0054eb1f8a112f6bb99aa51795f06c0fa95d2fa"
+  },
+  {
+   "path": "project/build/kmu/s22_custom_elements.py",
+   "bytes": 1149,
+   "sha256": "ae74aa21314a5cf3111fb612da70a5bf4bddc179db9b271787ad243b556993f3"
+  },
+  {
+   "path": "project/build/kmu/s23_types.py",
+   "bytes": 2323,
+   "sha256": "17d21f10d03ab00c2324b35ceaf336d6ce4867d26faa9b042f5ef1a35ab9e8f8"
+  },
+  {
+   "path": "project/build/kmu/s24_materials.py",
+   "bytes": 2082,
+   "sha256": "0421579f54d97e2df23cd945f0189a26d1f3298bbf1816384b69982bbd1c3fa7"
+  },
+  {
+   "path": "project/build/kmu/s25_psets.py",
+   "bytes": 2692,
+   "sha256": "399a5b662688fe3df93642612d58634dd02acedba2c71ac59170021668265a85"
+  },
+  {
+   "path": "project/build/kmu/s26_classification.py",
+   "bytes": 2696,
+   "sha256": "3292cd9f9fedeb356bb3d481c8c0752d6479aaa559b7c68f2c6ee3915db0d3cb"
+  },
+  {
+   "path": "project/build/kmu/s27_bulk.py",
+   "bytes": 1017,
+   "sha256": "ab41a06c57005fb87e0dffb094d8b98b1153edf8f838593c01a29b42a9c206d8"
+  },
+  {
+   "path": "project/build/kmu/s28_validated.py",
+   "bytes": 1334,
+   "sha256": "ba8ddbc7cac485f703e2688d749a9d96ed29a1385df5d8726864dc164c282db0"
+  },
+  {
+   "path": "project/build/kmu/s29_drawings.py",
+   "bytes": 2524,
+   "sha256": "508cfaa633ff508828f0099c11ec19973ab3711e2c6aa57c99ef45aa4778a4f9"
+  },
+  {
+   "path": "project/build/kmu/s30_annotation.py",
+   "bytes": 5767,
+   "sha256": "7f542252439e3d4da388241e1765ea7b3f8d3a614abd8f353b48c3494bea6c5b"
+  },
+  {
+   "path": "project/build/kmu/s31_styles.py",
+   "bytes": 741,
+   "sha256": "5b64287395596e3a8926096797bcdb5fd1b8892e070f2cdb53139e77641996b6"
+  },
+  {
+   "path": "project/build/kmu/s32_sheets.py",
+   "bytes": 1086,
+   "sha256": "14c01b19309d8aa3dc5e34d9b2e946e572470b34923b11bcb94c450109214252"
+  },
+  {
+   "path": "project/build/kmu/s33_schedules.py",
+   "bytes": 707,
+   "sha256": "9e038c61e600d73e66634047eeff8b51379b44cacfa05cffdd42567d9958510a"
+  },
+  {
+   "path": "project/build/kmu/s34_quantities.py",
+   "bytes": 2522,
+   "sha256": "982d77594e64c4a89dcf28313cfdf453d051e3dd110f46df9ddd1a58e8d46723"
+  },
+  {
+   "path": "project/build/kmu/s35_costs.py",
+   "bytes": 3346,
+   "sha256": "8bbcc42f04d540bdae25f22867acc95bb69c6160f16df524acc631feb520f0e8"
+  },
+  {
+   "path": "project/build/kmu/s36_work_schedule.py",
+   "bytes": 4336,
+   "sha256": "082132cee5140b31708f8d42e4982ec3c790289989ec714967cca1853897a6ff"
+  },
+  {
+   "path": "project/build/kmu/s37_structural.py",
+   "bytes": 8183,
+   "sha256": "bebd5d3aa3db8fa765002e4d91be3fb078e5abab7459b946dc384d6311cfc52d"
+  },
+  {
+   "path": "project/build/kmu/s38_services.py",
+   "bytes": 8805,
+   "sha256": "a2a8625991bc67611c32743e62133a98311e350906004e1991fa7117860ed279"
+  },
+  {
+   "path": "project/build/kmu/s39_handover.py",
+   "bytes": 3329,
+   "sha256": "79b19417ec5895609b7541cb36c7e320ea3f0e9227a74afd5a6db3f0dbd25a80"
+  },
+  {
+   "path": "project/build/kmu/s40_federated.py",
+   "bytes": 2624,
+   "sha256": "4bcf7e1e74912a7f5aa4c91a42d7258ea3bd2b434bf68896f7d6eebceb0fb713"
+  },
+  {
+   "path": "project/build/kmu/s42_render.py",
+   "bytes": 6088,
+   "sha256": "b0e6a4925aeff875fb96bbc6b592897e49131fa3b1150c7ce8c757f187454480"
+  },
+  {
+   "path": "project/build/kmu/s58_validated.py",
+   "bytes": 2017,
+   "sha256": "70184745b986c073f019a38c8b8daa1debab0dce3b17ed689ec7c92fb7cca1b1"
+  },
+  {
+   "path": "project/build/kmu/s82_scripted.py",
+   "bytes": 1542,
+   "sha256": "7baabdc8cd5146e05387acd316eadebb32ec1f27ffbbedde153db83945c5e1fd"
+  },
+  {
+   "path": "project/build/libraries/IFC4 Demo Library.ifc",
+   "bytes": 84993,
+   "sha256": "c392eb23ecee3ecae019eeb13f2cae0356af46f14a731b34ab77056f03f48532"
+  },
+  {
+   "path": "project/build/libraries/KMU assets.ifc",
+   "bytes": 16867,
+   "sha256": "5f78642d04637ae7e6703d03b9f29c2eb84004fcbc509b5e11b4545976db1f40"
+  },
+  {
+   "path": "project/examples/first.yml",
+   "bytes": 318,
+   "sha256": "5b9b38e51cc3cbfcd5aa2e4d2c1e24c61de9d3818f9a05606ce0767713514577"
+  },
+  {
+   "path": "project/examples/harbour.yml",
+   "bytes": 3809,
+   "sha256": "405d7c7077066a413dd8c718833f60bedd7d26e82215c704729738db86cbcc4d"
+  },
+  {
+   "path": "project/examples/kmu.yml",
+   "bytes": 3751,
+   "sha256": "40bcbe9b4faae0577fd27cb79a1706397dab515b277fa99df96396d692d36c66"
+  },
+  {
+   "path": "project/first/08-first-project.ifc",
+   "bytes": 3742,
+   "sha256": "5d02714450c022ac4864c05dbc299d596b210770f355e6165b861f20dfd07ee7"
+  },
+  {
+   "path": "project/gasplant/BRIEF.md",
+   "bytes": 10823,
+   "sha256": "030d71dbee7ba3eff6c60bcd975d0cd6141a7c300bea646dcba8bbffe5f183ed"
+  },
+  {
+   "path": "project/gasplant/MBR-CIV.ifc",
+   "bytes": 54802,
+   "sha256": "2b7ae183178c0d0ce48869c9eebffe7785ffc4b4c829a06ab7532f09a79f9f75"
+  },
+  {
+   "path": "project/gasplant/MBR-EQP-C01.ifc",
+   "bytes": 109548,
+   "sha256": "47b2e17432b05f56d279de64801b7682e3895166c1ec15980224aa9a208553fd"
+  },
+  {
+   "path": "project/gasplant/MBR-EQP.ifc",
+   "bytes": 103376,
+   "sha256": "cf7dec7da2671582a545be04a5f85a2cc8e881a66066c66f7d0c7a50ca273719"
+  },
+  {
+   "path": "project/gasplant/MBR-PIP-C01-drawings.ifc",
+   "bytes": 1673132,
+   "sha256": "d129ce9572b92d0885bc881fbc96c21a019c48569d53fada821845af0f27bff0"
+  },
+  {
+   "path": "project/gasplant/MBR-PIP-C01-layouts.ifc",
+   "bytes": 1512931,
+   "sha256": "f9983f5862ed4af6b577ff62f5f71b3fed386bd7e5d57866ac2b9058dafc2a5d"
+  },
+  {
+   "path": "project/gasplant/MBR-PIP-C01.ifc",
+   "bytes": 1396995,
+   "sha256": "52a73c777cc8ad13fc5205173d33d279fa1e76a13d4bbef4051673069d23fd27"
+  },
+  {
+   "path": "project/gasplant/MBR-PIP.ifc",
+   "bytes": 1371246,
+   "sha256": "e95171357924b1d6122eb77c186fa675e79d96b5f6b7288c4e1becd1b3bc0093"
+  },
+  {
+   "path": "project/gasplant/MBR-STR-C01.ifc",
+   "bytes": 292309,
+   "sha256": "59cf4893e65a092db45b8db9fedbe021ddc25e8232bf47274862640dbbe05501"
+  },
+  {
+   "path": "project/gasplant/MBR-STR.ifc",
+   "bytes": 147144,
+   "sha256": "bc8261e1dfdf93ef6f7656d970a18e671020b2cc5cc46142bcfe0ceb6554d299"
+  },
+  {
+   "path": "project/gasplant/build/definitions.py",
+   "bytes": 15924,
+   "sha256": "27d1827d7df3b7b4ca91d4c2872676685640416071259a9263defd453294df29"
+  },
+  {
+   "path": "project/gasplant/build/footprints.py",
+   "bytes": 1543,
+   "sha256": "b69f41456c13b7a57c86d59585ad2bb4d45235cd670295b146e8973acec53d22"
+  },
+  {
+   "path": "project/gasplant/build/plant.py",
+   "bytes": 12234,
+   "sha256": "059ab34970d2f01a64826c828a355ab7eaea052157e96b06da807951cbc51f43"
+  },
+  {
+   "path": "project/gasplant/build/routing.py",
+   "bytes": 11199,
+   "sha256": "5dd23425cdf19a567fe670e72c402efbf43d30a68be0e1dda2ee5da372e72042"
+  },
+  {
+   "path": "project/gasplant/build/s01_equipment.py",
+   "bytes": 8385,
+   "sha256": "9eee9e7a46521476ce0a612cca5d460fcbd55f776497ae03f3e49beb0ff51080"
+  },
+  {
+   "path": "project/gasplant/build/s02_piping.py",
+   "bytes": 18910,
+   "sha256": "082bd70d05533997be5bb212bf8b1fb7d851c6febf0d2ed0795ada33b5180ad5"
+  },
+  {
+   "path": "project/gasplant/build/s03_structure.py",
+   "bytes": 16990,
+   "sha256": "3be90a8f6b459682651853a79d0fd64ab5718fdc0b3a9fa74d4bd0902b2ad766"
+  },
+  {
+   "path": "project/gasplant/build/s04_civil.py",
+   "bytes": 5321,
+   "sha256": "285690ecb0ad02a26773eda8a3430813d145dc3b5a31dcc936ddc9702707331e"
+  },
+  {
+   "path": "project/gasplant/build/s05_equipment_c01.py",
+   "bytes": 595,
+   "sha256": "42e69783376ad10f412343e975165234bc9c2a3f6be4978f76e54f2dfa37fc20"
+  },
+  {
+   "path": "project/gasplant/build/s06_structure_c01.py",
+   "bytes": 595,
+   "sha256": "ff7a5c7d980d9228768fc3ae9333dee3b26a8f87dfc57663130e8167b45865d7"
+  },
+  {
+   "path": "project/gasplant/build/s07_piping_c01.py",
+   "bytes": 589,
+   "sha256": "8a0fdc180bdb81a1246069f6c7b18a0c8d1fb0d9d4e99ba41ac17e882776d97e"
+  },
+  {
+   "path": "project/gasplant/build/s08_layouts.py",
+   "bytes": 9068,
+   "sha256": "7ce2050035d489504a905d1e370f04ec61a0c5e58c51b3e8998258d825cd03a1"
+  },
+  {
+   "path": "project/gasplant/build/s09_drawings_c01.py",
+   "bytes": 19771,
+   "sha256": "8f21dadbf7f6c07944ab9a3ae1ac48d288e6068e2b951f23ae2391253b2eca53"
+  },
+  {
+   "path": "project/gasplant/checks/check_piping.py",
+   "bytes": 5359,
+   "sha256": "5c815129f8591c9039cd564b703fd1ac2cb40745058984e7d13f8dc063f89038"
+  },
+  {
+   "path": "project/gasplant/checks/check_spacing.py",
+   "bytes": 2722,
+   "sha256": "d40490ffa26c10a76b3617e1fe42550cc58af09c51ad307bd9e494a8108c4a2e"
+  },
+  {
+   "path": "project/gasplant/checks/check_supports.py",
+   "bytes": 4122,
+   "sha256": "1b46125dc6ff95e8cadca036261818ab50670092660f947f970f58134c16995f"
+  },
+  {
+   "path": "project/gasplant/checks/tests/test_checks.py",
+   "bytes": 2002,
+   "sha256": "2df06e04a2531511d26beaf027a36f1fb3efc4be3304333237525d78521eeab5"
+  },
+  {
+   "path": "project/gasplant/deliverables/250-PG-2005-B1-N.pcf",
+   "bytes": 2541,
+   "sha256": "4ece3bd6118bc43f54413c47978ee976a744899c9d838d6bd95f10da7732607f"
+  },
+  {
+   "path": "project/gasplant/deliverables/250-PG-2005-B1-N.svg",
+   "bytes": 3690,
+   "sha256": "5f53cb5aae6c97283a669a0ef59c28242ffc8f471154e6c35c6c4b6dac71a40d"
+  },
+  {
+   "path": "project/gasplant/deliverables/300-PG-1003-C1-N.pcf",
+   "bytes": 2158,
+   "sha256": "41eb205da69d47fbb06bce1f7ef9b7a4dda3a6a8dffc070d2cf733355f702e9d"
+  },
+  {
+   "path": "project/gasplant/deliverables/300-PG-1003-C1-N.svg",
+   "bytes": 3326,
+   "sha256": "37bbe724ee03daa08e5b271f418c6d9e5051d46e5ed9430386c4c0076589faf1"
+  },
+  {
+   "path": "project/gasplant/deliverables/50-TG-3003-B1-H.pcf",
+   "bytes": 1814,
+   "sha256": "7ebe7fae7c41048721ff1db0baae0dfbd782012d509f7221df122932273c10ab"
+  },
+  {
+   "path": "project/gasplant/deliverables/50-TG-3003-B1-H.svg",
+   "bytes": 3167,
+   "sha256": "590412728c0709840a241a823abe7aae39c4a3bf238d88ec60e96210c24d2908"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-1005-C1-N-spools.csv",
+   "bytes": 164,
+   "sha256": "50eb96ee40fbbdcee856a6991c5e80bf2881cfdccc517df0de66b2857fd7f6fb"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-1005-C1-N.pcf",
+   "bytes": 1190,
+   "sha256": "4cc88c686e51c1236726ac495e2019d46c52e9218cfd4a60788888453456c518"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-1005-C1-N.svg",
+   "bytes": 3139,
+   "sha256": "4888abbde1ad29e81b902c7b07b0be4e2b641639a9a58ab9c95bc2c0c2d021ed"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-1006-A1-N-spools.csv",
+   "bytes": 414,
+   "sha256": "23b2a1c5b5700a39fa7a1e2f7048a543bd1b71ef84cf14b3251cc06839ae8796"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-1006-A1-N.pcf",
+   "bytes": 1865,
+   "sha256": "b539311e975d96c9a5b6f6b5338eaec3fac8810b0f57a7a81ddd7264b189f072"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-1006-A1-N.svg",
+   "bytes": 6914,
+   "sha256": "04304d2a9df816921381e5725e2ead167e0e628aed75b79452418d01c6d9037f"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-1009-A1-N-spools.csv",
+   "bytes": 164,
+   "sha256": "e1d1c2dddaec233ff83f6824abf9e188daebb7d139ebec469b1b34bb50f08b40"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-1009-A1-N.pcf",
+   "bytes": 973,
+   "sha256": "9da33c7ecb400eff160642880d1b7082edd039f505a8d8d6bd1a3df488c5cb80"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-1009-A1-N.svg",
+   "bytes": 2978,
+   "sha256": "b7a978bf58ac4a54348e9b34e1d3805d9e2c2389551027dc19d2ae8417085f89"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-6011-A1-N-spools.csv",
+   "bytes": 164,
+   "sha256": "53895359266c3d94f8d8a404b6876ac17aab7dc38e3e7db7a6ccbc047b93a4dc"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-6011-A1-N.pcf",
+   "bytes": 725,
+   "sha256": "72a1977aaf316f0f6f4bbd2acecfd4b2594745bc67a2f80f924402374a73f876"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-6011-A1-N.svg",
+   "bytes": 2789,
+   "sha256": "d881917a958d0d49b7c0bab3d2293b1216139b16e0b0b4998b0a9a08983e3938"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-6012-A1-N-spools.csv",
+   "bytes": 164,
+   "sha256": "977be7eb5ed2581bf6f09e1d6cdaafcfa1b563abe1a5b13f00825dfe374ab872"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-6012-A1-N.pcf",
+   "bytes": 725,
+   "sha256": "85663c8c336f31da42ac9032261d27f554b42a286cbeef6a1e08e729a62dc49b"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-CO-6012-A1-N.svg",
+   "bytes": 2789,
+   "sha256": "5d3a9765eda40fa603123438a2d34c13e0d9256bfd2d366342c72cbec1d5d6de"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-DR-8001-A1-N-spools.csv",
+   "bytes": 212,
+   "sha256": "65d9385eb1a9bb5374758a9e703548eaf5d262514aeba002d44658882e12e722"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-DR-8001-A1-N.pcf",
+   "bytes": 2485,
+   "sha256": "c5392611c97b6f81fa7294a3c6422a1363e1841a0bcbd545ba00170ed979c1d7"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-DR-8001-A1-N.svg",
+   "bytes": 5069,
+   "sha256": "74208eabb5c8e77282c588fa1a3b8903e5531db1d1da472d3a024f7fcbaab86f"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-PG-1004-C1-N-spools.csv",
+   "bytes": 317,
+   "sha256": "b9b8c386352a6a50a38be453fba7ebfcd0cb603b1f7327e9b81351e3825b8b7f"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-PG-1004-C1-N.pcf",
+   "bytes": 2158,
+   "sha256": "4c4e9ad64c07acb5bcad5da46e4879b7db3c9582df4004c36bc8cae956217fd9"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/100-PG-1004-C1-N.svg",
+   "bytes": 5742,
+   "sha256": "1f26d06b80e8a0574352d774f3187013c097f9d678d7f35cf15877efc848b1b3"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-FG-6004-A1-N-spools.csv",
+   "bytes": 309,
+   "sha256": "bf836041dc977e4dc315de80b25af809cb6c19703b9792fed95529b7ade7b6ab"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-FG-6004-A1-N.pcf",
+   "bytes": 1423,
+   "sha256": "60c892558eaf3a9ac8932c64dcb6d0d656b7c96df0571a85a7b712610a3da9ff"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-FG-6004-A1-N.svg",
+   "bytes": 5212,
+   "sha256": "2629a14766647b80a18367466d9a957a6841e97f4f18b0a86bf14835b72cfa77"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-FG-6005-A1-N-spools.csv",
+   "bytes": 261,
+   "sha256": "29afa15004b8d46ca6efe2fabb0a4ea88ae378870175baf5a83868580b38dacd"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-FG-6005-A1-N.pcf",
+   "bytes": 1423,
+   "sha256": "046014ba9a967e40736916abffda2a928e828b5ebaf6e7e2f726074eb7c1bb2e"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-FG-6005-A1-N.svg",
+   "bytes": 4574,
+   "sha256": "37a29d2222832db7bd1068a8e29a642602d77aea6d98498efce16ca438a7f5f5"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-IA-9001-G1-N-spools.csv",
+   "bytes": 162,
+   "sha256": "0a1ac9cefba1634c4850a6c046ae0e7753c93b3b94c7a66e9935f0a9f139a649"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-IA-9001-G1-N.pcf",
+   "bytes": 491,
+   "sha256": "97924c84ff94c8fb855b9f3301364273ec260c751a7bc325b226fa3fb8cc5516"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-IA-9001-G1-N.svg",
+   "bytes": 2535,
+   "sha256": "525560a990f63afcb9387c49160854881d4ee67d12c25ea5aabea719f0a22e5d"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-IA-9002-G1-N-spools.csv",
+   "bytes": 515,
+   "sha256": "5199a52817316d3c62c25c5d546b36d423033f3b6ddeffc874cb068cc82b6dda"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-IA-9002-G1-N.pcf",
+   "bytes": 1251,
+   "sha256": "4477fdc36ff0fd36e18f855a7c602350b6d2e371d27a99ec02651eb56fc2aaa5"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/25-IA-9002-G1-N.svg",
+   "bytes": 7648,
+   "sha256": "75042f474ee667076156a11736e4dc8069cefcc55380b6d9d4a0c09e2bcf8b87"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2005-B1-N-spools.csv",
+   "bytes": 164,
+   "sha256": "808c72a04b5a6732120ab6e66fd74d8e1b77337f9802a0c37f0261d571c079dc"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2005-B1-N.pcf",
+   "bytes": 2541,
+   "sha256": "a670d2b8643d7011c4066c2abbb67a5cce72f689019f10befa242b7086a3aada"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2005-B1-N.svg",
+   "bytes": 4228,
+   "sha256": "74ff8fcf7b3f5f912cf68cdc8ce3e29bd954ec6e13f57bf86f8118a35099ad60"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2006-B1-N-spools.csv",
+   "bytes": 364,
+   "sha256": "3eca855f0409e965fb43c480d750b63684e338200b45b2384534206fd86d0711"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2006-B1-N.pcf",
+   "bytes": 2541,
+   "sha256": "0789f6ba5e2fdc71f2cdcd46c22087b7b488c377f8b166a0ff756f52b8e258e7"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2006-B1-N.svg",
+   "bytes": 6749,
+   "sha256": "3360f3fb9b1324b7244fa25556fc9597a0b1405cdc9ee5c1257246c1cedfd2df"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2007-B1-N-spools.csv",
+   "bytes": 164,
+   "sha256": "03c37fef88c40e810ed10025aef6c863832f5e25da608b1fbe6642252fb3e0a4"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2007-B1-N.pcf",
+   "bytes": 973,
+   "sha256": "1536520579ae2e34fdffad4a22d6197490add98e0ca1235267937b76e57f00ad"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2007-B1-N.svg",
+   "bytes": 2975,
+   "sha256": "fcf609c0cf863b3ae6bf378a8ce14ea11034c26391e269fb3d830be994577b88"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2008-B1-N-spools.csv",
+   "bytes": 164,
+   "sha256": "3a1c7fba5da68240398f03c4ffeeadbeba5b4841647e0dbbd6ed1c42076d9e09"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2008-B1-N.pcf",
+   "bytes": 1447,
+   "sha256": "f1a8e6aa555ede88ebcfb24b0d4b03e6bd2f8ef3d6e2b88ef87d81028576fe32"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/250-PG-2008-B1-N.svg",
+   "bytes": 3319,
+   "sha256": "ccc94a5900778af9d8ec53d6f65ded6ba83a34af5d7e21144c977154607e236c"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-FL-7001-A1-N-spools.csv",
+   "bytes": 465,
+   "sha256": "c566a8418ff5468ebd85fcde556af3c0602f2bba8a37a22936502908d19630b9"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-FL-7001-A1-N.pcf",
+   "bytes": 2679,
+   "sha256": "4f4507643411e0e56669a08b94eabfd64093f016bbbfb30513b899ed3786fbfc"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-FL-7001-A1-N.svg",
+   "bytes": 8402,
+   "sha256": "4d20dd14d2b7b20027723dbdfabc83d09f0ecd9ae3dbc2f5794de3f732d50886"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-FL-7002-A1-N-spools.csv",
+   "bytes": 309,
+   "sha256": "a1c8da8d9a37a4ed6d8589cfe4b30b4db34f72daef49fca2c763a2feb2bd6d09"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-FL-7002-A1-N.pcf",
+   "bytes": 1228,
+   "sha256": "412cae9bcc80fa36a29b43c354c7af1e51713bb1056c2f87cad35aa424a492c9"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-FL-7002-A1-N.svg",
+   "bytes": 5520,
+   "sha256": "cc5e6e6dd63ec58f44b1315f816ec35cd9c20c4554a88ea4b88822aff427cc41"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-1003-C1-N-spools.csv",
+   "bytes": 365,
+   "sha256": "c4ca1abd230b53430fb089b626e16ff6139f6a7e67ae4092ac481d50183c4c50"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-1003-C1-N.pcf",
+   "bytes": 2158,
+   "sha256": "41eb205da69d47fbb06bce1f7ef9b7a4dda3a6a8dffc070d2cf733355f702e9d"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-1003-C1-N.svg",
+   "bytes": 6377,
+   "sha256": "d9cc9053d9dee7c3aa07b01abf7566bf12bbbc3bd6723daab8fac35b738d9ddf"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-1010-C1-N-spools.csv",
+   "bytes": 267,
+   "sha256": "a7555e27dcbf727a0229facabfbff039094d961d4e1dcf4ca1135ca8fde6cdc2"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-1010-C1-N.pcf",
+   "bytes": 1360,
+   "sha256": "95a42a2474fb3dcc8d075187bd9e2436a3b9ba101471c6dd83f8795b499eb448"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-1010-C1-N.svg",
+   "bytes": 4559,
+   "sha256": "b15ee51dba4d398cc3a6a39f7034da0cbb447099d336e88bc5bc8ffe697e1d33"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2001-C1-N-spools.csv",
+   "bytes": 164,
+   "sha256": "fe719a0d4f112314eb60f1e09a6d072c309c7fcd2e228f30f7c0a412680e3003"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2001-C1-N.pcf",
+   "bytes": 1210,
+   "sha256": "be2aba9e11cf1b09ede91ce368a424c0a3d859e8ba286fe30d641d11fa5ae464"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2001-C1-N.svg",
+   "bytes": 3146,
+   "sha256": "a5613835a57b58907abcb6526566e167c3e5089143a97c3e5fff38e6e09b7fdd"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2002-C1-N-spools.csv",
+   "bytes": 164,
+   "sha256": "1014120a3dcb0f262595bce73e6d5ae92c5fece48f7d18e4a6bfc2a0ab8570ee"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2002-C1-N.pcf",
+   "bytes": 1447,
+   "sha256": "953ff8419f8558ee2d9c7348adefb5fb0915e76c458ff8a2a36c6877237ff41f"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2002-C1-N.svg",
+   "bytes": 3321,
+   "sha256": "03b9ccb37fbb71a1e8f21d2009d856761d16e9206d09e68a887b14029808eec8"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2003-C1-N-spools.csv",
+   "bytes": 214,
+   "sha256": "c570ee70ca819b2dabb8c32b92ddb590c9d11b9d52d5247e87745fc29f98d106"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2003-C1-N.pcf",
+   "bytes": 1447,
+   "sha256": "356faf0f093e3775b13a18deab0466fd13e1be750c78ed8676b6a2bdbecaa214"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2003-C1-N.svg",
+   "bytes": 3950,
+   "sha256": "7c632e5f206070b4d445186a3f30322980f54b99aa0f65c9f624770772e18836"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2004-C1-N-spools.csv",
+   "bytes": 214,
+   "sha256": "7c94eceb0ab2f63ca9c4cb76db905545b6e6a1c9d13757700a3b562084d9a8af"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2004-C1-N.pcf",
+   "bytes": 1447,
+   "sha256": "79bea0fd6fd1a3b88411f70e57a399eb2f88759aa35a2a26fd50afb69de27b51"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-2004-C1-N.svg",
+   "bytes": 3954,
+   "sha256": "f6630aa19b804dd73c7f10f0e5cc226f49d4853363140e3f7359d740f5180b09"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-3001-B1-N-spools.csv",
+   "bytes": 161,
+   "sha256": "b41903bba0894098bc9fa826bf9458124bc5b7a8bd86e603c1cb4fee04c183a8"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-3001-B1-N.pcf",
+   "bytes": 1362,
+   "sha256": "efb48a5599bebc5ffb42cba8198b5e2ffcf9014a4c7311e8f16f7d4eb2a961e8"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-3001-B1-N.svg",
+   "bytes": 3776,
+   "sha256": "fae46e2998822265addb8b3b169181408430dee496de0e179488e92c11d3f609"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-3002-B1-N-spools.csv",
+   "bytes": 166,
+   "sha256": "a235296e658e74d01cb578cdf88d2b853163dc9a101ea00b3211b85892c3d48e"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-3002-B1-N.pcf",
+   "bytes": 1225,
+   "sha256": "79b2182f54df1b2211c10c5009c8091061bcfb89ff7dcd8d5b5754370138cedc"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-3002-B1-N.svg",
+   "bytes": 3159,
+   "sha256": "7eb4e499dcd47528087c60c5049e390af4cafa7b19e1e8ac9ce9187dc544605b"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4001-B1-N-spools.csv",
+   "bytes": 264,
+   "sha256": "7832baad0890e0896ea9ef1d43af84f161ccd24f24da075522396d76311034cc"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4001-B1-N.pcf",
+   "bytes": 2352,
+   "sha256": "c46ce2a8ecc0075b57df14d959cd746b770549b03603a109f8529f46f759e49e"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4001-B1-N.svg",
+   "bytes": 5238,
+   "sha256": "13c5a847bc42e4b7c28fd39724d08d206edd3baedd53d615b07a96b8a9393609"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4002-B1-N-spools.csv",
+   "bytes": 214,
+   "sha256": "3a583b3657d612182070cf813bf9fa1d889ee526b37585cba4c33dc59d08d466"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4002-B1-N.pcf",
+   "bytes": 1447,
+   "sha256": "12fa77bf7d1833df22c0eacf63fb1e208efcf10f4e7f77b5fbc77a5fdb37031b"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4002-B1-N.svg",
+   "bytes": 3957,
+   "sha256": "29f91f82f99a9fab92da0033fd5e2543e1598eaf5031f556b39bb5b170615d9b"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4003-B1-N-spools.csv",
+   "bytes": 215,
+   "sha256": "3ab95009a0962c9732d95a5c776ced45c2b4d84369f89365798723554fbfab14"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4003-B1-N.pcf",
+   "bytes": 1447,
+   "sha256": "d8ff22c07888240bc2ccb8cbd0efb229a25033a2358ebb71eb387463b9c43215"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4003-B1-N.svg",
+   "bytes": 3959,
+   "sha256": "a25fb266b65b4900c718cadc126d10f580bd2bf88e3582077944e4e23101ddec"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4004-B1-N-spools.csv",
+   "bytes": 214,
+   "sha256": "7df0c1767dda97efe77eb55f95b5a70459b72a24549f93b47685f7344075c56d"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4004-B1-N.pcf",
+   "bytes": 1728,
+   "sha256": "be44a6105a270e705de356b4c7b48507b3323aeb068fbdf99cc62c0d670998dd"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4004-B1-N.svg",
+   "bytes": 4209,
+   "sha256": "804eb6a6f2e48e67ed69d040265c82b484cca98cb589727c51ebb5abea8919aa"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4005-B1-N-spools.csv",
+   "bytes": 214,
+   "sha256": "d8d4ba38bf64252e2b6b46989693aa4fb0a39ea3eb0e6be7bad950f119d3b2a1"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4005-B1-N.pcf",
+   "bytes": 1447,
+   "sha256": "ef4bbfa19ae5dc46c67b58c97489f15994e3095dbb0440bcfb2899617fb8de3a"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-4005-B1-N.svg",
+   "bytes": 3956,
+   "sha256": "2076928cafd3e94ecdaedab2794583a08fb73de0e01aa709e5594ad54174ea92"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-5001-B1-N-spools.csv",
+   "bytes": 214,
+   "sha256": "ec81caea3b997b5a9164a8055f0bf398b45e1f6fc7102e184e80f34ed5fb6a4d"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-5001-B1-N.pcf",
+   "bytes": 609,
+   "sha256": "315736cf6b176851a888879ab9574927146d108d047d9a0bbcdd6af990c9b8b7"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/300-PG-5001-B1-N.svg",
+   "bytes": 3254,
+   "sha256": "5b3e5146e36edea60e2be7c833e96b680152c0c79cd965b90ee685af34b3fc57"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/400-PG-1001-C1-N-spools.csv",
+   "bytes": 270,
+   "sha256": "41199841a0309089d6f207780a629623b35fc4504597529c5db738e6ab3955a7"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/400-PG-1001-C1-N.pcf",
+   "bytes": 600,
+   "sha256": "3b349ca9fabc65a749014cda1882d2438c588b10e94156437ba1db5cd37a8440"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/400-PG-1001-C1-N.svg",
+   "bytes": 3889,
+   "sha256": "208b92593e42c85be1f7d57ca1d06ca99e162c77da6d3e902e818036c43148af"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/400-PG-1002-C1-N-spools.csv",
+   "bytes": 214,
+   "sha256": "055e615b01dd0e8e87d6d950dfee2abbeee2a4cc15d6a1d4a417f8e0e294d061"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/400-PG-1002-C1-N.pcf",
+   "bytes": 1447,
+   "sha256": "56489aad9b792882c99e0fc169f1af39f92d5235d6b3a34192d0468677ee3028"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/400-PG-1002-C1-N.svg",
+   "bytes": 3951,
+   "sha256": "dd9f3fcef41bc14ab620c2077d83f8403aaf295c5e663e06bf0eeb9bb8c2ce1c"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8011-A1-N-spools.csv",
+   "bytes": 311,
+   "sha256": "2196ab66a650947cff4bff69ec84d7ee80c8cbbd5bc54ad4f690f6974b4c995c"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8011-A1-N.pcf",
+   "bytes": 1186,
+   "sha256": "5677ea87de32d709c282ea54ed727dfc4aa17965979fc9e8f5500b0147c0ca27"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8011-A1-N.svg",
+   "bytes": 5035,
+   "sha256": "6c0a63251d70a439b7a90f49421d86213997e50a2a73e78c32c7171de6b9c852"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8012-A1-N-spools.csv",
+   "bytes": 163,
+   "sha256": "d3330539a68c349cd619073deaa94adde233afadb1d151b28d45425812d85386"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8012-A1-N.pcf",
+   "bytes": 1186,
+   "sha256": "7ca7e59a4a003765cf6b9aff02cd733eb30f895b426a295b8408aba861941f65"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8012-A1-N.svg",
+   "bytes": 3145,
+   "sha256": "ffc7d23de84f77790585be830390bc5313a5929ac2c3fb98c4ce35582acfefd7"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8013-A1-N-spools.csv",
+   "bytes": 162,
+   "sha256": "28903669fb6e206c515d176cdd357f05b934fa12afa066ea6e65d22fb0e1aa99"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8013-A1-N.pcf",
+   "bytes": 1413,
+   "sha256": "af2538a52ddcbe30a7ad340a2d3cacdbf203985113dcee089fd4b482ce471d53"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8013-A1-N.svg",
+   "bytes": 3313,
+   "sha256": "4cae642f72d37628ac16671c4e883f0b6b5c5fc1f51ec43d2dc3a38201e2a34d"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8014-A1-N-spools.csv",
+   "bytes": 162,
+   "sha256": "f87cfbfb0be4946f39e3e6e1478d921f5596b96a3f65a7588fd17cb37858feba"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8014-A1-N.pcf",
+   "bytes": 1413,
+   "sha256": "83a0120674f3ba905c249d358b6f35a1708e43e5cf4321ba22a376d74b4ba7e2"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8014-A1-N.svg",
+   "bytes": 3309,
+   "sha256": "34f45b1d12da4b91d7e92f6e0903e6914ae8ed2d50762b6a74970f46eb1baa87"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8015-A1-N-spools.csv",
+   "bytes": 211,
+   "sha256": "8fe4d844ad1c5ed56bb3083b0f042fc4091095f42c0ede281c7b464c8a861729"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8015-A1-N.pcf",
+   "bytes": 1180,
+   "sha256": "a09d13f7615c576f814e6ccf6f827bd5e8806471cf9d1381d015523e0e04ea94"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-DR-8015-A1-N.svg",
+   "bytes": 3766,
+   "sha256": "f8fbe27e1738d8e27fc82677cbbd55a2668c6557a589f83f322e4ad57537833b"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-FG-6001-B1-N-spools.csv",
+   "bytes": 162,
+   "sha256": "b505cf77cdac36d9ac569850a9ea80ed7cf48759e6488455d496ce6b2c3e79f9"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-FG-6001-B1-N.pcf",
+   "bytes": 866,
+   "sha256": "934a7392783a913ff96a47e1a9ed73bf61d516d8db553d5a645d348d1d7d723d"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-FG-6001-B1-N.svg",
+   "bytes": 2999,
+   "sha256": "be3f35395e6e306ec173c025ada6406730e387f44662fcaf9f45e2f9655164d9"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-FG-6002-A1-N-spools.csv",
+   "bytes": 211,
+   "sha256": "3b715bcfc22921c42583324162b7acccd4a12c3dc7013d8d89251cfa419ced0b"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-FG-6002-A1-N.pcf",
+   "bytes": 1423,
+   "sha256": "f3ca1afb559a7f95de13cd8375ddcc89835db79a3b801adf6f1ad402782661b8"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-FG-6002-A1-N.svg",
+   "bytes": 3945,
+   "sha256": "32b8f9ff71aee2662a52fb0bf137b40debb5a92c3dd1812daaf64f176819bc31"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-FG-6003-A1-N-spools.csv",
+   "bytes": 509,
+   "sha256": "90c3acf72cf3ef63ee15fc6ec907b5c0e7c1c52ad1c2c13f722182a2c4ea9ede"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-FG-6003-A1-N.pcf",
+   "bytes": 2674,
+   "sha256": "96377cc7cc84f169f27ffe649dd82ff9f18169b7c32f749e6135ac29dea7cd38"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-FG-6003-A1-N.svg",
+   "bytes": 8660,
+   "sha256": "60e69470bfac069cfb1ca92aed6faf5819e6113ecc51e3f601bfff78ef12aab8"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-TG-3003-B1-H-spools.csv",
+   "bytes": 260,
+   "sha256": "ab15ea9e162efd7aa9e09556ddf809f2f8687382277cbfee3605e41201567e89"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-TG-3003-B1-H.pcf",
+   "bytes": 1814,
+   "sha256": "7ebe7fae7c41048721ff1db0baae0dfbd782012d509f7221df122932273c10ab"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-TG-3003-B1-H.svg",
+   "bytes": 4956,
+   "sha256": "e1e5f7c96cb80279e5e83d7529c2ddece57bee630ea4d069b01aecaeba9b9733"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-TG-3004-B1-H-spools.csv",
+   "bytes": 162,
+   "sha256": "3ba905bc55f805408f00ea37c2cf9bfde46d78519d9a588dc8df51ec63d110d3"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-TG-3004-B1-H.pcf",
+   "bytes": 853,
+   "sha256": "01121c0a386aec506da67b386c2d76ac2b7780b5977963f5d9ab0bf2dfdd5a4d"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-TG-3004-B1-H.svg",
+   "bytes": 2990,
+   "sha256": "ec6be28e2ab4a62983bb2952e2cb9a3b2071b8697ca1790826728d62cea35fe9"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-TG-3005-A1-H-spools.csv",
+   "bytes": 211,
+   "sha256": "bf23d6106844cb83169802fd1cfe8370778468f3ae03b712b5d92a439f7b7042"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-TG-3005-A1-H.pcf",
+   "bytes": 1169,
+   "sha256": "e0b0eec3290c6e6be8c068e79ad6b09ff6a3bd4ccf751a6aa55369b3eaaa86be"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/50-TG-3005-A1-H.svg",
+   "bytes": 3754,
+   "sha256": "41e849b2e2a656234e4bef22537d72072838cbf0e5ec0ba01df294dad440d7be"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-CO-6021-A1-N-spools.csv",
+   "bytes": 216,
+   "sha256": "1b59657c9c57feb65579f2f0c9b89cd804bb0365ea5d071bc3242b18810b763d"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-CO-6021-A1-N.pcf",
+   "bytes": 815,
+   "sha256": "f1ebeb6e85aa9fdfa4a19f6f70619c7e1061b0558baaa6c8f134288c4aaa1983"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-CO-6021-A1-N.svg",
+   "bytes": 2832,
+   "sha256": "7d559a5039aa95253bb111404fc9cc4577099790b1b6515caeedf031f55cb6cb"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-CO-6022-A1-N-spools.csv",
+   "bytes": 216,
+   "sha256": "d44cb68f39d4e27eb7087855c1232f60955d88b8ba5bd162afcf0aeb409bcbb1"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-CO-6022-A1-N.pcf",
+   "bytes": 815,
+   "sha256": "54aafb37352b745e7ee7b9579754cdc4b7d6418bb47c134e82c52e365b99518c"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-CO-6022-A1-N.svg",
+   "bytes": 2832,
+   "sha256": "77fb7374fd8a04c1a65c623099ab469fa4161d1909edb95d5f3c2750dd942dec"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7010-A1-N-spools.csv",
+   "bytes": 206,
+   "sha256": "ed48fae0a1e382bf595119d14a8eb4ad4aad02e3f86b461548b476381c427d85"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7010-A1-N.pcf",
+   "bytes": 1098,
+   "sha256": "ce09ebb8c619aa29a2744627276383dd4d2e7cc507b0f0f0d44a59ec36ba3dae"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7010-A1-N.svg",
+   "bytes": 4282,
+   "sha256": "46c04c1dc7d649e37e5f1eba759391a77d32343026a2f985d778e7b945014784"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7011-A1-N-spools.csv",
+   "bytes": 157,
+   "sha256": "2bb144ea13e97101b008406407c3bbee806b66bf4a669c17163a145813f495ff"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7011-A1-N.pcf",
+   "bytes": 1331,
+   "sha256": "3b27cb946e4ed2566861f7fe3bb41df6411b7172841e464467b9b65573cb2bdb"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7011-A1-N.svg",
+   "bytes": 3836,
+   "sha256": "ed21c28a3d730239b200437ca841e1f6ece8256d2c91da242969d611b81b773b"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7012-A1-N-spools.csv",
+   "bytes": 157,
+   "sha256": "7703350a8a66e76debbf162bcb8b5c8405871abe29dc726b7417a48d029a8482"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7012-A1-N.pcf",
+   "bytes": 1331,
+   "sha256": "fc1014e769f514039fe981e74ecbfd3673002a45ec80048dd528cfff439e3858"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7012-A1-N.svg",
+   "bytes": 3837,
+   "sha256": "fb2f3d5113c24630c6b37c7ddda2bda3e2972adc5d728681e3aba17dbbc6fcd5"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7013-A1-N-spools.csv",
+   "bytes": 159,
+   "sha256": "17c667dea324312abefb3e9a2bfab14dfbc534153b77158d25dd18e4fba3e33f"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7013-A1-N.pcf",
+   "bytes": 1331,
+   "sha256": "efda777b96a01ef0a8bd8e4d67aef9daedb4f9f815efc2c0d776bf76e36d1926"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7013-A1-N.svg",
+   "bytes": 3839,
+   "sha256": "b21ecc5f68c80796a9665e9a2a4c5709c4cc66942e5953244dd0aa2ab4a40ace"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7014-A1-N-spools.csv",
+   "bytes": 157,
+   "sha256": "aa12d1524dd36aaee790eee1a6f3f9cb9bbde30c3d4896f893fd0410b688913f"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7014-A1-N.pcf",
+   "bytes": 1354,
+   "sha256": "a962976e1becc64d37d909795661fda0184f010262db62db0798e8374208c3b9"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-FL-7014-A1-N.svg",
+   "bytes": 3834,
+   "sha256": "65f6abb5f0cc0c0686933df13fac5dc203fb794300507cecd9959e99c445c4bf"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-1007-C1-N-spools.csv",
+   "bytes": 162,
+   "sha256": "d3f0abce1def73bca73843a91e6ee2af868621f99b610419b3ccd1b8451e3413"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-1007-C1-N.pcf",
+   "bytes": 1082,
+   "sha256": "d107d398a337ecdbcfd2bbf44025a482cd565ba92af72f11a217ad05e48a32ce"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-1007-C1-N.svg",
+   "bytes": 3175,
+   "sha256": "5ec7398ab95b8b0e778e665dafc41e44f60f2a45e468799e94b27bab78883dfe"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-1008-A1-N-spools.csv",
+   "bytes": 366,
+   "sha256": "36578ef5593a79bf72068242311024e2bb8312b441e6465fd5f0c659ac6dd773"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-1008-A1-N.pcf",
+   "bytes": 1417,
+   "sha256": "f5b2a4e38e71dadc0c31af04c13c739d03434329a6cf8a58dd922afa031a2dec"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-1008-A1-N.svg",
+   "bytes": 5829,
+   "sha256": "a471d8ac5e6b40f8882d9371187ed09d883a2b9251a311243187962daa154b44"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-6013-A1-N-spools.csv",
+   "bytes": 162,
+   "sha256": "014ab2e9fade32ecf4044c48f30ecded08f30362b0447ce988e2d3052e0c6340"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-6013-A1-N.pcf",
+   "bytes": 713,
+   "sha256": "991fcc1a0b4bc568185baaddfb79bce8429b67623c44f6abcfc2eb3c8449b6ad"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-6013-A1-N.svg",
+   "bytes": 2784,
+   "sha256": "0111660849b7678b082d08c5c9d6e78ec72ee9f7a83f2ec7dda14a5462dd3388"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-6023-A1-N-spools.csv",
+   "bytes": 216,
+   "sha256": "e83c8705af15f535eb03afa8507f18e7e036734285c962c431dbdbfe3db1d1fd"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-6023-A1-N.pcf",
+   "bytes": 815,
+   "sha256": "d3106b49aab29ed3e5d1b46a7dac0185cd03393c9b6c99e15a59eff67d3569ed"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/80-PW-6023-A1-N.svg",
+   "bytes": 2832,
+   "sha256": "d63ddd4d612f5d3c8aa17d8561e06b59da1530aca2fb6ede4b36f9c9302fa7d1"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/MBR-C01-renders.blend",
+   "bytes": 1951338,
+   "sha256": "f4cd1956d2cc40a460092517b887af1c47c706608509fd1af24705d4b5b462e9"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/MBR-federated-C01.ifc",
+   "bytes": 1865965,
+   "sha256": "8bcc935ba7882fdef5d26ce7449191f233fc67b0a60456956f18f26bfb2d146f"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/MBR-plot-plan-C01.svg",
+   "bytes": 25619,
+   "sha256": "4a8580d5be02487f72c1e0c20a9e1cd5893bd5bd1fd633a7cdd14ce26d606362"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/MBR-spool-list-C01.csv",
+   "bytes": 9522,
+   "sha256": "ffecba345050aa090593f9692d602c575a46057c6cdba8cb3a20eee39968085c"
+  },
+  {
+   "path": "project/gasplant/deliverables/C01/views-C01.json",
+   "bytes": 1643,
+   "sha256": "c8c0f69e5e99fabecf47021ee26e002312f609894472b5a6a5dd612b32c2966a"
+  },
+  {
+   "path": "project/gasplant/deliverables/MBR-block-flow.svg",
+   "bytes": 11398,
+   "sha256": "577eac474cac13bca09e7aba89e2f85d4a547858859bdb49024b0a4f2aa32b33"
+  },
+  {
+   "path": "project/gasplant/deliverables/MBR-equipment-list.csv",
+   "bytes": 2753,
+   "sha256": "461c15d57e8932ffb5edaac79726cf29d43364bdaf10b8cc9b2f6a8d6676e036"
+  },
+  {
+   "path": "project/gasplant/deliverables/MBR-federated.ifc",
+   "bytes": 1682547,
+   "sha256": "a29e7d4aa9e49b0f18b9e83652cb364a93e60a089ef536f5932ceb8e041e76af"
+  },
+  {
+   "path": "project/gasplant/deliverables/MBR-line-list.csv",
+   "bytes": 5352,
+   "sha256": "34e4db487c3098802628de66ff14dab663ed25664e30a09e0ed639745278a7d2"
+  },
+  {
+   "path": "project/gasplant/deliverables/MBR-plot-plan.svg",
+   "bytes": 24225,
+   "sha256": "df6c878e629bc52b0fc70b16010db2c3972af484f976eb21070dbc7f780a6df9"
+  },
+  {
+   "path": "project/gasplant/deliverables/block_flow.py",
+   "bytes": 7226,
+   "sha256": "18771b5a9165d478cbeff22ecaf504eaf83f8356354fbd0ed89bb689d85c5a2f"
+  },
+  {
+   "path": "project/gasplant/deliverables/check_isometrics.py",
+   "bytes": 3228,
+   "sha256": "6065d8fc29f4b4cbae2c58d6848a4a971ab0c50c48366cb4c61e3b60c95c76b4"
+  },
+  {
+   "path": "project/gasplant/deliverables/check_lines_land.py",
+   "bytes": 3550,
+   "sha256": "b600533146c23e52f3bb0b21fb8bc06500cd63d8badbac7fad42e42fc16c76fa"
+  },
+  {
+   "path": "project/gasplant/deliverables/detail_layer.py",
+   "bytes": 16013,
+   "sha256": "a5c71bec2fc9ae6328ab1d88174e541456b5c7d79452d706d2fce89725da693b"
+  },
+  {
+   "path": "project/gasplant/deliverables/federate.py",
+   "bytes": 2945,
+   "sha256": "6282ae0dcbfe61af08981fce8c6d7d338f6faad4e3a3605dd354ffba574e3fe8"
+  },
+  {
+   "path": "project/gasplant/deliverables/ifc4_copy.py",
+   "bytes": 3040,
+   "sha256": "3d1adb10f393441418bebd30501ef341930a0f8ea1d764bd36368ce1651cfdbb"
+  },
+  {
+   "path": "project/gasplant/deliverables/isometrics.py",
+   "bytes": 20919,
+   "sha256": "984148661d44c4eed94d656a8e413d3020e846fc4e640431140f0e67d8752b5a"
+  },
+  {
+   "path": "project/gasplant/deliverables/lists.py",
+   "bytes": 4483,
+   "sha256": "a24c739c7c141b37090c4ecbc952c0166a1245eacad303f1f4153456f18b99a7"
+  },
+  {
+   "path": "project/gasplant/deliverables/lod_figure.py",
+   "bytes": 2178,
+   "sha256": "5fe4e130c97ac3edaf6a0d471dabd77f8982002b3f11e8943312d21e73d7e5f4"
+  },
+  {
+   "path": "project/gasplant/deliverables/plot_plan.py",
+   "bytes": 8809,
+   "sha256": "97d423c8b48a0b57c9c2cb6e3319284e424fbf59a874c1304aa8a0fd77047486"
+  },
+  {
+   "path": "project/gasplant/deliverables/swaps.json",
+   "bytes": 1529,
+   "sha256": "b297fd37f5118e6ad3359dc131ea53f6a9f7cf3d66f178bbee87adc02c4c74b6"
+  },
+  {
+   "path": "project/gasplant/deliverables/views.json",
+   "bytes": 1192,
+   "sha256": "31aedc43bb9c78d256a39227443a27ea1c1ce581bce90d56e2afeb3a93dd218a"
+  },
+  {
+   "path": "project/gasplant/deliverables/views.py",
+   "bytes": 8635,
+   "sha256": "7c9f1426a774180aa15047dfd16002024bca0122fd93ebcc22012e591f8bff70"
+  },
+  {
+   "path": "project/gasplant/drawings/assets/eap-a1-details.css",
+   "bytes": 10584,
+   "sha256": "65752d8108aa6eedf4613232cf39902c3b03a4483d0dde7fcababe4091fc8cf0"
+  },
+  {
+   "path": "project/gasplant/drawings/assets/eap-a1.css",
+   "bytes": 10717,
+   "sha256": "e277b0a6ba609839104066f5c737b1fd0f44bed2859d5a721ee3120e669cae7e"
+  },
+  {
+   "path": "project/gasplant/drawings/register.csv",
+   "bytes": 816,
+   "sha256": "1b059c78618235cb5bb1d91b9ddaccc142fbe401571b24c1d850f70d406d4177"
+  },
+  {
+   "path": "project/gasplant/ids/MBR-handover.ids",
+   "bytes": 6281,
+   "sha256": "9219620c477991f3a51c2ec7fb35f2ef7a41452acea981610252367d4a682222"
+  },
+  {
+   "path": "project/gasplant/layouts/PL-101 - OVERALL PIPING PLAN.svg",
+   "bytes": 709,
+   "sha256": "54971322a96995a92f4bb1af389f245b4dd9108f173339ea2ab270c84aab76d1"
+  },
+  {
+   "path": "project/gasplant/layouts/PL-102 - PIPING LAYOUT NORTH-WEST - INLET.svg",
+   "bytes": 722,
+   "sha256": "a6e9eeb1d84835eab959c7c11d31062e53d5cc43a025128874326b12f328e770"
+  },
+  {
+   "path": "project/gasplant/layouts/PL-103 - PIPING LAYOUT NORTH - AFTERCOOLERS, DEHYDRATION.svg",
+   "bytes": 737,
+   "sha256": "3fb2082b80c7dcd19640ae6162dcaa25b2d3a01c7fcb9f9346768b3aad807972"
+  },
+  {
+   "path": "project/gasplant/layouts/PL-104 - PIPING LAYOUT NORTH-EAST - EXPORT, RELIEF.svg",
+   "bytes": 731,
+   "sha256": "69d3f27217bda6e1dabb3aab61be4208111734d0f9672b4fa0e76f2389ae21b5"
+  },
+  {
+   "path": "project/gasplant/layouts/PL-105 - PIPING LAYOUT SOUTH-WEST - CONTROL ROOM, INLET SEPARATOR.svg",
+   "bytes": 746,
+   "sha256": "03230f0d2cd09ce7c134d3f0c9156f5981b45e8364d9332a6c9d362897ec650e"
+  },
+  {
+   "path": "project/gasplant/layouts/PL-106 - PIPING LAYOUT SOUTH - COMPRESSION.svg",
+   "bytes": 723,
+   "sha256": "fc58ceea96198b2e87f6d79a5565b72c79aeab9ddc096bbed32de00842670048"
+  },
+  {
+   "path": "project/gasplant/layouts/PL-107 - PIPING LAYOUT SOUTH-EAST - METERING, LIQUIDS.svg",
+   "bytes": 734,
+   "sha256": "916c33e45c81f9166b0cd6ef863902105ab39a0bf6c7e5a35f548551125b5205"
+  },
+  {
+   "path": "project/gasplant/layouts/PL-108 - SECTIONS.svg",
+   "bytes": 1055,
+   "sha256": "d07119f18a1f3635ca2b90fec8339889763ed789ace4eee109c180cc942296e9"
+  },
+  {
+   "path": "project/gasplant/layouts/PL-109 - TYPICAL PIPE SUPPORT DETAILS.svg",
+   "bytes": 2414,
+   "sha256": "eeeef36df0ca251ef5dcccf46d9f47411f0d6055d49dd492d5a808dba201acd7"
+  },
+  {
+   "path": "project/gasplant/layouts/assets/view-title.svg",
+   "bytes": 799,
+   "sha256": "2770f02d85517725c3cd3fdde185eededb604330d8cbbbf67765af6e2af17989"
+  },
+  {
+   "path": "project/gasplant/layouts/line-labels-MBR-PIP-C01-layouts.csv",
+   "bytes": 5273,
+   "sha256": "4523f2d6e9fa66d4fdc4ae9cae3e2d887c80a4b60b8f901beef5c0727eb04220"
+  },
+  {
+   "path": "project/gasplant/layouts/titleblocks/EAP-A1.svg",
+   "bytes": 3417,
+   "sha256": "693bd73183d33d25373b77148cee77af27a6fd84f2fbcba9ab30dea95b97e917"
+  },
+  {
+   "path": "project/gasplant/lines-C01.csv",
+   "bytes": 5720,
+   "sha256": "1e94a4a11943d753a52304605d1fdf646f572a89581c188c232c231d5910af26"
+  },
+  {
+   "path": "project/gasplant/lines.csv",
+   "bytes": 5612,
+   "sha256": "fa38306a0c8d700410ea531a55f0bd376c4aa3001567ab977dc8aa36f5b5d523"
+  },
+  {
+   "path": "project/gasplant/pipe-classes.csv",
+   "bytes": 983,
+   "sha256": "624077021b592ecb56df40d5c587b0ea060da0a25073facf91293cbf70bbebd9"
+  },
+  {
+   "path": "project/gasplant/twin/readings.csv",
+   "bytes": 8819,
+   "sha256": "039505891aeeeb32b36dbd3675d7744549e5340f14f6e76703b6479fd228b777"
+  },
+  {
+   "path": "project/gasplant/twin/sensors.json",
+   "bytes": 2039,
+   "sha256": "d857b7f02891b33d07a795f869c9cf1ada6ff4c21825bcb5c8bc5c8668137cd6"
+  },
+  {
+   "path": "project/gasplant/twin/simulate.py",
+   "bytes": 3825,
+   "sha256": "423aab1fbac2d80a4d002d8d8e197a1c2ac0d394590edeebe4c22732a09b07e4"
+  },
+  {
+   "path": "project/gasplant/twin/twin_state.py",
+   "bytes": 5645,
+   "sha256": "67c56e04e88b1b1f2c90f871ca7fc545dfb20bd04f85df0820195f5aba26897e"
+  },
+  {
+   "path": "project/gasplant/twin/unreal/BonsaiTwin.uproject",
+   "bytes": 328,
+   "sha256": "8949cb181d32c6a449cf3e034df5ef8d9ab6404dc3837f10dc6eaf2b7f20915d"
+  },
+  {
+   "path": "project/gasplant/twin/unreal/Config/DefaultEngine.ini",
+   "bytes": 371,
+   "sha256": "578144b41cc92f206907f0a24d0cceebbe1cfcf0b91ce09dfb60dde335108489"
+  },
+  {
+   "path": "project/gasplant/twin/usd/MBR-C01.usdc",
+   "bytes": 2237276,
+   "sha256": "b4649d48463d03f0eb308680b322e3a108c4ac76e40ed4edcebc51423be39888"
+  },
+  {
+   "path": "project/gasplant/twin/usd/MBR-twin-1200.usda",
+   "bytes": 50814,
+   "sha256": "95ef821991c30e6568bccfa8b6fa7bb6eed7961d3c9570c7c6910a800466daf8"
+  },
+  {
+   "path": "project/gasplant/twin/usd/MBR-twin-1445.usda",
+   "bytes": 50902,
+   "sha256": "7bbd61246ca2b7cd004fc3e4d1cf2849056d817a7e2bacb6d47c8fea3ec6a456"
+  },
+  {
+   "path": "project/gasplant/twin/usd/textures/color_CCCCCC.exr",
+   "bytes": 465,
+   "sha256": "44838f2e3843a1d24d879abfc728e25b8759a41e8b84823529beb05db0290737"
+  },
+  {
+   "path": "project/harbour-detail/DET-01-curtain-wall.ifc",
+   "bytes": 29904,
+   "sha256": "94ee29c7a83f16289757540915f30997e5f1d599f5e44b1de21ce3db5f0b935d"
+  },
+  {
+   "path": "project/harbour-detail/DET-02-roof-edge.ifc",
+   "bytes": 24014,
+   "sha256": "4fbe2c51b299e106021bcb0640bb2bab3d4512e4201e4957b5ea01dc50014d0b"
+  },
+  {
+   "path": "project/harbour-detail/DET-03-eaves-bearing.ifc",
+   "bytes": 27378,
+   "sha256": "989930a0ab3ba0cf07c0e111144b7310cf9a7382692706eb60b782328eba3889"
+  },
+  {
+   "path": "project/harbour-detail/build/detail.py",
+   "bytes": 13715,
+   "sha256": "0c75f6de3741a693bfeeb54ba40089b822808eabec73cd14970e4a5a51d075d2"
+  },
+  {
+   "path": "project/harbour-detail/build/s01_curtain_wall.py",
+   "bytes": 7514,
+   "sha256": "52ff38e50cc815e790dc2c67da10b2c12b5181da4b0036a2b66d62b4d913a270"
+  },
+  {
+   "path": "project/harbour-detail/build/s02_roof_edge.py",
+   "bytes": 6501,
+   "sha256": "4baf05ef52d07c5b37a688f9ceb64c4a26ecff2ec61ba7079d1c2b68d1bac6c9"
+  },
+  {
+   "path": "project/harbour-detail/build/s03_eaves_bearing.py",
+   "bytes": 6854,
+   "sha256": "b924e04ee97fcfff59e99229b6e5776c8752f241405dbd0dcceff57ec9626b9e"
+  },
+  {
+   "path": "project/harbour-detail/checks/against_building.py",
+   "bytes": 3376,
+   "sha256": "0e2fa71d2291c14bd1dc537857b6f4c086bb697ba73c64e2c13246c2d3a99641"
+  },
+  {
+   "path": "project/harbour-detail/checks/self_clash.py",
+   "bytes": 1078,
+   "sha256": "3b320c68f18c0ea2a6680aa04cfd77f175f91cc794e7c56360c9cd42a81865e3"
+  },
+  {
+   "path": "project/harbour-detail/drawings/DET-01-curtain-wall.svg",
+   "bytes": 9277,
+   "sha256": "2c784dd05608d1d40d64b172cab0afd96f03bf031425f1a88b0a8f345b197a05"
+  },
+  {
+   "path": "project/harbour-detail/drawings/DET-02-roof-edge.svg",
+   "bytes": 9973,
+   "sha256": "fafd85c1a63b44a3ac596a22724ac93a37c38041524f6391c16f38e45c73f489"
+  },
+  {
+   "path": "project/harbour-detail/drawings/DET-03-eaves-bearing.svg",
+   "bytes": 8755,
+   "sha256": "cdab8274ab8135c867a417bf231acbf37fbf9645435b3d641e33c17aaba52f04"
+  },
+  {
+   "path": "project/harbour-detail/drawings/detail_sheet.py",
+   "bytes": 9379,
+   "sha256": "8a6b9a60705f68bfbfbaf94cf185c478ced47fa9ba49dc70994bca87a62d237f"
+  },
+  {
+   "path": "project/harbour-detail/drawings/sheets.json",
+   "bytes": 2399,
+   "sha256": "6cd84524db5675b7fc2824bae3a31685fb9cf8c18dd7bbef715287bc5c179eba"
+  },
+  {
+   "path": "project/harbour-detail/render/details.py",
+   "bytes": 5016,
+   "sha256": "ecfb0538502be5f04b6e89c57f74a09a0aeff10074cc734135a592e316b18458"
+  },
+  {
+   "path": "project/harbour-detail/render/engines_figure.py",
+   "bytes": 2640,
+   "sha256": "a8e6bdade683df90a36ec3e2397fcade52b54e3d914718b8b6762598a0f03ffd"
+  },
+  {
+   "path": "project/harbour-detail/render/views.json",
+   "bytes": 1720,
+   "sha256": "9d99f6768825f445d15af423c4accf82b617e801696b96bc0f9f608e7f649c78"
+  },
+  {
+   "path": "project/harbour-detail/textures/brick-1928.png",
+   "bytes": 944907,
+   "sha256": "13c53018e127778327142000d47fbb7ef45f4224ecb91a0dc063f55678775587"
+  },
+  {
+   "path": "project/harbour-ele/ELE-01-electrical.ifc",
+   "bytes": 88512,
+   "sha256": "04ea3f38b51c43a938753712668e0466e1fe4b4b76af820134c0a30b4f6a015e"
+  },
+  {
+   "path": "project/harbour-ele/ELE-01-patched.ifc",
+   "bytes": 101506,
+   "sha256": "6473d29a10fa7d6cc3914f1217ea0c39711b0a62b2b896f645aad75b7d2ce23c"
+  },
+  {
+   "path": "project/harbour-ele/ELE-02-circuits.ifc",
+   "bytes": 168685,
+   "sha256": "e84469fe3797a816ea645818c5bf876c7864c12fb4e7891b44e5f6bf28b7ab84"
+  },
+  {
+   "path": "project/harbour-ele/ELE-03-construction.ifc",
+   "bytes": 951510,
+   "sha256": "219c245fd399d9d8a27e76b1083899732fd103f78442d5c44dcc0be728cf3aa2"
+  },
+  {
+   "path": "project/harbour-ele/ELE-04-coordinated.ifc",
+   "bytes": 1038743,
+   "sha256": "86ebbd5871161c81d33de1fa90fe9405cdcd2b9ad8cd9b449fb9e1c425a93927"
+  },
+  {
+   "path": "project/harbour-ele/ELE-05-riser-shaft.ifc",
+   "bytes": 1038337,
+   "sha256": "a0f876cba60a20144d8dc7b51b2e08f70236e7ef48e328646738e918e24ccf6d"
+  },
+  {
+   "path": "project/harbour-ele/ELE-06-drawings.ifc",
+   "bytes": 1122042,
+   "sha256": "90fe16b6a09836c52556cc999cd477503260da2cc66a01a3602acfdace70b533"
+  },
+  {
+   "path": "project/harbour-ele/ELE-07-annotation.ifc",
+   "bytes": 2121445,
+   "sha256": "1865a1176449b9a34aaeada54e087de5430a99a4936a85820393e41703796fb3"
+  },
+  {
+   "path": "project/harbour-ele/build/s01_electrical.py",
+   "bytes": 3308,
+   "sha256": "5f30dfc97ab1d9a1958f39fd8e6132bae311bf2974e6bcc99f6ac88ee687c60b"
+  },
+  {
+   "path": "project/harbour-ele/build/s02_patched.py",
+   "bytes": 1111,
+   "sha256": "99761001a8747fd780fd04534dc0b88e10983e9d99625db58c0f1c6e96006fd8"
+  },
+  {
+   "path": "project/harbour-ele/build/s03_circuits.py",
+   "bytes": 6856,
+   "sha256": "acdd53bc2d45781f162326577a759428a30bda726be1d3a367c815d245cc4770"
+  },
+  {
+   "path": "project/harbour-ele/build/s04_construction.py",
+   "bytes": 23041,
+   "sha256": "970a19ad39e9f18240cb27916d6664ff15472f7c370613e29a28156b988b2b44"
+  },
+  {
+   "path": "project/harbour-ele/build/s05_coordinated.py",
+   "bytes": 10561,
+   "sha256": "8dcefdcf85def6686554e14f443507ee4504692ae888bc59b945345e838fd992"
+  },
+  {
+   "path": "project/harbour-ele/build/s06_riser_shaft.py",
+   "bytes": 6939,
+   "sha256": "e603fdb28cac9a57e3a434230dca57995a3a7c49d128287cea0d4edaea540317"
+  },
+  {
+   "path": "project/harbour-ele/build/s07_drawings.py",
+   "bytes": 1052,
+   "sha256": "ff3e2890b01aaa4c8d7b09bc7c9613bebad4c8604878e61bb152be7f9f34c43c"
+  },
+  {
+   "path": "project/harbour-ele/build/s08_annotation.py",
+   "bytes": 902,
+   "sha256": "4891c849a7ae028140377cb0da8816fe98d2eb6ceec1e7edbd91cd6a0bd5875d"
+  },
+  {
+   "path": "project/harbour-ele/checks/distribution.py",
+   "bytes": 3823,
+   "sha256": "9d2a8537854e6cb5c0cd03c43c4d0752a18e24fa4de9c5f49e050681b59b25a9"
+  },
+  {
+   "path": "project/harbour-ele/checks/rooms.py",
+   "bytes": 3807,
+   "sha256": "9f02b80afdc3d621cdf8ca88832f740bc32cd01e230ccabcc1b044828294aac8"
+  },
+  {
+   "path": "project/harbour-ele/drawings/assets/epk-a1.css",
+   "bytes": 11194,
+   "sha256": "9ec6cbe10a8ca9b50b9c9e193a73c46a205e61f5e03288c0eeb5ee4d62b701ef"
+  },
+  {
+   "path": "project/harbour-ele/drawings/assets/symbols.svg",
+   "bytes": 2527,
+   "sha256": "2c3797a861d71c77daf85aee973423ee8271d7085e53e2ed40b6720d1fe1243b"
+  },
+  {
+   "path": "project/harbour-ele/drawings/register.csv",
+   "bytes": 872,
+   "sha256": "e06204669919439fe81d2f6e86e86a94e6fd5de9fc9345c42aa315ce622aa35d"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-101 - B1 PLAN.svg",
+   "bytes": 696,
+   "sha256": "4e977dd460215479589f4792ce998990e2390b3c7faf5b46e101d4394c7a6eed"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-102 - GROUND FLOOR PLAN.svg",
+   "bytes": 706,
+   "sha256": "b303cae555e220efc5746af2975fbe707eaf71836415e5c85cd8e6bb9fdfa523"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-103 - LEVEL 1 PLAN.svg",
+   "bytes": 701,
+   "sha256": "8b93097ad28c6a320c987c425e9bafb76f9f13f1cb595372d6a2554280b7c129"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-104 - LEVEL 2 PLAN.svg",
+   "bytes": 701,
+   "sha256": "0341f0a32ca6f758741e598269f7bcb8d1d3a9659a3d794bc728404fa40a3c25"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-105 - LEVEL 3 PLAN.svg",
+   "bytes": 701,
+   "sha256": "49430a197993dc69b937c3c9d41a1e80aa2495f2757bf4a95344ecd483aa1c08"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-106 - LEVEL 4 PLAN.svg",
+   "bytes": 701,
+   "sha256": "f08bfb6cb6723e494a49154452a154d0a9deca1446a96b8262be6989b87ae976"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-107 - LEVEL 5 PLAN.svg",
+   "bytes": 701,
+   "sha256": "39bcaaaafe86bcf9ff869275e7d1e6d62a4b7431274434ab898df6ac9ac3d21a"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-108 - ROOF PLAN.svg",
+   "bytes": 698,
+   "sha256": "a12b680963c704c45b534048a007c0733e9ef776bb38dc24b163a29b54d722c3"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-109 - MARKET HALL PLAN.svg",
+   "bytes": 705,
+   "sha256": "c8909a0a4965b0703235ffbc0f60f9761867fd73a4f6e0ae1c408961173983c3"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-110 - GALLERY PLAN.svg",
+   "bytes": 701,
+   "sha256": "78d98fe9005499e06f45e8517172436ec90641a1c6b86dcae54bafc83e383059"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-111 - SECTION 1-1 ALONG THE CORRIDOR.svg",
+   "bytes": 719,
+   "sha256": "6765c9499f4cdb66656fca9e04cc9c147b648299605f1ab42f4cca92775eb651"
+  },
+  {
+   "path": "project/harbour-ele/layouts/E-112 - SECTION 2-2 THROUGH THE RISER SHAFT.svg",
+   "bytes": 724,
+   "sha256": "7785a8e741c1193be71c90670bd0c9328527ad1739bec367a76a2e5d2802b394"
+  },
+  {
+   "path": "project/harbour-ele/layouts/assets/view-title.svg",
+   "bytes": 799,
+   "sha256": "2770f02d85517725c3cd3fdde185eededb604330d8cbbbf67765af6e2af17989"
+  },
+  {
+   "path": "project/harbour-ele/layouts/titleblocks/EPK-A1.svg",
+   "bytes": 3399,
+   "sha256": "2b395d17be96c9ba3a3757f3848893c81f3dcb8b56f3c2911c6d8783c87c94b1"
+  },
+  {
+   "path": "project/harbour-geo/GEO-01-boreholes.ifc",
+   "bytes": 15047,
+   "sha256": "804b9025ab1c77c62503b054705569db517209d2376fef2b76b1e580a9e47cbc"
+  },
+  {
+   "path": "project/harbour-geo/build/s01_boreholes.py",
+   "bytes": 5612,
+   "sha256": "e4f43f17f5b017f8720f39f6f0fbf23bc764008fd7c6619c6b79dfcde63e908c"
+  },
+  {
+   "path": "project/harbour-geo/founding.py",
+   "bytes": 2842,
+   "sha256": "e9596f11f9f5f83e68d51994afbae00d114c69c155385e8fb2845994153fef9e"
+  },
+  {
+   "path": "project/harbour-geo/gis/gravel-tops.csv",
+   "bytes": 210,
+   "sha256": "d54a19316e502c3cffb2d0144bbde5c5baf917442362b6f3b3630db05ace57fc"
+  },
+  {
+   "path": "project/harbour-geo/gis/qgis_interpolate.py",
+   "bytes": 7015,
+   "sha256": "ba56760b02a40fce5114930a05104a6f351ed783a0211798a970281032df03ad"
+  },
+  {
+   "path": "project/harbour-geo/gis/raft.csv",
+   "bytes": 172,
+   "sha256": "e0a7c8cda829c34689f54452aba9ba5005ba51af2dddc069ec68130103bf9a88"
+  },
+  {
+   "path": "project/harbour-geo/gis/to_gis.py",
+   "bytes": 1583,
+   "sha256": "1f70518e8aa80e205d67fdd733052e94d388e5127571729891a121694e3cc23f"
+  },
+  {
+   "path": "project/harbour-geo/replacement.py",
+   "bytes": 2991,
+   "sha256": "a0af997345bfcb46269153a50270462a1d2dce2a85959cb9fe92180f72697dcd"
+  },
+  {
+   "path": "project/harbour-geo/section_figure.py",
+   "bytes": 3029,
+   "sha256": "5a0bf6c861ae5ba4709cc89b777b6fdf21c349b451f024464bd56d40a887aa40"
+  },
+  {
+   "path": "project/harbour-geo/survey/RHQ-SI-boreholes.ags",
+   "bytes": 2889,
+   "sha256": "ae0d2315e41a17e2f21e6e733a7d7468fa6fb415dc1b0187e6a17ba1dbde72f5"
+  },
+  {
+   "path": "project/harbour-mec/MEC-01-mechanical.ifc",
+   "bytes": 91980,
+   "sha256": "79258a938f471cf54b00107962a2e70f4997454e28221610bd3877406e9068e5"
+  },
+  {
+   "path": "project/harbour-mec/MEC-02-systems.ifc",
+   "bytes": 151799,
+   "sha256": "996e4dfc6e50df3825978f5cc66006d35823fa72a528f99a2511c14b56e9d2ca"
+  },
+  {
+   "path": "project/harbour-mec/MEC-03-handover.ifc",
+   "bytes": 164871,
+   "sha256": "722a5dbe7754bd87d942c945bc2aea043e8e04445913059b1a035adcd486aee6"
+  },
+  {
+   "path": "project/harbour-mec/MEC-04-complete.ifc",
+   "bytes": 879609,
+   "sha256": "7d617cdb3214f3354e14b3a9520c3f150b3bef28ed6c90d365b005f95f6300b6"
+  },
+  {
+   "path": "project/harbour-mec/MEC-05-coordinated.ifc",
+   "bytes": 872610,
+   "sha256": "3c6ada12a8b89059c877264d91fe951eea8c5a1d8889bef138a730d1e70dfcff"
+  },
+  {
+   "path": "project/harbour-mec/MEC-06-riser-shaft.ifc",
+   "bytes": 938087,
+   "sha256": "8130a368165494f796115b7e98945f0359267d036d272ee03af2595ce09ba145"
+  },
+  {
+   "path": "project/harbour-mec/MEC-07-drawings.ifc",
+   "bytes": 1021792,
+   "sha256": "a6b1e6857ebb2a41cf0e41636c50a0acbf33eb64ae5a7f4eb8786e2947be44e0"
+  },
+  {
+   "path": "project/harbour-mec/MEC-08-annotation.ifc",
+   "bytes": 1207099,
+   "sha256": "0228221df82c5380b2696786bb2bf375c17bad95d5b03bfadff0bd08724eaecc"
+  },
+  {
+   "path": "project/harbour-mec/brick/RHQ-mechanical.ttl",
+   "bytes": 18645,
+   "sha256": "af77a88d2ce8c7c8ab94fef32dcc12293e9cd2ec19cfd9bc7bcce7c1849c4cbe"
+  },
+  {
+   "path": "project/harbour-mec/brick/RHQ-trend-2028-01-10.csv",
+   "bytes": 7955,
+   "sha256": "16136448549a045aceef6ff84984cb78ff1ad47a34bb02d525d5dfd92a21cd03"
+  },
+  {
+   "path": "project/harbour-mec/brick/trend_chart.py",
+   "bytes": 1758,
+   "sha256": "f5bdd32103feab1686ffd0228772b4d04a90ae50a806c85a198d17608e5d2b80"
+  },
+  {
+   "path": "project/harbour-mec/build/s01_mechanical.py",
+   "bytes": 4457,
+   "sha256": "082e6a24c2430373e27f9b40c87a0064c553af1927030ba880a685e69e0e271d"
+  },
+  {
+   "path": "project/harbour-mec/build/s02_systems.py",
+   "bytes": 7882,
+   "sha256": "8bcf187f60a96a9266e2f12516af7b0ac1b6f1d44487a6226212559413aa7a0a"
+  },
+  {
+   "path": "project/harbour-mec/build/s03_handover.py",
+   "bytes": 2973,
+   "sha256": "b655fa7e9f6746d848505fe0c83d786fbffb5f5c8ea50946f27cfec1062102e9"
+  },
+  {
+   "path": "project/harbour-mec/build/s04_complete.py",
+   "bytes": 27782,
+   "sha256": "47e28b4780f55db0a8bbae4fcae9a7bf697fee3fd935d0f5ff93086e59535eba"
+  },
+  {
+   "path": "project/harbour-mec/build/s05_coordinated.py",
+   "bytes": 10492,
+   "sha256": "d4cf318b03ae15533265c414191e0471efcaaaa12e986c6cdbd3d0e052b40a78"
+  },
+  {
+   "path": "project/harbour-mec/build/s06_riser_shaft.py",
+   "bytes": 15120,
+   "sha256": "1b587d096ef611ee28a9bc463ba1737adcf29c9a61993b5c88f479a91397d20d"
+  },
+  {
+   "path": "project/harbour-mec/build/s07_drawings.py",
+   "bytes": 1108,
+   "sha256": "2234818b7ca0fb222794e6cf1a293023916ba064f7ae45f52d634f21eac3a867"
+  },
+  {
+   "path": "project/harbour-mec/build/s08_annotation.py",
+   "bytes": 813,
+   "sha256": "c45f89323c92ed6cdb0482806833d58d69509dc2e752dbb5c1834a9fd7f76cf6"
+  },
+  {
+   "path": "project/harbour-mec/checks/airflow.py",
+   "bytes": 6629,
+   "sha256": "7c6ceaf15a0730f16cc51313805ddeb7001b3c17f7ed0ef54983fd9158ae43cb"
+  },
+  {
+   "path": "project/harbour-mec/checks/apartments.py",
+   "bytes": 2642,
+   "sha256": "19736df1459809f3f574984913c0ba326827a3173245b822d102bccb0230c387"
+  },
+  {
+   "path": "project/harbour-mec/checks/test_airflow.py",
+   "bytes": 4080,
+   "sha256": "8aec753e945c8bc30d1ff864ddf717fc3915f1c7b19149092e3ffbb7a7571e65"
+  },
+  {
+   "path": "project/harbour-mec/drawings/assets/hts-a1.css",
+   "bytes": 10790,
+   "sha256": "0fd30cbadc9735588cc80572a7545966afa44998d503ff36223456ba3567d322"
+  },
+  {
+   "path": "project/harbour-mec/drawings/register.csv",
+   "bytes": 872,
+   "sha256": "b48090c6c5c47d1ea557d92cfaeb3ba38d709321072404ab500d6f8d37a50adb"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-101 - B1 PLAN.svg",
+   "bytes": 696,
+   "sha256": "e33c40c7870045846c0043619d574c91a6e3aa25bace6228ae73ed34e73b009f"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-102 - GROUND FLOOR PLAN.svg",
+   "bytes": 706,
+   "sha256": "33e6cc46283c2dc1116cce32f694b1ec12be3642fa6b303d48be268406ef8397"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-103 - LEVEL 1 PLAN.svg",
+   "bytes": 701,
+   "sha256": "7c82b2088b5e6a8cf5c5fd4f9596a90d59b5399bdf15e29e515adb4fc1cc8c23"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-104 - LEVEL 2 PLAN.svg",
+   "bytes": 701,
+   "sha256": "bab66a29df8d2191e4f7eff4febf1b8e4f38cca607b93fb11d3591c07ccf83aa"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-105 - LEVEL 3 PLAN.svg",
+   "bytes": 701,
+   "sha256": "891b95cbe919ed89db8a154d3f6d19a06a7a9eeb368c30d9737c6ff43f03ce0f"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-106 - LEVEL 4 PLAN.svg",
+   "bytes": 701,
+   "sha256": "38db522aa3e4919386612e8be87b95394c24997ed6087c4fd44098a7eafcefd8"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-107 - LEVEL 5 PLAN.svg",
+   "bytes": 701,
+   "sha256": "3ff9e2fa9b0d85839dbe8d51004d825d497eb6745fc750c780b2a3194d00db9e"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-108 - ROOF PLAN.svg",
+   "bytes": 698,
+   "sha256": "47135a85989fe70697e3a916022f3648252d54dac557b2079142bd27ac377fe3"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-109 - MARKET HALL PLAN.svg",
+   "bytes": 705,
+   "sha256": "05ac8d7b58dc3e9e4a4288e3916d6dcedf6c6f527cc76f907ff95810864ade55"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-110 - GALLERY PLAN.svg",
+   "bytes": 701,
+   "sha256": "ef93aafee8c01fe0a8e32fd20719c06f7a640f62846e30efa793ae5a0681efc9"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-111 - SECTION 1-1 ALONG THE CORRIDOR.svg",
+   "bytes": 719,
+   "sha256": "f59e3680073a595b9b9e8148923c6d2994685333ef0b940623136c0c0b247c8e"
+  },
+  {
+   "path": "project/harbour-mec/layouts/M-112 - SECTION 2-2 THROUGH THE RISER SHAFT.svg",
+   "bytes": 724,
+   "sha256": "534b73e388fbef96b40c00c60c6fb80e9426f9a23580b9cb8fbcc8212738577e"
+  },
+  {
+   "path": "project/harbour-mec/layouts/assets/view-title.svg",
+   "bytes": 799,
+   "sha256": "2770f02d85517725c3cd3fdde185eededb604330d8cbbbf67765af6e2af17989"
+  },
+  {
+   "path": "project/harbour-mec/layouts/titleblocks/HTS-A1.svg",
+   "bytes": 3403,
+   "sha256": "0726ce0fa106b2aa967eb2c130f192f2852307697bf4a9d72304f8d1284378f2"
+  },
+  {
+   "path": "project/harbour-plu/PLU-01-plumbing.ifc",
+   "bytes": 149850,
+   "sha256": "2023da09c4d78d0cacfa0e4094614da9143d102ffedabf294d1cc2dee6853f1f"
+  },
+  {
+   "path": "project/harbour-plu/PLU-02-plumbing.ifc",
+   "bytes": 149849,
+   "sha256": "de5948de1da191425efc6bc61d4820d006ea030f129f33c147d875faf2782744"
+  },
+  {
+   "path": "project/harbour-plu/PLU-03-systems.ifc",
+   "bytes": 234244,
+   "sha256": "8e23c20be21661158b6ce20b040d0388f48f6f3e53608222f1d3f11e4276b623"
+  },
+  {
+   "path": "project/harbour-plu/PLU-04-complete.ifc",
+   "bytes": 466081,
+   "sha256": "3e9ea916afd9a41c3f3df91cb74feb4d03190f3ef32d6356bb8d89c5fee8c558"
+  },
+  {
+   "path": "project/harbour-plu/PLU-05-coordinated.ifc",
+   "bytes": 452311,
+   "sha256": "65956cc6a45f5c0f4d48a6a56a4f7638102f6042d4293a060d0f9f0484375fa6"
+  },
+  {
+   "path": "project/harbour-plu/PLU-06-car-park-sprinklers.ifc",
+   "bytes": 598480,
+   "sha256": "35cf2af3edfed1ea8df7e135541959ebb65d1a0cac69c305b8da60db8572b25c"
+  },
+  {
+   "path": "project/harbour-plu/PLU-07-drawings.ifc",
+   "bytes": 682177,
+   "sha256": "f0f947e68fa75bce46978c379ebe011dfbd16f6233d170ff99f4de4d8792d2ef"
+  },
+  {
+   "path": "project/harbour-plu/PLU-08-annotation.ifc",
+   "bytes": 1030830,
+   "sha256": "e92067fb02a2805f0c8d057faa20afa855ca8696a86fcddc6b3538d3b788a2a5"
+  },
+  {
+   "path": "project/harbour-plu/build/s01_plumbing.py",
+   "bytes": 4264,
+   "sha256": "d8dc17bbb2a657b54b9becadab3996056af18e0fea796148f283d6aae0ccddc4"
+  },
+  {
+   "path": "project/harbour-plu/build/s02_reissue.py",
+   "bytes": 656,
+   "sha256": "cd3ae5f0458fdbbc2a15daaee539e0f6dc9081568a35908bcd2c30478ee97177"
+  },
+  {
+   "path": "project/harbour-plu/build/s03_systems.py",
+   "bytes": 5788,
+   "sha256": "e6f7dbc545084940280378e85053c294b02c1fa3bfe7e124e6a0b002b7f3813c"
+  },
+  {
+   "path": "project/harbour-plu/build/s04_complete.py",
+   "bytes": 16965,
+   "sha256": "d6fd94c08e6cf4f2b4ec78df1a8e6791ce0c24aa845d5f4e1188f9faa652875a"
+  },
+  {
+   "path": "project/harbour-plu/build/s05_coordinated.py",
+   "bytes": 11176,
+   "sha256": "cb3c5d099ca026401f47260f3391c83f433814159c87a5b98718dd9880dcecee"
+  },
+  {
+   "path": "project/harbour-plu/build/s06_car_park_sprinklers.py",
+   "bytes": 10269,
+   "sha256": "d1087b1a1a761f584a10f9f46a46cdb3a40c2ae763ad0c12d8a0e7a8f31d19a3"
+  },
+  {
+   "path": "project/harbour-plu/build/s07_drawings.py",
+   "bytes": 1040,
+   "sha256": "bc447c6f6273ed33ab965c2f9f5afb4ff10877fddcf6469e61b967ff06bee602"
+  },
+  {
+   "path": "project/harbour-plu/build/s08_annotation.py",
+   "bytes": 828,
+   "sha256": "091872768b0512372a1405c1d9773e84e3e867a207e11dafcc236806211bb7fa"
+  },
+  {
+   "path": "project/harbour-plu/checks/coverage.py",
+   "bytes": 2033,
+   "sha256": "0125fb6fae30e6b3682e97af97b376fd84beb0522d093ac1a3f44f23eb2fb8a6"
+  },
+  {
+   "path": "project/harbour-plu/checks/falls.py",
+   "bytes": 1686,
+   "sha256": "7805d9f950c851ecef93fdc7400512d7d680ec6ed4e608ff04a88ae3b04dd041"
+  },
+  {
+   "path": "project/harbour-plu/checks/stacks.py",
+   "bytes": 1591,
+   "sha256": "bc8651e914b95f1021ad901091a8025f86def348b55401463fabc14cd7eb20b0"
+  },
+  {
+   "path": "project/harbour-plu/drawings/assets/hts-a1.css",
+   "bytes": 10790,
+   "sha256": "0fd30cbadc9735588cc80572a7545966afa44998d503ff36223456ba3567d322"
+  },
+  {
+   "path": "project/harbour-plu/drawings/register.csv",
+   "bytes": 848,
+   "sha256": "4cd66e077ab47969e0db184f939096ac15c180bb30da18c375275ea9022959ed"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-101 - B1 PLAN.svg",
+   "bytes": 696,
+   "sha256": "c37e254ec1dcb3ecc288ddeae8a4a1debbe4b26a7f41d0e4505064d16da93096"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-102 - GROUND FLOOR PLAN.svg",
+   "bytes": 706,
+   "sha256": "7935a4bc68a67d5530803c00966fc401ad162e1b5f5e09ae82a7baf4f322c7f5"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-103 - LEVEL 1 PLAN.svg",
+   "bytes": 701,
+   "sha256": "bdf97945cfc1b3ae5d26bc0dc3450906ffb5db6788ce3f24786571fcd3f6492a"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-104 - LEVEL 2 PLAN.svg",
+   "bytes": 701,
+   "sha256": "05136aa2e439ffdc4f6d23e2a2df97c4694efa68891f039af952afdf18302678"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-105 - LEVEL 3 PLAN.svg",
+   "bytes": 701,
+   "sha256": "f45d61a984f49f9cf3d2bccba865065114e218d05b71f8380b9421c85fd4cb73"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-106 - LEVEL 4 PLAN.svg",
+   "bytes": 701,
+   "sha256": "d5b781d9777f96803263c39b151e23302ab617a16f5a8df104464197614c21a2"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-107 - LEVEL 5 PLAN.svg",
+   "bytes": 701,
+   "sha256": "262b36238623775a87151969dadc3d990809d461dfce82f5a2531e27f90e7385"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-108 - ROOF PLAN.svg",
+   "bytes": 698,
+   "sha256": "6cbc8cc62a25fbc3d96d928ace4a7257abd8c6348f144fa8e3b2161351d782a0"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-109 - MARKET HALL PLAN.svg",
+   "bytes": 705,
+   "sha256": "f719db4a19e0b5d79730551f0540d4fe9ec6af67a6aa9a22578616bba5dcc666"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-110 - GALLERY PLAN.svg",
+   "bytes": 701,
+   "sha256": "9d7f6721c87f7c178fc1d496dec374e8477668668ac49e73eb68c8d256b04df0"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-111 - SECTION 1-1 ALONG THE CORRIDOR.svg",
+   "bytes": 719,
+   "sha256": "f616b00be090a600a845bf902d95bfc728e53368a506dc8b787fa41e6dc131f9"
+  },
+  {
+   "path": "project/harbour-plu/layouts/P-112 - SECTION 2-2 THROUGH THE RISER SHAFT.svg",
+   "bytes": 724,
+   "sha256": "cd311231cd98fce63de4b222e88bae54cfd0fe16ec9f94c6528d58b0892c82a7"
+  },
+  {
+   "path": "project/harbour-plu/layouts/assets/view-title.svg",
+   "bytes": 799,
+   "sha256": "2770f02d85517725c3cd3fdde185eededb604330d8cbbbf67765af6e2af17989"
+  },
+  {
+   "path": "project/harbour-plu/layouts/titleblocks/HTS-A1.svg",
+   "bytes": 3403,
+   "sha256": "0726ce0fa106b2aa967eb2c130f192f2852307697bf4a9d72304f8d1284378f2"
+  },
+  {
+   "path": "project/harbour-road/RD-01-road.ifc",
+   "bytes": 11465,
+   "sha256": "9305a41cc0e9d6a5289d03e8f210d596a69ccb9fce2e68f8f403eab8ca94fd7e"
+  },
+  {
+   "path": "project/harbour-road/build/s01_road.py",
+   "bytes": 7173,
+   "sha256": "8da7460646107333101e8538b0dfd0d576a10fa809de2ceab2060e7942f6c62c"
+  },
+  {
+   "path": "project/harbour-road/setting-out/alignment_figure.py",
+   "bytes": 3705,
+   "sha256": "927e1ece04911d15f0e0f3b7262d5162d304167861146e9abf18448cd6ef1aad"
+  },
+  {
+   "path": "project/harbour-road/setting-out/road-ground.csv",
+   "bytes": 7646,
+   "sha256": "be7eae3a4ce4746601a894dc44c864a2a45d381c40e82d3d78b4f9fdf2affc63"
+  },
+  {
+   "path": "project/harbour-road/setting-out/road-profile.csv",
+   "bytes": 9655,
+   "sha256": "937ab4b12b98ae64937897e6b9eefcb1275e8cfa7d75d48e9bf10659b50a7657"
+  },
+  {
+   "path": "project/harbour-road/setting-out/road_terrain.py",
+   "bytes": 9074,
+   "sha256": "a2e9a1f67122d34353daf0323300cc0dde0664c1894a6fd7dee82eae5aea930d"
+  },
+  {
+   "path": "project/harbour-road/setting-out/setting_out.py",
+   "bytes": 2489,
+   "sha256": "fe4a8f9c482fe8281665ebfcd7dda45aaf5bad0a5c14b9109d7f2e3d1c873abf"
+  },
+  {
+   "path": "project/harbour-site/SIT-01-survey.ifc",
+   "bytes": 37171,
+   "sha256": "a7fe7935b89e56d42bc3bb09d2593b2678b7a716324ea31dd4746a79bc2b6bcc"
+  },
+  {
+   "path": "project/harbour-site/SIT-02-scan.ifc",
+   "bytes": 236539,
+   "sha256": "b812c8ceb65e71fd31e6849ffcfd4cdeddf65c33e352d2bc2769762235b0d33e"
+  },
+  {
+   "path": "project/harbour-site/SIT-03-external-works.ifc",
+   "bytes": 762717,
+   "sha256": "87a831707373a4042ea5d88886e964282e5af4733ca54f7c9d98cb8bf893a2ca"
+  },
+  {
+   "path": "project/harbour-site/SIT-04-drawings.ifc",
+   "bytes": 773727,
+   "sha256": "14c964e5bedae4d0b77263de5ad0ca89f4d2621ec85ac2de05ce140d237257b0"
+  },
+  {
+   "path": "project/harbour-site/build/s01_survey.py",
+   "bytes": 9603,
+   "sha256": "e3685aca43e986189708ecde643b852ce9e6fd6fdfad55e24f788d3797653de3"
+  },
+  {
+   "path": "project/harbour-site/build/s02_scan.py",
+   "bytes": 4778,
+   "sha256": "959cc3d7aca6e4f7223b03d2d23c2820f063ee967b5f32440a6ec8be8338a404"
+  },
+  {
+   "path": "project/harbour-site/build/s03_external_works.py",
+   "bytes": 13992,
+   "sha256": "2a7a17396cbc20510362b1ce7b04fc55fc4de2023280e220e9b701d19b2da649"
+  },
+  {
+   "path": "project/harbour-site/build/s04_drawings.py",
+   "bytes": 1240,
+   "sha256": "9fb5ea4dcb4878a7125199a1337565b1da6b59aaf73db09f4441abc664973e1e"
+  },
+  {
+   "path": "project/harbour-site/drawings/assets/kmu-l-a1.css",
+   "bytes": 10722,
+   "sha256": "4d19353f7bfe0ab07b95532a5b2492de40268b4400c33c50e8ea748c96502d94"
+  },
+  {
+   "path": "project/harbour-site/drawings/register.csv",
+   "bytes": 116,
+   "sha256": "5bf8413403489a4637074eb025a6eec699e464f6ec21cfa601fcb717f4b80a48"
+  },
+  {
+   "path": "project/harbour-site/external/check_levels.py",
+   "bytes": 3622,
+   "sha256": "a2be6a716e8727ee703697fbddc3245d29d8ceb770938cc319cf8ae45988374f"
+  },
+  {
+   "path": "project/harbour-site/external/levels_figure.py",
+   "bytes": 4067,
+   "sha256": "1a91a6f8ccffbfb5ceadadf15ff76944ed81e93de40dc58bfae3e2123603318a"
+  },
+  {
+   "path": "project/harbour-site/layouts/L-101 - EXTERNAL WORKS.svg",
+   "bytes": 704,
+   "sha256": "aa32773ccdfd87be0baf0a2f1ef02a61ef43dfbad48c158b7b1bcd916999488b"
+  },
+  {
+   "path": "project/harbour-site/layouts/assets/view-title.svg",
+   "bytes": 799,
+   "sha256": "2770f02d85517725c3cd3fdde185eededb604330d8cbbbf67765af6e2af17989"
+  },
+  {
+   "path": "project/harbour-site/layouts/titleblocks/KMU-L-A1.svg",
+   "bytes": 3401,
+   "sha256": "69f3c7a80828d21ab693bbdbc5168d8de06534de95ce5ef574f6bda1b64154ed"
+  },
+  {
+   "path": "project/harbour-site/reissue/SIT-01-survey-P02.ifc",
+   "bytes": 37190,
+   "sha256": "eb56d5a7012bd3a9695581970876b47b41b15d7ba7c359f20e91a679e63e6c4b"
+  },
+  {
+   "path": "project/harbour-site/reissue/make_p02.py",
+   "bytes": 1805,
+   "sha256": "ed0cf26a6e138c5dc906af0f09b773509652845adf924de33a6936625c48f81a"
+  },
+  {
+   "path": "project/harbour-site/reissue/survey_changes.py",
+   "bytes": 6980,
+   "sha256": "2b9ddb4db7ca296d34c4a01f96ff42bb398540c4a1dd95be1303e99a37e83d44"
+  },
+  {
+   "path": "project/harbour-site/scan/RHQ-VMW-warehouse-scan.ply",
+   "bytes": 979146,
+   "sha256": "efc02c66b0f598347feca3a0afe6325562803caf24afc747630b2d806122bf63"
+  },
+  {
+   "path": "project/harbour-site/scan/compare_scan.py",
+   "bytes": 3091,
+   "sha256": "eb9f2dc3c86919d97f151241ba995fcb29a69355095526e7789f385bcb4d9671"
+  },
+  {
+   "path": "project/harbour-site/scan/deviation_map.py",
+   "bytes": 2843,
+   "sha256": "ef23487965c0a89ee2e77b093cb47afb23822fbc9f90013340928da345d50298"
+  },
+  {
+   "path": "project/harbour-site/scan/openings_from_scan.py",
+   "bytes": 4664,
+   "sha256": "8e707141cae52f9ea02be312cc8c2d35b02c6591622463320f12a3499fe6393b"
+  },
+  {
+   "path": "project/harbour-site/scan/thin_scan.py",
+   "bytes": 3345,
+   "sha256": "879b92c59b3309e240b00a1c816e264cca976a19c106207e65928a11907b9d71"
+  },
+  {
+   "path": "project/harbour-str/STR-01-structure.ifc",
+   "bytes": 541922,
+   "sha256": "9cc807997397d46c506dd34c910e65bf3ec37cf7f35a6654b39cef351c5608e9"
+  },
+  {
+   "path": "project/harbour-str/STR-02-analysis.ifc",
+   "bytes": 654862,
+   "sha256": "ffe107e13edffbcd273b19d9124fa86d8a8ffe4a792787799ac3daa34caa01ee"
+  },
+  {
+   "path": "project/harbour-str/STR-03-drawings.ifc",
+   "bytes": 739083,
+   "sha256": "926d74a79c615d1296447a8a6a29e4da67d140f3b690f97d79650391ef584ebe"
+  },
+  {
+   "path": "project/harbour-str/build/s01_structure.py",
+   "bytes": 1751,
+   "sha256": "44471bd68810a65c351562a9a39abd26704fe54819d7bab213ba4d17c84669ea"
+  },
+  {
+   "path": "project/harbour-str/build/s02_analysis.py",
+   "bytes": 15870,
+   "sha256": "ff6adc7034199b2c2ac5f6b598baf02027e5b59eb324452172d97bf4f0a8da78"
+  },
+  {
+   "path": "project/harbour-str/build/s03_drawings.py",
+   "bytes": 1247,
+   "sha256": "5ccb0fd28af0285fbaa35dd3e596a27ee70f74a1d1d68f9e4da57d0243a25058"
+  },
+  {
+   "path": "project/harbour-str/drawings/assets/srg-a1.css",
+   "bytes": 10072,
+   "sha256": "7a410c2c2da102c786ce305dc88b8f1b17253363d22812b4622f7f17a407525e"
+  },
+  {
+   "path": "project/harbour-str/drawings/register.csv",
+   "bytes": 701,
+   "sha256": "e50a20678229bc819a3fb2ea8ed272373654a87e0ee7729ccd5e3f7013cf97f9"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-101 - B1 PLAN.svg",
+   "bytes": 696,
+   "sha256": "3328e673456ead39023e486b56092589fda261f96cb9aceb20c4f6363f7a04ec"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-102 - GROUND FLOOR PLAN.svg",
+   "bytes": 706,
+   "sha256": "3943ce8a59bfaf6a373a357bbd274607fbc982e1b006da2c442ad6ab8069bfe4"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-103 - LEVEL 1 PLAN.svg",
+   "bytes": 701,
+   "sha256": "cbd674804335d2572f4c1170e131b2bcd709663ff2ddb64a5fb3035bd2271fe5"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-104 - LEVEL 2 PLAN.svg",
+   "bytes": 701,
+   "sha256": "9b5f0740306d71bf3e51a4091a99a9f90d0a3a759e34aef3582ac0eadb8128da"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-105 - LEVEL 3 PLAN.svg",
+   "bytes": 701,
+   "sha256": "1e7f990640a88a2b76a37678edb6ad4780da2698da080326134cb78a709d28ab"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-106 - LEVEL 4 PLAN.svg",
+   "bytes": 701,
+   "sha256": "e02bfcb7a7acca120cbbf15004ef2471dad8a6ad718992cf7152f3eb333b1bff"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-107 - LEVEL 5 PLAN.svg",
+   "bytes": 701,
+   "sha256": "315aab057c066a26c7351cb1f21a78431f14aade0deb87c821c81213240b5388"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-108 - ROOF PLAN.svg",
+   "bytes": 698,
+   "sha256": "a9758802a296a0f2a7464931f3a91684993d6f705910b23d195c8a960e06d6fa"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-109 - MARKET HALL PLAN.svg",
+   "bytes": 705,
+   "sha256": "25f6f94d8242b6e1aff0968b8b5386ab6a8f9e37d8e7b3e3989482560546149b"
+  },
+  {
+   "path": "project/harbour-str/layouts/S-110 - GALLERY PLAN.svg",
+   "bytes": 701,
+   "sha256": "a888b16907522d741c8deaf2fb7cac42ea7916ef6a72a17a47dde6d068867aab"
+  },
+  {
+   "path": "project/harbour-str/layouts/assets/view-title.svg",
+   "bytes": 799,
+   "sha256": "2770f02d85517725c3cd3fdde185eededb604330d8cbbbf67765af6e2af17989"
+  },
+  {
+   "path": "project/harbour-str/layouts/titleblocks/SRG-A1.svg",
+   "bytes": 3405,
+   "sha256": "1da5641eb583274f47be3337bc22e860a569389d24c3a5fa77f900a1bf892ddd"
+  },
+  {
+   "path": "project/harbour/ARC-01-setup.ifc",
+   "bytes": 15128,
+   "sha256": "d45ba3e115474f3c2ceae33d281ba82aa11ca0b6607dfb6e05254c43aefeadb0"
+  },
+  {
+   "path": "project/harbour/ARC-02-basement.ifc",
+   "bytes": 61535,
+   "sha256": "e361377c802136455c6de22f70a277ae4453f813de93c17d7520440afe607464"
+  },
+  {
+   "path": "project/harbour/ARC-03-frame.ifc",
+   "bytes": 186872,
+   "sha256": "4a3e205a3f390710910f9ad8e110afe99e0dec1569b7fc1c886d980bcdf6478d"
+  },
+  {
+   "path": "project/harbour/ARC-04-cores.ifc",
+   "bytes": 384907,
+   "sha256": "649d03b249fe05364b86be725f45bd44fe26f414f48c74fe186ff789947c0f79"
+  },
+  {
+   "path": "project/harbour/ARC-05-envelope.ifc",
+   "bytes": 844059,
+   "sha256": "2c5e6ddf18a7cc2b45154e55fccc2e0242400d1f4277c51f8b1d6b8c0f2dda38"
+  },
+  {
+   "path": "project/harbour/ARC-06-openings.ifc",
+   "bytes": 1172692,
+   "sha256": "1c87d1166ea997b39a2ca566b337ba433a51b6ee642850158dbb8d32556de0ab"
+  },
+  {
+   "path": "project/harbour/ARC-07-interiors.ifc",
+   "bytes": 1435707,
+   "sha256": "ecb180d8798992744b0ce4dba0545d25e9ab56b774eff3c662b0054c28b91196"
+  },
+  {
+   "path": "project/harbour/ARC-08-warehouse-existing.ifc",
+   "bytes": 1631077,
+   "sha256": "fc5d34e0a761d84de9b48a1d6bd615d9a533dc8e31527a87b1a465949a28a50f"
+  },
+  {
+   "path": "project/harbour/ARC-09-warehouse-phases.ifc",
+   "bytes": 1817499,
+   "sha256": "092af1cd9e4da4983a121dd03b195a4f9f78c62ac30de47477e5f68498ef75bb"
+  },
+  {
+   "path": "project/harbour/ARC-10-numbered.ifc",
+   "bytes": 1819172,
+   "sha256": "c3426509da5ec363a455ddad7a5a382619712a3d432f4e5167c5129012a2adeb"
+  },
+  {
+   "path": "project/harbour/ARC-11-library.ifc",
+   "bytes": 1831157,
+   "sha256": "4f2efc3fbf0757d8e474d424c7621ef0729011175ee70c1b984df28c9e507956"
+  },
+  {
+   "path": "project/harbour/ARC-12-psets.ifc",
+   "bytes": 1839828,
+   "sha256": "fe53b045bdea670c89480600c2240c4f032d2099628d39ebafc05ab10d8838b0"
+  },
+  {
+   "path": "project/harbour/ARC-13-classified.ifc",
+   "bytes": 1846729,
+   "sha256": "872e7888f09be1eb1e7ae9ade982b23850a126e9d117ab89c2b48a033a4fd357"
+  },
+  {
+   "path": "project/harbour/ARC-14-tenancies.ifc",
+   "bytes": 1846752,
+   "sha256": "aafde41748d1117274d35ccb4772e6537a3f6c7fd1ac76337edf16e5fa508e45"
+  },
+  {
+   "path": "project/harbour/ARC-15-requirements.ifc",
+   "bytes": 1845672,
+   "sha256": "e5eed3578ed893c6120a1e40d5c84e64043c6c998aae8c79b0345e625286c8ad"
+  },
+  {
+   "path": "project/harbour/ARC-16-areas.ifc",
+   "bytes": 1880035,
+   "sha256": "d11e32a0756fc40cab68c010ed62044e557ade7dbf3ec44ee164ea88c3819de4"
+  },
+  {
+   "path": "project/harbour/ARC-17-issue.ifc",
+   "bytes": 1880593,
+   "sha256": "eb04c7775d49d6c9154798a059fc3732f49e882c86dbe06dc1cc432f96b95699"
+  },
+  {
+   "path": "project/harbour/ARC-18-views.ifc",
+   "bytes": 2051808,
+   "sha256": "5459a5be03b2709d631e3100576a635d337e0bbd1571a03e162bb75baf3aa1f8"
+  },
+  {
+   "path": "project/harbour/ARC-19-more-views.ifc",
+   "bytes": 2095274,
+   "sha256": "1cbdc8589b350c5cf0d832704f8b2be20ffc4c4db73752503eea658b21b0f20c"
+  },
+  {
+   "path": "project/harbour/ARC-20-annotation.ifc",
+   "bytes": 2365614,
+   "sha256": "a0ad1825e365852645c2fc8adf986098f4610982d4cb1f8df0e92eec67ec8b33"
+  },
+  {
+   "path": "project/harbour/ARC-21-styles.ifc",
+   "bytes": 2379911,
+   "sha256": "19457c1a2d91e49d2c4ab92989c2ef2b5ebe82f801a35563f795ce0a400fdfc5"
+  },
+  {
+   "path": "project/harbour/ARC-22-titleblock.ifc",
+   "bytes": 2382014,
+   "sha256": "e5b485fc431112071cc09ff3a6d27458f25dc8e2455994f6a59736a13d445d55"
+  },
+  {
+   "path": "project/harbour/ARC-23-sheet-set.ifc",
+   "bytes": 2393631,
+   "sha256": "18a5f5578906f8cff5a16ba8d027f66f325e189f70a869c908d97131aaf8e7b6"
+  },
+  {
+   "path": "project/harbour/ARC-24-schedules.ifc",
+   "bytes": 2394752,
+   "sha256": "d02716c03028798512d24f0b923c07b75f5ea9bf0f32fa089e57922914ca2137"
+  },
+  {
+   "path": "project/harbour/ARC-25-linked.ifc",
+   "bytes": 2395367,
+   "sha256": "bb22324df1f676fb2f59f5ee3f53edf4bb2a1cc259d45f48859b0a78b84a78f6"
+  },
+  {
+   "path": "project/harbour/ARC-26-costs.ifc",
+   "bytes": 3011732,
+   "sha256": "67dd366eefc5b8aa827f23119d000e62de2fc845596b4f4c8f0b1c2a4d3fa90a"
+  },
+  {
+   "path": "project/harbour/ARC-27-programme.ifc",
+   "bytes": 3022329,
+   "sha256": "83d51af11ff22ccdaf43f7fc8bf55200b8824347ee0b7bd557f7b5bb64d630df"
+  },
+  {
+   "path": "project/harbour/ARC-28-sustainability.ifc",
+   "bytes": 3043051,
+   "sha256": "477dc6a0549f66ce5f3e4e37ab4eb2fcc5b00187740b3ab2637f654947d25ef8"
+  },
+  {
+   "path": "project/harbour/ARC-29-fitout.ifc",
+   "bytes": 3451075,
+   "sha256": "b06d9b727267a1effb1a8e39db6f3cefc01193834048893c3b2a5480d3397af5"
+  },
+  {
+   "path": "project/harbour/ARC-30-furniture.ifc",
+   "bytes": 3511303,
+   "sha256": "068c1a05c18dcb45e57f1194582f23438b2a9e364a044de7d7418add37772b3d"
+  },
+  {
+   "path": "project/harbour/ARC-31-basement-and-hall.ifc",
+   "bytes": 3606038,
+   "sha256": "de77647f943617c002184e2cd04d35976cc6fe1e60fd1a47e9305094f3ad3eb8"
+  },
+  {
+   "path": "project/harbour/ARC-32-riser-shaft.ifc",
+   "bytes": 3635924,
+   "sha256": "f269fe26ae372785d06898c9d228c7f9eef61fec38882662dcb7a46826befac3"
+  },
+  {
+   "path": "project/harbour/ARC-33-construction-issue.ifc",
+   "bytes": 3636128,
+   "sha256": "2e080a7bf4a2c120a1a43844305c376f2f3281af45fc90d285223f86cafaf91d"
+  },
+  {
+   "path": "project/harbour/BRIEF.md",
+   "bytes": 25045,
+   "sha256": "404804903eff2f7155679bc6b42695f08ca28d949d7162ba9357f48c913754e3"
+  },
+  {
+   "path": "project/harbour/analysis/airflow.ipynb",
+   "bytes": 19379,
+   "sha256": "ef7064b58ced25972d676478e255e6f215e174c57777107d1c5869769a27e059"
+  },
+  {
+   "path": "project/harbour/analysis/airflow_chart.py",
+   "bytes": 3177,
+   "sha256": "311c269cbac9a97de31bf2073dc1161d51f2cb88ac354f2a65744c60a1537e39"
+  },
+  {
+   "path": "project/harbour/analysis/doors.sql",
+   "bytes": 1090,
+   "sha256": "40388ccc0ce28e4be94275279d67868146569adccccb13c864bc7044ead25273"
+  },
+  {
+   "path": "project/harbour/analysis/history.py",
+   "bytes": 3503,
+   "sha256": "9f342f077aefdb032a11fb8e094becf15ce0ee8579938e0919d44ad5d716e2b2"
+  },
+  {
+   "path": "project/harbour/analysis/quantities_to_excel.py",
+   "bytes": 1612,
+   "sha256": "49ed49bf96e3f15352ea06317c3f83f23ba1bb9aee96b4cdf9df0c869f32b89f"
+  },
+  {
+   "path": "project/harbour/analysis/to_sqlite.py",
+   "bytes": 1399,
+   "sha256": "4f388b620ffb49699f585d5a7035e336a7c240e9ee9fb973098dffa17e8bf88a"
+  },
+  {
+   "path": "project/harbour/bcf/plan_topic.py",
+   "bytes": 3731,
+   "sha256": "db8ee3f65c0efe8e395cec93076b680f0e902ef24a579e26e582788ca95e7f88"
+  },
+  {
+   "path": "project/harbour/bep/RHQ-BEP.md",
+   "bytes": 3443,
+   "sha256": "5052f47264b5996ee308dcbc2ca3815bd8280172bbb56e73ac0a02f51a15bbf1"
+  },
+  {
+   "path": "project/harbour/bep/RHQ-deliverables.csv",
+   "bytes": 1228,
+   "sha256": "91f9b423ad2ca008481c25e8c9d8866232ca37aec7d476ecde3f5c692a0c932b"
+  },
+  {
+   "path": "project/harbour/bep/check_register.py",
+   "bytes": 3770,
+   "sha256": "be2db2bd1cd9359da206c0e016878ea850a2644a51963f350b2e778728ad4558"
+  },
+  {
+   "path": "project/harbour/bep/close_tender_gap.py",
+   "bytes": 4018,
+   "sha256": "933b4cd6738315ed892b8c617ad674c5eccc25ce0e3d8ec9994b1a5ab1182185"
+  },
+  {
+   "path": "project/harbour/bep/coverage_figure.py",
+   "bytes": 3589,
+   "sha256": "1828b42bd8b8221f867427f92844cae5490d85490965e24a7e237232aeffdfdb"
+  },
+  {
+   "path": "project/harbour/bep/services_ids.py",
+   "bytes": 4141,
+   "sha256": "85c170aa0dd31e03afb25df09bd823b90ee880ae54cab289ec15e69a5fc789de"
+  },
+  {
+   "path": "project/harbour/build/consult.py",
+   "bytes": 5326,
+   "sha256": "3ed42260b12c6349a5c7157b8f363d52eb44c2a8c31668c08d1ae375d38bfb9b"
+  },
+  {
+   "path": "project/harbour/build/coordinate.py",
+   "bytes": 4560,
+   "sha256": "03917725bbdc1176104780ad8fd2468cde80fb6cd1ba8acbc49bf22dc60e6e03"
+  },
+  {
+   "path": "project/harbour/build/definitions.py",
+   "bytes": 34178,
+   "sha256": "1b705e666380eaaa3e5a6861b26ad3c6a3e8a48b0b48790b0b89adc130f7b028"
+  },
+  {
+   "path": "project/harbour/build/kit.py",
+   "bytes": 29306,
+   "sha256": "c150fff8c55205d47d77997b8900981bd333e718e791b1c4e183669754b1455e"
+  },
+  {
+   "path": "project/harbour/build/layouts.py",
+   "bytes": 3153,
+   "sha256": "fd850c62c278f3f4975f7d790f0e23bd6bdc975f11892b6118752cf7483c7830"
+  },
+  {
+   "path": "project/harbour/build/s01_setup.py",
+   "bytes": 5390,
+   "sha256": "b4bc717a877526b6307631c94fca2bccf35b4477470f1409103847cf751f8069"
+  },
+  {
+   "path": "project/harbour/build/s02_basement.py",
+   "bytes": 5555,
+   "sha256": "828a187c4b5c50af940dcbf50ce851340722a4e6708678e6e543f260768098ab"
+  },
+  {
+   "path": "project/harbour/build/s03_frame.py",
+   "bytes": 3084,
+   "sha256": "f72f82c44674749ba5a8cebc5da66b82da63fbb6b9961074063ef7479ee56967"
+  },
+  {
+   "path": "project/harbour/build/s04_cores.py",
+   "bytes": 8959,
+   "sha256": "eb704f19dea02a3a60ee824ad60bde10bbcbf8f4f35754e9c7368a96dfb8bc27"
+  },
+  {
+   "path": "project/harbour/build/s05_envelope.py",
+   "bytes": 9702,
+   "sha256": "4b6e7a35e8a1f14e5ae81af17c83699350463ac8530019db5ae988efa3464524"
+  },
+  {
+   "path": "project/harbour/build/s06_openings.py",
+   "bytes": 17694,
+   "sha256": "4947cfd3bee194dc44f079ed3a39c59210339b7fc7ad9b8a177a61460cbd4fde"
+  },
+  {
+   "path": "project/harbour/build/s07_interiors.py",
+   "bytes": 13737,
+   "sha256": "2a711686a8906941d06e1714cdac279c204a42e5b02334b78b3639e29defce9c"
+  },
+  {
+   "path": "project/harbour/build/s08_warehouse.py",
+   "bytes": 9858,
+   "sha256": "2285882dc4fcb115c5017c168b8c1d898b29a81cec46baff572c42c9b595aaaa"
+  },
+  {
+   "path": "project/harbour/build/s09_refurbishment.py",
+   "bytes": 13340,
+   "sha256": "46472a9cbe47ed577c639c049acf952a1bfbde8c0bac6f1b470a97e4523174ed"
+  },
+  {
+   "path": "project/harbour/build/s10_standard.py",
+   "bytes": 2528,
+   "sha256": "f04123f0b514efef3cfb03b1f33d510d082ee6d288a23e055848ed25ea271207"
+  },
+  {
+   "path": "project/harbour/build/s11_library.py",
+   "bytes": 1815,
+   "sha256": "7ba8e4d3739d107f06230e9cf792e0800d5f1898d3f8ea96f896840e033c2994"
+  },
+  {
+   "path": "project/harbour/build/s12_psets.py",
+   "bytes": 7344,
+   "sha256": "c61a9bc3ee21699ee86d5aa0f183873b693c6046379766c7186a5ebf9c3c6741"
+  },
+  {
+   "path": "project/harbour/build/s13_classification.py",
+   "bytes": 9278,
+   "sha256": "da9665d4cab06e9a427925b06b984eacc4f854a6772c86c76ee3fa36ae8d2b7f"
+  },
+  {
+   "path": "project/harbour/build/s14_tenancies.py",
+   "bytes": 1865,
+   "sha256": "394223cc482abd9780d822dc3be64ae4ab40e1aba29267e404aadf4ae2269e38"
+  },
+  {
+   "path": "project/harbour/build/s15_requirements.py",
+   "bytes": 5186,
+   "sha256": "123bc509f982e225588c460257ed1a079d126dd2d4e9b755464297208bfdea08"
+  },
+  {
+   "path": "project/harbour/build/s16_areas.py",
+   "bytes": 4427,
+   "sha256": "91dddc1ec84bdc9d3b97dbe4536cb9cf5191d7d24c1638b63d0fd4c95eb9bf83"
+  },
+  {
+   "path": "project/harbour/build/s17_issue.py",
+   "bytes": 843,
+   "sha256": "462c411b244bc5436e08aecea04c06d586345238bb2be7d4cfa99ec13256baea"
+  },
+  {
+   "path": "project/harbour/build/s18_views.py",
+   "bytes": 3175,
+   "sha256": "31cfe3003fe1ae551863e63dc31fe4f7ea1a5c6e3d701b8c477be3fa3d9d4827"
+  },
+  {
+   "path": "project/harbour/build/s19_more_views.py",
+   "bytes": 2064,
+   "sha256": "ce67654b487b74cd41f7c7eaafdfc448e7cb0d8520d02c8176214f7227c4ee4f"
+  },
+  {
+   "path": "project/harbour/build/s20_annotation.py",
+   "bytes": 5445,
+   "sha256": "06968ba1ee9528a91c658f68908141808e406d1b531e37fb39b18c5ec3dc17a2"
+  },
+  {
+   "path": "project/harbour/build/s21_styles.py",
+   "bytes": 2131,
+   "sha256": "fb5bdc7fb07727179a76972e428e4e9e78763fe197f8b995487f8415e20312b0"
+  },
+  {
+   "path": "project/harbour/build/s22_titleblock.py",
+   "bytes": 3017,
+   "sha256": "f47c20c8c32f4f661fef7717217657498beb5568556eed43fb4652f8127e793f"
+  },
+  {
+   "path": "project/harbour/build/s23_sheet_set.py",
+   "bytes": 3466,
+   "sha256": "fea3cc70bc1a573baf5b8579e762129a092000943ed4ddd5c9dd57cb15987d76"
+  },
+  {
+   "path": "project/harbour/build/s24_schedules.py",
+   "bytes": 5896,
+   "sha256": "c5b3157e8289bea86bdd426b0ed61d1b8373fd8e1f1b18253ad18e85f5248be3"
+  },
+  {
+   "path": "project/harbour/build/s25_linked.py",
+   "bytes": 1522,
+   "sha256": "1c14dfa612455b077e97df24b87f57e91877036693eee05c3cb9e299158609bd"
+  },
+  {
+   "path": "project/harbour/build/s26_costs.py",
+   "bytes": 10084,
+   "sha256": "08c2ba21a066d2b0e4fa841acc09eeac58e3593c8b7ec3f987d090820072d6f0"
+  },
+  {
+   "path": "project/harbour/build/s27_programme.py",
+   "bytes": 2129,
+   "sha256": "fae8685a3d63e172b0185a4afe5b9c463da8c830ff1306818da5b716f8bc0416"
+  },
+  {
+   "path": "project/harbour/build/s28_sustainability.py",
+   "bytes": 7942,
+   "sha256": "6e29773a0c8868d1414d513586cffc52d9b67d0b0e5acb98c1a346419e222850"
+  },
+  {
+   "path": "project/harbour/build/s29_fitout.py",
+   "bytes": 14422,
+   "sha256": "2936bc4a1c43d9850648459ab9de1d0002b57af8517b678c422dc29bbe50f74b"
+  },
+  {
+   "path": "project/harbour/build/s30_furniture.py",
+   "bytes": 4860,
+   "sha256": "44eddeee0782d90215078666740114b413edd4aa455b50341707b50142e48be6"
+  },
+  {
+   "path": "project/harbour/build/s31_basement_and_hall.py",
+   "bytes": 7444,
+   "sha256": "7723a11c3a6d018b7736ed1f3c8d5f159e6531f45e7f7edac853a60d8c930fa6"
+  },
+  {
+   "path": "project/harbour/build/s32_riser_shaft.py",
+   "bytes": 4665,
+   "sha256": "86cd0795664cff6684a046375a3af545f874635f7a29e067ae8abec17317ec74"
+  },
+  {
+   "path": "project/harbour/build/s33_construction_issue.py",
+   "bytes": 2899,
+   "sha256": "28ff80e9c9e7fe7b1afecfc851915e7baff4b94f0355c2d7c0548abf752362bb"
+  },
+  {
+   "path": "project/harbour/cde/cde.py",
+   "bytes": 6759,
+   "sha256": "811159c9de2394d044471fd45c173719cfd3e542d1b4e3c4e507076e95287a33"
+  },
+  {
+   "path": "project/harbour/cde/cde_diagram.py",
+   "bytes": 2906,
+   "sha256": "13b57e6ed3328ef24def852bd4be235d0041a039a304d98788daeb5a7b2de7d7"
+  },
+  {
+   "path": "project/harbour/cde/transmittal.py",
+   "bytes": 3888,
+   "sha256": "b2f66c982b81620bf23f82df3b7739edc94481e402b87674ea5758aa0eebd54a"
+  },
+  {
+   "path": "project/harbour/checks/federation_figure.py",
+   "bytes": 4279,
+   "sha256": "4a1b34f8ccccbe8ae28739b4a1b3d42553fec93e1e11b52e62f592008a7490d8"
+  },
+  {
+   "path": "project/harbour/checks/find_junctions.py",
+   "bytes": 2675,
+   "sha256": "1d4f44d095a3b8b67432ac8b877367c23c38df75f74cd011f38ab1d8a8e6d49b"
+  },
+  {
+   "path": "project/harbour/checks/growth.py",
+   "bytes": 2166,
+   "sha256": "c59aa9176792ddcbcebcbffa96b795abab4d39ef2415aba67b3c65405254e474"
+  },
+  {
+   "path": "project/harbour/checks/ids_history.py",
+   "bytes": 2175,
+   "sha256": "cd24c71051013e869f33c4f13dd1531629ade866db1ffc175678345e677adc85"
+  },
+  {
+   "path": "project/harbour/checks/issue_history.py",
+   "bytes": 1355,
+   "sha256": "9611699077f8da204cfddd2e58b6e764a4c1b59659883c40d786f70d595ecd94"
+  },
+  {
+   "path": "project/harbour/checks/junction_figure.py",
+   "bytes": 3729,
+   "sha256": "96fecf7fe727dbdeda4bb86375a884c152c626bd78685a353823299a1d32b0f0"
+  },
+  {
+   "path": "project/harbour/checks/room_schedule.py",
+   "bytes": 4028,
+   "sha256": "5166260929f8a7bb840bbc3f3cf19784e2f6d93be118ff8cdbfe4a21dcb43b30"
+  },
+  {
+   "path": "project/harbour/clash/RHQ-clash-sets.json",
+   "bytes": 1457,
+   "sha256": "d06e46ff611d06482224ef251777d482bc768c6391f89f0f90986291a4710c79"
+  },
+  {
+   "path": "project/harbour/clash/RHQ-construction-clash-sets.json",
+   "bytes": 2405,
+   "sha256": "3e2f21b092cb97e2a0e64d82a33bd1604fbe5eca1fb2223a1ea7523537f90e7f"
+  },
+  {
+   "path": "project/harbour/clash/RHQ-coordinated-clash-sets.json",
+   "bytes": 2420,
+   "sha256": "6153c67489c8d5e4e39454e9da2f3dc91d67529cd2c5c41ffce8ec3ec393c371"
+  },
+  {
+   "path": "project/harbour/clash/RHQ-shaft-clash-sets.json",
+   "bytes": 2444,
+   "sha256": "9efca133db1d32ad8157aba0c03d7ab857ac7efd4e2f9928428fc4705e7950b2"
+  },
+  {
+   "path": "project/harbour/clash/by_kind.py",
+   "bytes": 703,
+   "sha256": "e0bc27c4e3f2cc0f8e85c2b46d646e1dc2b3c145561092bfa20b285fe31e4bdd"
+  },
+  {
+   "path": "project/harbour/costs/cash_flow_chart.py",
+   "bytes": 4055,
+   "sha256": "b379d22baad638f81eac9010804ca181da21ecb2cbc43eef0c298aa46a1593cd"
+  },
+  {
+   "path": "project/harbour/design/b1-plan.svg",
+   "bytes": 18228,
+   "sha256": "cfcdbae33c63eee32c0999463169281307467b61184096723d76c82a1363a0ea"
+  },
+  {
+   "path": "project/harbour/design/b1-ramp-section.svg",
+   "bytes": 12840,
+   "sha256": "9e69bb60f11cacd823347ebd0bf7189be72f3a0d7506292b33bb8fbe401d49a6"
+  },
+  {
+   "path": "project/harbour/design/b1-ramp.md",
+   "bytes": 9071,
+   "sha256": "b31d6bdb50bd00562f4e4d6ead9993a40ac4bf63b0400fa071a66544c97d69d5"
+  },
+  {
+   "path": "project/harbour/design/scripts/area_plans.py",
+   "bytes": 5490,
+   "sha256": "23e8a7eb0a67954d3beaabccab88bc66d63ea85a2ab3f07b8169cc0cebe5ae66"
+  },
+  {
+   "path": "project/harbour/design/scripts/draw.py",
+   "bytes": 8631,
+   "sha256": "25262d2e7847df141a9f494c195630cf294b1bbd2055d9e7e5b6106246b98aa5"
+  },
+  {
+   "path": "project/harbour/design/scripts/layout.py",
+   "bytes": 6842,
+   "sha256": "f15ec34582aef915888dd464a17f8453e56cf5d2728012e505813cdfddfaffe6"
+  },
+  {
+   "path": "project/harbour/design/scripts/option_figure.py",
+   "bytes": 3140,
+   "sha256": "93e1bb09900237a03f013b70896721a4c6c828da6f8830a7b9d995cbf8daea83"
+  },
+  {
+   "path": "project/harbour/design/scripts/option_study.py",
+   "bytes": 2528,
+   "sha256": "1a827729d4184a322fa98ff4ab87b309dfe8581e3b18b9d27469f83fa24a76d5"
+  },
+  {
+   "path": "project/harbour/design/scripts/site.py",
+   "bytes": 5759,
+   "sha256": "338f4eeabe4d3ed448fb483ddb9ff95bddbab505f652259796de702c37c47fcc"
+  },
+  {
+   "path": "project/harbour/design/scripts/sun_hours.py",
+   "bytes": 8927,
+   "sha256": "4c330a9bd0e42a2a10a796397abccac83f391133ccb631bd346e71d5469a5cd6"
+  },
+  {
+   "path": "project/harbour/design/site-plan.svg",
+   "bytes": 8340,
+   "sha256": "87f5984e8694c3aeb0f399d6e91feeb947057cc87eaf6919f0a12da466c7391e"
+  },
+  {
+   "path": "project/harbour/diff/diff_summary.py",
+   "bytes": 1759,
+   "sha256": "3b3069c7e7d0d2b5ef0bb3ab864fb0fde2adcaf4415054a7867e9565e918a734"
+  },
+  {
+   "path": "project/harbour/diff/measure_moves.py",
+   "bytes": 1878,
+   "sha256": "07cca1c97365b5e52f13e61c16023d29afe26e312da8b437f54ebe158866efa9"
+  },
+  {
+   "path": "project/harbour/diff/moves_figure.py",
+   "bytes": 3127,
+   "sha256": "c19f51758db4a1c9bf2777ce9899fd79029994cb2b57e0deb505fcedd90d9e6a"
+  },
+  {
+   "path": "project/harbour/drawings/assets/kmu.css",
+   "bytes": 10072,
+   "sha256": "7a410c2c2da102c786ce305dc88b8f1b17253363d22812b4622f7f17a407525e"
+  },
+  {
+   "path": "project/harbour/energy/heat_loss.py",
+   "bytes": 4046,
+   "sha256": "c28454786b1179d2e5259d4821bc323a379006c2398d862fab6b3ce27cf39e17"
+  },
+  {
+   "path": "project/harbour/energy/heat_loss_chart.py",
+   "bytes": 1950,
+   "sha256": "8da958a07dce11ba7e1df9a052dead69207db494790933cf3cad496f97e70a8d"
+  },
+  {
+   "path": "project/harbour/exchange/RHQ-hardware-from-ironmonger.ods",
+   "bytes": 1823,
+   "sha256": "a25d83494a8ef9b62dda24cd684a53b6fb4bb67b9a33ba5104be2942d2d6f94f"
+  },
+  {
+   "path": "project/harbour/exchange/RHQ-tenancies-from-agent.xlsx",
+   "bytes": 5385,
+   "sha256": "0e1db6d35710e43cdf71003b23c44afe690eda48e28578bb38137e4a47f7e2ca"
+  },
+  {
+   "path": "project/harbour/exchange/check_model.py",
+   "bytes": 2390,
+   "sha256": "4ee7fc1732e5ef9cd57f616870c0621fc53d3bc4d96224c20f67345179af036d"
+  },
+  {
+   "path": "project/harbour/exchange/compare_roundtrip.py",
+   "bytes": 1327,
+   "sha256": "f377b1da0dff1332c8d4f77f45f540b2a6a8b80ee852087a9ec6d57fc2a248fd"
+  },
+  {
+   "path": "project/harbour/exchange/exchange_figure.py",
+   "bytes": 2709,
+   "sha256": "e18884b1e9893daa5d7e1db7cbea354eba6c19b74b209d600ec7693e2cfbaa0a"
+  },
+  {
+   "path": "project/harbour/exchange/freecad_roundtrip.py",
+   "bytes": 2585,
+   "sha256": "215b7bbfe54c002c8e76d5bd761bb68f3081bfa4cc00e1c5637528eac8746db8"
+  },
+  {
+   "path": "project/harbour/gis/check_geojson.py",
+   "bytes": 1109,
+   "sha256": "17214a17320c1b0ccaaa0383daf66a770ba8eca8e4d903ed874266a5f2ab5648"
+  },
+  {
+   "path": "project/harbour/gis/check_georef.py",
+   "bytes": 1183,
+   "sha256": "3241564612a83f13421bd1e167f322177231e7a7ca278e3552f0011f1d582c7b"
+  },
+  {
+   "path": "project/harbour/gis/dig.csv",
+   "bytes": 371,
+   "sha256": "b783f60b2ceea71dbc70107ab849623bcddae096d3f90ce5bc4fed6b19705660"
+  },
+  {
+   "path": "project/harbour/gis/dig_to_gis.py",
+   "bytes": 1799,
+   "sha256": "44a3f0a02669b2fd62d76dcaef7ee2884d80791296c47fddfbe1038837f8c96e"
+  },
+  {
+   "path": "project/harbour/gis/map_figure.py",
+   "bytes": 1928,
+   "sha256": "f9412140f69923d6c7331b8b6fad25eb0d0afea07d8ebbdf5581f30422854ef4"
+  },
+  {
+   "path": "project/harbour/gis/qgis_map.py",
+   "bytes": 8777,
+   "sha256": "8e11049ccd831979522316acb610498e5893665fa4347f90af061cf66bb3962f"
+  },
+  {
+   "path": "project/harbour/gis/qgis_survey.py",
+   "bytes": 8901,
+   "sha256": "c0936c125e03a3150405817aa1e20bf0879c3e939ba38aa1f13a2a61b1507b8a"
+  },
+  {
+   "path": "project/harbour/gis/to_cityjson.py",
+   "bytes": 2791,
+   "sha256": "0f3678589b9189d2d9800cb080b95fa2274e98a665911cdc7de8dd007676e6c6"
+  },
+  {
+   "path": "project/harbour/gis/to_geojson.py",
+   "bytes": 4409,
+   "sha256": "b8fb2aaa012d40eb65b765abf107048ae8dad05ce38acd7b3845ec9133ec2a1d"
+  },
+  {
+   "path": "project/harbour/ids/RHQ-EIR-construction.ids",
+   "bytes": 7779,
+   "sha256": "97484503e4872d74ad8ef62c2536835fbfdcb71d9c4d5fde5eefdd51785424e5"
+  },
+  {
+   "path": "project/harbour/ids/RHQ-EIR-design.ids",
+   "bytes": 7744,
+   "sha256": "41055aabc9bde33b2fc7de4e2c064662555362e2150d31c76ba4a2bfd5b8570e"
+  },
+  {
+   "path": "project/harbour/ids/RHQ-EIR-services.ids",
+   "bytes": 8569,
+   "sha256": "367af0c48fb82be83a5dc14f82921bbf22b53eb77ae6ea8b59b732e1b75202e8"
+  },
+  {
+   "path": "project/harbour/ids/RHQ-EIR-tender.ids",
+   "bytes": 4031,
+   "sha256": "51971905baff71828103a5437a26e36a874f237b53646cc5b1b2ea5c2c50ffb3"
+  },
+  {
+   "path": "project/harbour/ids/RHQ-handover.ids",
+   "bytes": 4930,
+   "sha256": "8cfc0756a0469461e4e8184b48ca78617c7ce23ae33d50600c787e81f2e6d377"
+  },
+  {
+   "path": "project/harbour/issue-checks-construction.json",
+   "bytes": 659,
+   "sha256": "a51a8caff84e0927e2316758f33467ff470a28f93b11f37eaacd5e23d782276f"
+  },
+  {
+   "path": "project/harbour/issue-checks.json",
+   "bytes": 403,
+   "sha256": "66b70c00c00c844f349531f0c82b8686b9b1a5268fd8a0f8b6e15a2ea2156cb8"
+  },
+  {
+   "path": "project/harbour/layouts/A-000 - DRAWING REGISTER.svg",
+   "bytes": 684,
+   "sha256": "46ae4079975c2a7163bd3aa87eda046327b1ac7f6cc5fdc6221560c52af12965"
+  },
+  {
+   "path": "project/harbour/layouts/A-001 - SITE PLAN.svg",
+   "bytes": 693,
+   "sha256": "8bad8492d0f2b79f41ca9c96e43ca316c844863a8887e84e47415af66f058c3b"
+  },
+  {
+   "path": "project/harbour/layouts/A-100 - B1 PLAN.svg",
+   "bytes": 692,
+   "sha256": "937cd4c7b9ac5fdbd676b2012b45f76af09412051d985b0140cec695c97fa74a"
+  },
+  {
+   "path": "project/harbour/layouts/A-101 - GROUND FLOOR PLAN.svg",
+   "bytes": 702,
+   "sha256": "0a0010a837dbdf14c94bf44997f44b22774ef8834d01f3970ee80e2c747ca13f"
+  },
+  {
+   "path": "project/harbour/layouts/A-102 - LEVEL 1 PLAN.svg",
+   "bytes": 697,
+   "sha256": "2086b6873391e9f2de393935db426aac69d3b1be1a23b321bc71f4142dc16814"
+  },
+  {
+   "path": "project/harbour/layouts/A-103 - LEVEL 2 PLAN.svg",
+   "bytes": 697,
+   "sha256": "c4e2700d5998202a2b0cae6c37a218aaf74d85f13491e2a1559e3cf3de869d30"
+  },
+  {
+   "path": "project/harbour/layouts/A-104 - LEVEL 3 PLAN.svg",
+   "bytes": 697,
+   "sha256": "b8ab198de6781a63f5867b64e8aa0bb2fd395c243b60b1400f094d0e5be69a96"
+  },
+  {
+   "path": "project/harbour/layouts/A-105 - LEVEL 4 PLAN.svg",
+   "bytes": 697,
+   "sha256": "e6e5d3c9ad8b3072e6152d808f39d067d3690845537b05c7a1f03f1c3e1882b9"
+  },
+  {
+   "path": "project/harbour/layouts/A-106 - LEVEL 5 PLAN.svg",
+   "bytes": 697,
+   "sha256": "8722c483ad8276a7ee3025f85541147f3415cd87a36a27c49411177b4012976d"
+  },
+  {
+   "path": "project/harbour/layouts/A-107 - ROOF PLAN.svg",
+   "bytes": 694,
+   "sha256": "097e207ec3e7f71dfe715dc549cd0cb5dd6db4b4de0784645bd5c364a2479828"
+  },
+  {
+   "path": "project/harbour/layouts/A-111 - MARKET HALL PLAN.svg",
+   "bytes": 701,
+   "sha256": "3f7b97091ced95107b0fadb4e6476f670dd45824d7fee733349333219e4bedd3"
+  },
+  {
+   "path": "project/harbour/layouts/A-112 - GALLERY PLAN.svg",
+   "bytes": 697,
+   "sha256": "a155673e695894368b5f8c391037930e010f32b4d0aabaa57440be46fe815529"
+  },
+  {
+   "path": "project/harbour/layouts/A-121 - MARKET HALL EXISTING.svg",
+   "bytes": 705,
+   "sha256": "be38e31c3abea62c16ad349f4be4586ccfbad9802ca2eafbb4a1f9ff3957c243"
+  },
+  {
+   "path": "project/harbour/layouts/A-122 - MARKET HALL DEMOLITION.svg",
+   "bytes": 707,
+   "sha256": "c64114b0e86ef504cbf218a5ecca44b1f2a03384192b9cd74bef90fd4f3c5223"
+  },
+  {
+   "path": "project/harbour/layouts/A-123 - MARKET HALL NEW.svg",
+   "bytes": 700,
+   "sha256": "0a7563cf62d4c7f287fcc47fb11431170666a6b863476814f25e2aa2866ddbdf"
+  },
+  {
+   "path": "project/harbour/layouts/A-201 - SOUTH AND NORTH ELEVATIONS.svg",
+   "bytes": 1002,
+   "sha256": "9ccd6da8c0e00e8112f461506a05d4d637c99396d14b6cf2a36b07ae34b6e9f7"
+  },
+  {
+   "path": "project/harbour/layouts/A-202 - EAST AND WEST ELEVATIONS.svg",
+   "bytes": 1001,
+   "sha256": "db57c40b7faa376fae66a84c741f033e6746c6b69c09d547922240fd5af00b44"
+  },
+  {
+   "path": "project/harbour/layouts/A-301 - SECTION A-A.svg",
+   "bytes": 694,
+   "sha256": "3b95d4414548c6c477f209c2103e471dae50f31ca8f4afca787947f697950f5a"
+  },
+  {
+   "path": "project/harbour/layouts/A-302 - SECTION B-B.svg",
+   "bytes": 693,
+   "sha256": "56ec4336acff1f7bf34fb8b136bd3dfdcdb0ead88cc923b18fb718c0571438fd"
+  },
+  {
+   "path": "project/harbour/layouts/A-401 - MARKET HALL NORTH WALL.svg",
+   "bytes": 703,
+   "sha256": "e9213b7174bfe58121cc8ca163cea09884e54f1624f10d47fa8363e4a6b9a9a2"
+  },
+  {
+   "path": "project/harbour/layouts/A-402 - MARKET HALL SOUTH WALL.svg",
+   "bytes": 703,
+   "sha256": "2f4f38c4f56b896a0d25ee317d6f87660f31656c7a326fbf1fafc78db8cfb33a"
+  },
+  {
+   "path": "project/harbour/layouts/A-501 - DETAILS.svg",
+   "bytes": 1020,
+   "sha256": "962cbb0a5455a8264f9ad3032f5242372412ba6976709744bd5e808fdfba973a"
+  },
+  {
+   "path": "project/harbour/layouts/A-601 - SCHEDULES.svg",
+   "bytes": 965,
+   "sha256": "76846b1cffff4d19e78eca0e6bb5b7f3d0ec7535a896f58fab68fbb7b0b63e10"
+  },
+  {
+   "path": "project/harbour/layouts/assets/view-title.svg",
+   "bytes": 799,
+   "sha256": "2770f02d85517725c3cd3fdde185eededb604330d8cbbbf67765af6e2af17989"
+  },
+  {
+   "path": "project/harbour/layouts/titleblocks/KMU-A1.svg",
+   "bytes": 3396,
+   "sha256": "7aabca7223e61dbb531ab9b5489a06abde911d6779fa1d24fd982066a67e5e5a"
+  },
+  {
+   "path": "project/harbour/library/KMU-Library.ifc",
+   "bytes": 44424,
+   "sha256": "a17753fe49a83c40205cd933ff39f27cd770d52d5b117f67539fadc7b34d0c85"
+  },
+  {
+   "path": "project/harbour/library/build_library.py",
+   "bytes": 7277,
+   "sha256": "41126306567f198749550bbd758003f3b30713bfd7aa716655221b528447bbfe"
+  },
+  {
+   "path": "project/harbour/library/manufacturer/RAD-Velo2.ifc",
+   "bytes": 5936,
+   "sha256": "860f36ca266fdf0948ffa29c0bc6667238f719ba31a7e3556f2210999dc54193"
+  },
+  {
+   "path": "project/harbour/library/manufacturer/RAD-Velo2.obj",
+   "bytes": 856,
+   "sha256": "742fa7d4c182e96ed77e84ea57fd9c80258f1b2ef668f7a70bcb683fae0a6913"
+  },
+  {
+   "path": "project/harbour/library/manufacturer/RAD-Velo2.step",
+   "bytes": 8991,
+   "sha256": "51dcb0cdb3337be8055aa9c2c743fa8264af51836796e8bc1469a4454219fcde"
+  },
+  {
+   "path": "project/harbour/library/scripts/add_plan_symbol.py",
+   "bytes": 1197,
+   "sha256": "07dbc07bc5abfe9b4f7fe26824f1edfbc4ce5bdfe742fd5924d7a5732acf50ba"
+  },
+  {
+   "path": "project/harbour/library/scripts/check_library.py",
+   "bytes": 2411,
+   "sha256": "ab9012ad02ffbe608ae9386e016b28dccb025979a53f251dd6d218de659e7e5d"
+  },
+  {
+   "path": "project/harbour/library/scripts/detail_cost.py",
+   "bytes": 2645,
+   "sha256": "6094ded5736876e87e342456f71349acd1fa6bf3e313892023c4bb038bb27b7e"
+  },
+  {
+   "path": "project/harbour/library/scripts/deviation_figure.py",
+   "bytes": 2110,
+   "sha256": "4023bc06c2c185749f6b8119f79af0d8e5e33d0e850b49dbb457a1811b3ab6f4"
+  },
+  {
+   "path": "project/harbour/library/scripts/make_velo_step.py",
+   "bytes": 1677,
+   "sha256": "20af83fc518559c1655c3a1e42902e385582beced4c6723e51419a14ff701e97"
+  },
+  {
+   "path": "project/harbour/library/scripts/step_to_mesh.py",
+   "bytes": 1449,
+   "sha256": "5287959e5a649e1d422e89fdee2a4640c52d5922a6e0a2c309b745cc20da29c8"
+  },
+  {
+   "path": "project/harbour/library/scripts/type_psets.py",
+   "bytes": 2945,
+   "sha256": "bbee0645835d372f7b08a65dc76cdb933b055ddb79419d330bfbbf468d1b0724"
+  },
+  {
+   "path": "project/harbour/phases/check_phases.py",
+   "bytes": 2535,
+   "sha256": "6f9aee08b2615b0a36463663b53e568b63cbab5599a1bc5662a6b1ba0bd82371"
+  },
+  {
+   "path": "project/harbour/programme/RHQ-programme-contractor-1.xml",
+   "bytes": 10033,
+   "sha256": "4a01a5fd4078a2e0f88825ab6e9322798c66ca5ce831b62ed7582206b195a5e8"
+  },
+  {
+   "path": "project/harbour/programme/critical_path.py",
+   "bytes": 3662,
+   "sha256": "1ee741d9817be3c4fb2e39c260e65c2ab4534f411c1a4ba8ebc0e0bc7f994c81"
+  },
+  {
+   "path": "project/harbour/programme/gantt.py",
+   "bytes": 2354,
+   "sha256": "7be137d0d88c32f78e0a7014fa4700be25aa553e9b8df2e76d5087c77002d542"
+  },
+  {
+   "path": "project/harbour/programme/progress-2027-07-30.csv",
+   "bytes": 193,
+   "sha256": "69b4f751eb10104b7306e1de9b1d8a9c427b62b0a3b3c3bbb1a0978d750a73b1"
+  },
+  {
+   "path": "project/harbour/programme/sequence_sheet.py",
+   "bytes": 1789,
+   "sha256": "2b2fa824948b36a368677ab17d561cb998a740fd3e4dc8697819672639716f35"
+  },
+  {
+   "path": "project/harbour/programme/sequence_stills.py",
+   "bytes": 5080,
+   "sha256": "eb29e57c5e4d21a723ff19f618b117efbefe419525d30dc1547d10d3b36d09f6"
+  },
+  {
+   "path": "project/harbour/render/RHQ-C01-renders.blend",
+   "bytes": 3831629,
+   "sha256": "a19d46e6be8c606fed25ac049e0d93f233278e7429049a9f801a80b51c672acb"
+  },
+  {
+   "path": "project/harbour/render/RHQ-C01.usdc",
+   "bytes": 2763233,
+   "sha256": "7aa80cbed638ea57ad6390a5ca1afc0fdfed27703999f96c5e8981b1c810f30c"
+  },
+  {
+   "path": "project/harbour/render/RHQ-federated-C01.ifc",
+   "bytes": 6885453,
+   "sha256": "7ec134edefd7872e36dbc5d40e91dd6e20d2f1a5e7da34360e67c45b018d075b"
+  },
+  {
+   "path": "project/harbour/render/look-C01.json",
+   "bytes": 5270,
+   "sha256": "d167f3423bb135455286c17f458a0a5e7badfd2c7cacfddb0447fbede494047d"
+  },
+  {
+   "path": "project/harbour/render/textures/color_CCCCCC.exr",
+   "bytes": 465,
+   "sha256": "44838f2e3843a1d24d879abfc728e25b8759a41e8b84823529beb05db0290737"
+  },
+  {
+   "path": "project/harbour/render/views-C01.json",
+   "bytes": 3660,
+   "sha256": "a4ccc44f92baff05484dd0143d652aeeda3c35e39057b8bf5d9765525ecdfcb9"
+  },
+  {
+   "path": "project/harbour/schedules/RHQ-drawing-register.ods",
+   "bytes": 2641,
+   "sha256": "3c09bc2dab5c7f337445da123b29418ba6bab4e88cfee8fc73936133467956e6"
+  },
+  {
+   "path": "project/harbour/schedules/door-schedule.ods",
+   "bytes": 2625,
+   "sha256": "435a792d564674030ef160e39bd000c0deec38bac695482473d03184fa205a9b"
+  },
+  {
+   "path": "project/harbour/schedules/room-schedule.ods",
+   "bytes": 3487,
+   "sha256": "4e6f81f49e203161348eb437fd562d95a54c78de48f1e1d2b142d5bdd6704b9c"
+  },
+  {
+   "path": "project/harbour/schedules/room_sheet.py",
+   "bytes": 6655,
+   "sha256": "bb19d7d1d60a8583d482ce0807f1e92fba5668bd349b3d09945965786c8c591f"
+  },
+  {
+   "path": "project/harbour/standard/KMU-office-standard.md",
+   "bytes": 4520,
+   "sha256": "a9ba5dac558bdde212575211c5084d98bfee9fd045289f23a1b12f22d876cb46"
+  },
+  {
+   "path": "project/harbour/standard/check_issue.py",
+   "bytes": 7047,
+   "sha256": "0a646e628b17cab92c89e9dbbc8cb389a97352ae2f1140d49b123ac60dca2db5"
+  },
+  {
+   "path": "project/harbour/standard/classification/KMU-DIN276.ifc",
+   "bytes": 2655,
+   "sha256": "31db3063156dc85825ac0d4907f62644c7a0d97126256c6919f05eb818c005f1"
+  },
+  {
+   "path": "project/harbour/standard/classification/KMU-DIN277.ifc",
+   "bytes": 1463,
+   "sha256": "f6b4b39294e6f09e1eec771def1a085a0bb4672699efa1d483335af951ef8557"
+  },
+  {
+   "path": "project/harbour/standard/classification/KMU-classification.csv",
+   "bytes": 4776,
+   "sha256": "943f991dd046438d893b94d43202adc0e1422bd4a9fd6c23d246a169fed18b4a"
+  },
+  {
+   "path": "project/harbour/standard/ids_report.py",
+   "bytes": 3425,
+   "sha256": "a3cc3f99c5e49236ee1657301f4523a4074a6279b9161b79280e6b01b67049e7"
+  },
+  {
+   "path": "project/harbour/standard/materials.csv",
+   "bytes": 591,
+   "sha256": "8be7440b77d625f5b59c63c0a902f57deb366c9a46278d0c23482961711432c3"
+  },
+  {
+   "path": "project/harbour/standard/pre-commit",
+   "bytes": 3103,
+   "sha256": "c457c22ad0c38a72e4febf4b35ba233c86dbac4f20a18386b995dde85e08beea"
+  },
+  {
+   "path": "project/harbour/standard/psets/KMU-psets.ifc",
+   "bytes": 1471,
+   "sha256": "76061c6120da55f1b8dbc3f5534370ed00cb2b5221a151cdb5cbf76fc21c401c"
+  },
+  {
+   "path": "project/harbour/standard/recipes/ApplyMaterialData.py",
+   "bytes": 2379,
+   "sha256": "7d2a00f50265ecb7563c995873f1b0f0d9177ddf0d8a0dab5b9005434d75d7d9"
+  },
+  {
+   "path": "project/harbour/standard/recipes/tests/test_recipes.py",
+   "bytes": 2460,
+   "sha256": "6c0c22377ccc054c04dd7188aade03f32a53857d794fec3b962f09e747007396"
+  },
+  {
+   "path": "project/harbour/standard/training/check_exercise.py",
+   "bytes": 3422,
+   "sha256": "7c6df6aef482ba422744061e4ae222f44ddfa5f81d19256c93d013316e13fe5b"
+  },
+  {
+   "path": "project/harbour/standard/training/exercises.json",
+   "bytes": 2312,
+   "sha256": "b6a4d3cbfc206e11116d9901c76ab30bbdf260f3addb8a3cf1d4d148f550fcfd"
+  },
+  {
+   "path": "project/harbour/standard/training/ids/01-walls.ids",
+   "bytes": 1817,
+   "sha256": "1faabf850cafba7a549b8ac6a43b8bdbe718daff29bda2bff5e9a90cc48bb65f"
+  },
+  {
+   "path": "project/harbour/standard/training/ids/02-openings.ids",
+   "bytes": 2091,
+   "sha256": "5ee6b2fdf70867fc6702c977b9bbd189152806e673dc605737dfa7629e3831f1"
+  },
+  {
+   "path": "project/harbour/standard/training/ids/03-spaces.ids",
+   "bytes": 2519,
+   "sha256": "d3b2bb2b59ad736cead5f0882098537204ea6965244c4b2b9bd4b370af2d387d"
+  },
+  {
+   "path": "project/harbour/standard/training/ids/04-materials.ids",
+   "bytes": 2601,
+   "sha256": "f83b33f3afef12067848aecc67d290bca2567cca14bbea42ad08bc496b6e458f"
+  },
+  {
+   "path": "project/harbour/standard/training/ids/05-classification.ids",
+   "bytes": 1890,
+   "sha256": "a3954d7f53aec2700e3c8071101d3d7a1864045be238616d39b3a368a29ec6ac"
+  },
+  {
+   "path": "project/harbour/standard/training/ids/06-psets.ids",
+   "bytes": 4485,
+   "sha256": "f955b472abb3e230f4fc7056f8222a9078b6d68f1acf3b120c455452c395f7a3"
+  },
+  {
+   "path": "project/harbour/standard/training/mutants.py",
+   "bytes": 7525,
+   "sha256": "46b613db010a132712f2cddd31973909dd5d17697b65732bcbf5620368dabb4e"
+  },
+  {
+   "path": "project/harbour/standard/training/tests/test_exercises.py",
+   "bytes": 1120,
+   "sha256": "02ec837e503f1bed8deac5df77dabdb15e9b938e0b4017cf962e25c9705d7177"
+  },
+  {
+   "path": "project/harbour/survey/RHQ-VMW-ZZ-ZZ-SU-SIT-0001.csv",
+   "bytes": 12308,
+   "sha256": "7afa0ec08c21e837b9900e6b0ab3f22585d4eaabcdc59ad003206cb4b67e1259"
+  },
+  {
+   "path": "project/kmu/09-project-setup.ifc",
+   "bytes": 2917,
+   "sha256": "5a5de6fd0af1b55f44c9374173ccc6504422c398644210d8c953251cda172f39"
+  },
+  {
+   "path": "project/kmu/10-spatial-structure.ifc",
+   "bytes": 3694,
+   "sha256": "f118935036806c3966cdf5144609c6b411db504d1150db447d11245173092508"
+  },
+  {
+   "path": "project/kmu/11-grids.ifc",
+   "bytes": 4912,
+   "sha256": "fbe9bc5ad83cc059947936e7379cf6bcec6a11101387df241b0e210fe2fbee41"
+  },
+  {
+   "path": "project/kmu/12-georeferenced.ifc",
+   "bytes": 5068,
+   "sha256": "0688d7ca4e39df2ecfe41d94e520cee35034796d1a98e88a54cfb8b01efd0ed0"
+  },
+  {
+   "path": "project/kmu/13-libraries.ifc",
+   "bytes": 10967,
+   "sha256": "7b0ae8fa3ff3acad8efd3d0b3345f7d4bb99556939a36020159f79287b40fcda"
+  },
+  {
+   "path": "project/kmu/14-walls.ifc",
+   "bytes": 28424,
+   "sha256": "ac011af0fb28a8516f1f9891be4aa5c159d081597dbd7d24adeae655dc622564"
+  },
+  {
+   "path": "project/kmu/15-slabs.ifc",
+   "bytes": 32642,
+   "sha256": "500dbf06ba6b7ace575eaec9cb583a5a4816bc8e4a84e16e0caa62790ebab82f"
+  },
+  {
+   "path": "project/kmu/16-roofs.ifc",
+   "bytes": 34073,
+   "sha256": "15b06687a34a160c5f56b48441725da4ebc39cb9b79d3dee7490bf543810a9a9"
+  },
+  {
+   "path": "project/kmu/17-structure.ifc",
+   "bytes": 38584,
+   "sha256": "0914a98d2459b78160b1cadfa08bccc41885011f28a6c4f0924eca27dc7fccd5"
+  },
+  {
+   "path": "project/kmu/18-openings.ifc",
+   "bytes": 89954,
+   "sha256": "5bb85b4206e3fc1da1b7fbb304d3aac3512fdef4b549ca949229edc4ab9aa499"
+  },
+  {
+   "path": "project/kmu/19-stair.ifc",
+   "bytes": 108523,
+   "sha256": "a7ed526c46adbce9dea8875c21828b7d686dc378fb8fd437cd145af823565a88"
+  },
+  {
+   "path": "project/kmu/20-coverings.ifc",
+   "bytes": 114827,
+   "sha256": "04ec4a07d649a1da34174ab70b2e2e49837132bc648bd128e5ee4d3f84fcda10"
+  },
+  {
+   "path": "project/kmu/21-spaces.ifc",
+   "bytes": 142363,
+   "sha256": "2197233fa0abef84c24d57aa8926ba6fc5aa35e937150784a9b4fa64f619f4e8"
+  },
+  {
+   "path": "project/kmu/22-custom-elements.ifc",
+   "bytes": 143264,
+   "sha256": "de409ee2b5c3e42f0861f0e7ced2f98c3f4f63a7e86554c63a26bf106d5624cc"
+  },
+  {
+   "path": "project/kmu/23-types.ifc",
+   "bytes": 132728,
+   "sha256": "92d04d6731b2c4fd6cad680e00985f89433ffd8da8dbfbd97f624e54df99f6e1"
+  },
+  {
+   "path": "project/kmu/24-materials.ifc",
+   "bytes": 138608,
+   "sha256": "6eb15a264c3c9a9caf77db8bce3290fe145f483d41ef971ff1b0d050558bb34e"
+  },
+  {
+   "path": "project/kmu/25-psets.ifc",
+   "bytes": 142161,
+   "sha256": "fbf2cc3e23e50ff368a19db9c366433adb34243b0eb0ec66911a8cf0c5a5c27d"
+  },
+  {
+   "path": "project/kmu/26-classification.ifc",
+   "bytes": 144817,
+   "sha256": "bc7afc9b80b066b06d25d4cf30d7b9455e9e99d42dbceeb0eebf178dbfa238c6"
+  },
+  {
+   "path": "project/kmu/27-bulk.ifc",
+   "bytes": 147791,
+   "sha256": "14926508ef6444f03b3d6a8da0551a7ae0c435cdf2b5064e720ccdf08185c6ab"
+  },
+  {
+   "path": "project/kmu/28-validated.ifc",
+   "bytes": 148516,
+   "sha256": "66fcf9b271e24603185d75ef0f897310b03cab1bfc895b72495430a2a7101e0b"
+  },
+  {
+   "path": "project/kmu/29-drawings.ifc",
+   "bytes": 183532,
+   "sha256": "3f2bfbc2c25e1e1e5ce82c3e07f101f20fc7d34ecef07f7a161f583687b867c1"
+  },
+  {
+   "path": "project/kmu/30-annotation.ifc",
+   "bytes": 190690,
+   "sha256": "68d702407fccd2652568a493b631eef53a98664e375e1f509fa3dc7b7cd54e55"
+  },
+  {
+   "path": "project/kmu/31-styles.ifc",
+   "bytes": 190666,
+   "sha256": "aade37ce237a13425074a656a0ebd488c799c1d3c5a203cfc009933ceb9c07f9"
+  },
+  {
+   "path": "project/kmu/32-sheets.ifc",
+   "bytes": 192320,
+   "sha256": "4a08551b02c04860baaafe195d07d009ec13840d34a915a24fe65c3add5a6b4e"
+  },
+  {
+   "path": "project/kmu/33-schedules.ifc",
+   "bytes": 193417,
+   "sha256": "beb2b20174935a49c86334566bfe1124ccb9d4442c4c270a5a98b972f6cee49a"
+  },
+  {
+   "path": "project/kmu/34-quantities.ifc",
+   "bytes": 196916,
+   "sha256": "4913831fa38ee2a5612c611f5d37a8c1e2257618a1ff4cd2fd9c52cbb77bde9a"
+  },
+  {
+   "path": "project/kmu/35-costs.ifc",
+   "bytes": 201069,
+   "sha256": "fe5be1963551cdf922fbe58c56c4ca899ce5e400943ab88cfa003fce2647d38c"
+  },
+  {
+   "path": "project/kmu/36-work-schedule.ifc",
+   "bytes": 210381,
+   "sha256": "b726d066dd8fd3382ed81046ef4d3a1821a97466304eec3c941d33bab4884a90"
+  },
+  {
+   "path": "project/kmu/37-structural.ifc",
+   "bytes": 219829,
+   "sha256": "c1999b19e8f044f8cc33b1b1f202dda768154187655e099f72ce300f4b0386c0"
+  },
+  {
+   "path": "project/kmu/38-services.ifc",
+   "bytes": 228129,
+   "sha256": "f27fc863c0c10ddba43961e6924735177da9e74da846eb8c17946abe2430b32a"
+  },
+  {
+   "path": "project/kmu/39-handover.ifc",
+   "bytes": 230624,
+   "sha256": "d8204e2dda016d36eac9fd8b6996f23439dcda800c80828fb5fbd91bf4443efa"
+  },
+  {
+   "path": "project/kmu/40-federated.ifc",
+   "bytes": 222918,
+   "sha256": "623509d894e16412499923904d40209f2375c35df13350b35d32e5b08a1bc632"
+  },
+  {
+   "path": "project/kmu/42-render.ifc",
+   "bytes": 235007,
+   "sha256": "035a33254bfe1fe406388803d6e792db7912480796d727884ebc20f8bf837c58"
+  },
+  {
+   "path": "project/kmu/58-validated.ifc",
+   "bytes": 235099,
+   "sha256": "5b0bd860f62b502c7a9707cc5649cd2200939a7752a5c02be12dabcfc89c927f"
+  },
+  {
+   "path": "project/kmu/82-scripted.ifc",
+   "bytes": 236755,
+   "sha256": "085ef3724ef9c24fd22b35f9f128f68003abc7014524463bffdb3cc4acbd924b"
+  },
+  {
+   "path": "project/kmu/bcf/kmu-coordination.bcf",
+   "bytes": 2197963,
+   "sha256": "4543777fdd00f9e0144178507d0b340b41ed3a888ef2a6c07c1303ce35bde7d6"
+  },
+  {
+   "path": "project/kmu/city/kmu-neighbours.city.json",
+   "bytes": 4947,
+   "sha256": "c1a16d2c154ac610d1645483c2fbe3d08bcdfbb8fff54cbb49dbce6a3da812db"
+  },
+  {
+   "path": "project/kmu/city/kmu-neighbours.ifc",
+   "bytes": 6490,
+   "sha256": "59c361dc7b1d0495708a13d774910693e4f768995a06497b1ad14022a59d10ef"
+  },
+  {
+   "path": "project/kmu/clash/kmu-clash-sets.json",
+   "bytes": 852,
+   "sha256": "807a0ff49ce9bbb1d9d7ff7de34b8c2abb54f8ad6b83a4b7d1ca555a5279e8ae"
+  },
+  {
+   "path": "project/kmu/costs/design-estimate.csv",
+   "bytes": 450,
+   "sha256": "233b0ecadb08769d558f605b5bc1ba63aaee7118dcba54f05a24177d9d5a69ef"
+  },
+  {
+   "path": "project/kmu/costs/design-stage-estimate.xlsx",
+   "bytes": 5210,
+   "sha256": "93a8dadca201a403ec569df231b932ce9189aa1d4b8318169b12ca6f38246f78"
+  },
+  {
+   "path": "project/kmu/disciplines/kmu-mep.ifc",
+   "bytes": 20384,
+   "sha256": "87358f67f422665b53f93f1f37e410d50838dd918a930621e7bcd739e1c98b35"
+  },
+  {
+   "path": "project/kmu/drawings/assets/kmu.css",
+   "bytes": 7983,
+   "sha256": "ea213e43d5e17efd0f4ba0d1071501f77d1de07eeeb57f83651243d89f4cfb42"
+  },
+  {
+   "path": "project/kmu/fm/kmu-cobie.xlsx",
+   "bytes": 26807,
+   "sha256": "df81e1044e9c9b6f74b8695e0bb8c34bb2f42da4e6023e2035cc350a328a35e6"
+  },
+  {
+   "path": "project/kmu/ids/kmu-requirements.ids",
+   "bytes": 7420,
+   "sha256": "64221e6820a106f777e24314e922fd4589250da109824d43a1768d496481d137"
+  },
+  {
+   "path": "project/kmu/ids/make_ids.py",
+   "bytes": 3353,
+   "sha256": "51f8d745bee8e10768ee06dfda0f3d375cc270168580c47a95dad77ca2a53edf"
+  },
+  {
+   "path": "project/kmu/layouts/A-101 - GROUND FLOOR PLAN.svg",
+   "bytes": 709,
+   "sha256": "04b64ab941ff421837f4f4c9c0bece320f5b8f4718826bec5a5fbe0a04ec2ae8"
+  },
+  {
+   "path": "project/kmu/layouts/A-102 - LEVEL 1 PLAN.svg",
+   "bytes": 700,
+   "sha256": "0351ba35d5cd1b016247667ef959a409c7c4796837e3a4494a8d13e98010e409"
+  },
+  {
+   "path": "project/kmu/layouts/A-201 - SOUTH ELEVATION AND SECTION.svg",
+   "bytes": 1017,
+   "sha256": "78d345d8fe9ae579fcc7874009914df57634489775b8e3d4d0c6860f83d813c0"
+  },
+  {
+   "path": "project/kmu/layouts/A-601 - SCHEDULES.svg",
+   "bytes": 1006,
+   "sha256": "9e1181173877e06a4c83194e4c1c0ffb0c23850544d5d3c470c66ad4b7fdb122"
+  },
+  {
+   "path": "project/kmu/received/bike-shed-ifc2x3.ifc",
+   "bytes": 9023,
+   "sha256": "e92fe49138517b25b6c5adc43d0cffc2dca94854b3f99f7d635d94e69d950d87"
+  },
+  {
+   "path": "project/kmu/recipes/DaylightCheck.py",
+   "bytes": 2604,
+   "sha256": "153eab9331819d5874ea4495c1a6d1b630581006e03163024d463f4dd606ea94"
+  },
+  {
+   "path": "project/kmu/render/kmu-materials.blend",
+   "bytes": 251352,
+   "sha256": "b007fb5869f0efe6d44c035422fb288c7ec4c56195ed29406b9f5909ca25d0d7"
+  },
+  {
+   "path": "project/kmu/render/render_scene.py",
+   "bytes": 3333,
+   "sha256": "0dd308c4ef7a1bdb487ff590023dc94c9d6c40259370cd51cb2cfcc687de767e"
+  },
+  {
+   "path": "project/kmu/schedules/construction-programme.xml",
+   "bytes": 8995,
+   "sha256": "f159a25919f3ca9f5aacc9c9eea0c5eed22b58e6f84cbc73ce0ba2c18ba6d8ec"
+  },
+  {
+   "path": "project/kmu/schedules/door-and-window-schedule.json",
+   "bytes": 1168,
+   "sha256": "d1f75839d6702c11d48ae08ca25dab33e2971e542eb8476f5b02a47e88ed4817"
+  },
+  {
+   "path": "project/kmu/schedules/door-and-window-schedule.ods",
+   "bytes": 1940,
+   "sha256": "07730123afcc5295574c91d561331fd69ae6f45e7b5167f595240eee0af1ca82"
+  },
+  {
+   "path": "project/kmu/schedules/quantities-by-type.json",
+   "bytes": 1106,
+   "sha256": "8252a62bfe596d6fd317d165a046233a2159e473286e74024c01840f99d60d86"
+  },
+  {
+   "path": "project/kmu/schedules/quantities-by-type.ods",
+   "bytes": 1998,
+   "sha256": "e5e5d6fbb5be4466d27506a4984bbcc1d5af31906a1b6e925c656dfe3581a279"
+  },
+  {
+   "path": "project/kmu/schedules/room-schedule.json",
+   "bytes": 843,
+   "sha256": "bf1386ff9733b4df9d482789b758ac87cc9d687a630a8af12c4e086733414986"
+  },
+  {
+   "path": "project/kmu/schedules/room-schedule.ods",
+   "bytes": 1889,
+   "sha256": "50d9a82ba74c64d1d6d70d9f3b2879795c7baa3b90c69424ef7c3dccbb46c12b"
+  },
+  {
+   "path": "project/kmu/scripts/daylight.py",
+   "bytes": 1795,
+   "sha256": "2f85f5c95055f7dd55d6770a6c7d662223079d5a690f8fc4dd6136316732c9ac"
+  },
+  {
+   "path": "project/kmu/scripts/extract_storey.py",
+   "bytes": 2725,
+   "sha256": "ab2a0e1373bcb3497e75ddd74ce927a2e7ff668e2eb08f914e7723bad8be6c89"
+  },
+  {
+   "path": "project/kmu/scripts/frame_b.py",
+   "bytes": 4579,
+   "sha256": "4de5743ecec9abf7e9c7e039070eee9cdac0fdf8ac0bd8b3ca8474a2e1f123ff"
+  },
+  {
+   "path": "project/kmu/scripts/large_outside_blender.py",
+   "bytes": 3341,
+   "sha256": "79e0d8637bbdc553fc55ca169e8675d461371a57f6d35b1317dbc8c0fc5e8509"
+  },
+  {
+   "path": "project/kmu/scripts/make_bike_shed.py",
+   "bytes": 6612,
+   "sha256": "127abf2c59051d6c81b945656063337dc38b708331f9dc8168ba44084134c7a0"
+  },
+  {
+   "path": "project/kmu/scripts/make_mep.py",
+   "bytes": 5236,
+   "sha256": "93ac44c04385bc533a7e765e95aa400af56baa925ee36418880c1e253d53cee0"
+  },
+  {
+   "path": "project/kmu/scripts/make_tower.py",
+   "bytes": 5757,
+   "sha256": "0c2c3d3272792d0d8db1fa637ff066ed87de01428773dafdbcdf7bc2ec19e35f"
+  },
+  {
+   "path": "project/kmu/scripts/wall_volumes.py",
+   "bytes": 807,
+   "sha256": "c04465c6c65e7c16244afe87b0e1f7e368dd414ad3f5067e924a252126ab22a2"
+  },
+  {
+   "path": "project/kmu/scripts/window_report.py",
+   "bytes": 1016,
+   "sha256": "106fc18fabafd5dfb7ef8b08ded7142643e24511f0bf744b1a60bff122f39a4b"
+  },
+  {
+   "path": "project/kmu/templates/kmu-psets.ifc",
+   "bytes": 879,
+   "sha256": "36faa66105d7379ee40e284a24fdf366b8c825aa9acb0dd2cda1ffb07ce0fe2d"
+  },
+  {
+   "path": "project/kmu/validation/42-validation-exercise.ifc",
+   "bytes": 296334,
+   "sha256": "735376f45d5c205137b0c8fd3f35e385a354b63e75e57b7b981ab19e2279bf8b"
+  },
+  {
+   "path": "project/kmu/validation/make_exercise.py",
+   "bytes": 1764,
+   "sha256": "5537602c96aa29f71acc8078fe9c9d39a00e880f475ec2317493f2cdae77cbbf"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/__init__.py",
+   "bytes": 1837,
+   "sha256": "190df510b082bf4d339463b69d228dcc78effd1c32ddf64efe06f19b752c21a9"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/blender_manifest.toml",
+   "bytes": 542,
+   "sha256": "f152dd2520905e9507a30b9b58229d76da6bb1d86decfd66651cdcf53171e241"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/bridge.py",
+   "bytes": 4033,
+   "sha256": "efa5c302c5b81afda02fef74816637704889aef740225322359593c342c812b6"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/commands.py",
+   "bytes": 3619,
+   "sha256": "31b02ba40013a569abd64d676e60246294722c79779fbcfb2605c45fce55f150"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/core.py",
+   "bytes": 12559,
+   "sha256": "4958f74904f0f560c214e0db930f5f690ad49832126b6ac0fbe2aead076942b5"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/guard.ids",
+   "bytes": 3231,
+   "sha256": "c600ea999c7fe00e0b2caa7478213fa00ee47b5aa135004fba6757ee0ab3bfa9"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/mcp_server.py",
+   "bytes": 8976,
+   "sha256": "bd782a92a96371f10e1d404eb158bdb8f53b80c5f35160cb230704539a900285"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/operators.py",
+   "bytes": 7623,
+   "sha256": "78460bf277169668ab32d6540f08bd2b4079fadaac31b7b932639f93c5757eb5"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/prop.py",
+   "bytes": 2047,
+   "sha256": "3dab5727947880cca3a381089d139480b95bdbcb6443583ef039b59ee893ee75"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/tests/conftest.py",
+   "bytes": 3184,
+   "sha256": "5f6d764dac0b21be64d13cc5f79815c6cc7969828a670ebc5b6320b732143916"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/tests/test_core.py",
+   "bytes": 6390,
+   "sha256": "db1ae1b0c609e856aa5c520a6b8addef8b475489b246f66be442745f645e495c"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/tests/test_mcp.py",
+   "bytes": 5049,
+   "sha256": "0734053dc183073098e2dc063d1130a0e713148f750b55ff01b5ed346f4b44ec"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/tests/test_register.py",
+   "bytes": 1163,
+   "sha256": "d9637e83d23a74a60cee02de63b944a2c89b8b601e55e5a000bf38ab1155f3c6"
+  },
+  {
+   "path": "project/tools/corner_curtain_wall/ui.py",
+   "bytes": 1658,
+   "sha256": "5b41dfb5f51be0129f2aa26a1111904690ea1ac32aadad867bcf09949721bc44"
+  },
+  {
+   "path": "project/tools/hooks/pre-push",
+   "bytes": 900,
+   "sha256": "247a88980c694b34248fa5e606bcd5d3eaa78bed81185977bdba18ee7583eb2b"
+  },
+  {
+   "path": "project/tools/scripts/build_extension.py",
+   "bytes": 2985,
+   "sha256": "024f9040bca5fe4664c20457dc3e2d70f1182310746f4616db103d519e91e1fc"
+  },
+  {
+   "path": "project/tools/scripts/ci_diagram.py",
+   "bytes": 3186,
+   "sha256": "9e500f77ac0397d7c679ed737f35ced6238045dc716281ecc83e16f5caf2bffc"
+  },
+  {
+   "path": "project/tools/scripts/corner_figure.py",
+   "bytes": 2582,
+   "sha256": "7c2763e2f8ef4c7a42e0f446508ec1b5fca525a9f958e9df567c02ee19e15fd7"
+  },
+  {
+   "path": "project/tools/scripts/guide_shapes_figure.py",
+   "bytes": 4475,
+   "sha256": "a337439e30fb10d60211f28e653acfdf96b57a62501ea6914a9d12ed4ea2957e"
+  },
+  {
+   "path": "project/tools/scripts/mcp_diagram.py",
+   "bytes": 2835,
+   "sha256": "3ec26792a7bd722c1617e314acce33616cc4873b4059a8d1980ad67747fe89bc"
+  },
+  {
+   "path": "project/tools/scripts/plan_figure.py",
+   "bytes": 4459,
+   "sha256": "4840da2682bb280c641e25e29c18a84e8bf2f1c36c35acd8adfddcd6c2ae67fd"
+  },
+  {
+   "path": "project/tools/scripts/survey_curtain_walls.py",
+   "bytes": 1122,
+   "sha256": "fc247bf7e3954c3c843504c084acbf830525c7ab7e14f337bd9ffac77bd3db1a"
+  },
+  {
+   "path": "project/tools/scripts/tests/test_build_extension.py",
+   "bytes": 1395,
+   "sha256": "82c2546d796e181205df3566fa8180d02c47116b29c73a717efe195ac4ede160"
+  },
+  {
+   "path": "project/tools/scripts/undo_experiment.py",
+   "bytes": 3582,
+   "sha256": "96509833360bc707fe1ee1ec87f39050f36fc346275d41948ee38046376b56de"
+  },
+  {
+   "path": "project/tools/upstream/E-40-pull-request.md",
+   "bytes": 1209,
+   "sha256": "a87ee8a4e30851203f3a156a2c2ed99ebd0ced0f9d63232488a04ff78b14d561"
+  },
+  {
+   "path": "project/tools/upstream/E-40-review-comment.md",
+   "bytes": 898,
+   "sha256": "d00771977bc7125c513b0c90e7bc4a870817077922775cfd40da926365a79f67"
+  },
+  {
+   "path": "project/tools/upstream/E-40.diff",
+   "bytes": 1887,
+   "sha256": "566d910683d3c21fb5ed88bbe1150fab199959662e2a038c0571884fa5b76c66"
+  },
+  {
+   "path": "project/tools/upstream/E-41-correction-comment.md",
+   "bytes": 405,
+   "sha256": "3d9108318975c2b51a98cdf48a09edae4cd02510d0108a49a2074e8bb5a9c0c1"
+  },
+  {
+   "path": "project/tools/upstream/E-41-issue.md",
+   "bytes": 1230,
+   "sha256": "528134dbd6303ceb4eae1fe3d7220c6d6799c6c123de70f818f5cb99f4b35dd7"
+  },
+  {
+   "path": "project/tools/upstream/E-42-issue.md",
+   "bytes": 1226,
+   "sha256": "39d58809ae65c53c0117a57bb08198f4ec6da861a973547dea8dc86b31aab52e"
+  },
+  {
+   "path": "project/tools/upstream/E-42-pull-request.md",
+   "bytes": 1338,
+   "sha256": "729d69006a123b9809e19dd64d6862cddb0246a9ddde877c03490a1d66420dcd"
+  },
+  {
+   "path": "project/tools/upstream/E-42.diff",
+   "bytes": 6992,
+   "sha256": "a0186bdf7ec43cc27f939aa66db5eaaeab1a5d2e1ab864ecec37b9e7ed3a6372"
+  },
+  {
+   "path": "project/tools/upstream/README.md",
+   "bytes": 922,
+   "sha256": "8140d059e6e2d3c038a19d343aa259e669b7a093169ccdbf8130bdcd3b8fc531"
+  },
+  {
+   "path": "project/tools/upstream/check_e40.py",
+   "bytes": 5351,
+   "sha256": "66ef806af3de452423dfe6c9d72bc1adb41f08c24270ffec6714ad430f8ce4a1"
+  },
+  {
+   "path": "project/visual/CONCEPT-LOOP-GUIDE.md",
+   "bytes": 40599,
+   "sha256": "c54cc8fccbb3e1ec56460b99d7b688501d896c4428e59721322baabc2d691ffc"
+  },
+  {
+   "path": "project/visual/IMAGE-BRIEF.md",
+   "bytes": 17546,
+   "sha256": "df001877e04622e99f66e594cc295baa1c4c23ae0a9a53eb64b3d2a17bd2971d"
+  },
+  {
+   "path": "project/visual/concept_render.py",
+   "bytes": 16536,
+   "sha256": "09edffddf3067e8130f91214b33462d83b64bb524b2d3eb698b4e077b80fc8c3"
+  },
+  {
+   "path": "project/visual/context/coexist_check.py",
+   "bytes": 5532,
+   "sha256": "1318aa20a43bd840e7c929c6fea7469a0d5e7445a1962bbecb6120e43e68d4df"
+  },
+  {
+   "path": "project/visual/context/context.json",
+   "bytes": 116117,
+   "sha256": "f5c8c9e426b0d424c59808f2fb806ce3d1eea821d81b9b99eb1960bbb2672001"
+  },
+  {
+   "path": "project/visual/context/data/README.md",
+   "bytes": 781,
+   "sha256": "fc5c8e4ff6568b8ec3afcf6e1d97a8ae185853ab0b30c1401ac01798fb9bca6f"
+  },
+  {
+   "path": "project/visual/context/data/RHQ-DGM1-2m.asc.gz",
+   "bytes": 823390,
+   "sha256": "e5b6870474538cb2d8d065a60c15fee12fb9577c00cf70c605afce1296863bcf"
+  },
+  {
+   "path": "project/visual/context/data/RHQ-context.osm.gz",
+   "bytes": 539575,
+   "sha256": "29e914f6b099f244aaf92dd273199b3bc190d1768950f2fc59bf855544b1c668"
+  },
+  {
+   "path": "project/visual/context/prepare.py",
+   "bytes": 3144,
+   "sha256": "771fd3a74b98f7947c03ffc3edbd79f9e7fc3db8c8eaeff50207acb85d14e804"
+  },
+  {
+   "path": "project/visual/context/shadow-study.json",
+   "bytes": 1562,
+   "sha256": "715a1e927ac85439c5209b9cbdb59da5caeb84d47aae85867d3b7bf48c3d90ac"
+  },
+  {
+   "path": "project/visual/context/shadow_reach.py",
+   "bytes": 1502,
+   "sha256": "6d0759aaeccd81c45f86ef3d226d8dcf161f5da2aa06a5e4221e4849062db10c"
+  },
+  {
+   "path": "project/visual/context/shadow_sheet.py",
+   "bytes": 1394,
+   "sha256": "793675ed77e4d8cf880a2954c6ec5f2f109648fee473b2cb81bc0ea72d04b4f8"
+  },
+  {
+   "path": "project/visual/context/site-look.json",
+   "bytes": 1666,
+   "sha256": "02aa07586e392aa5a87fa84be2b6f11122f707a4ce89a271fb156167dc021356"
+  },
+  {
+   "path": "project/visual/context/site_views.py",
+   "bytes": 12263,
+   "sha256": "f584bb31f00f374620d17332715cc6a90b0d43a352a0ce0bacd7adc4728c787f"
+  },
+  {
+   "path": "project/visual/context/views.json",
+   "bytes": 746,
+   "sha256": "f999d8da8046a325191fd028e6c55569878aa9e14330a8075035df58bf8251c2"
+  },
+  {
+   "path": "project/visual/gpt-round1/NOTES.md",
+   "bytes": 751,
+   "sha256": "4656c8f8d030ed59bbe47b22f9e31f580a476412721ef41187e8c7785df52e46"
+  },
+  {
+   "path": "project/visual/gpt-round1/harbour-aerial.png",
+   "bytes": 3690771,
+   "sha256": "d971636aceb0bce83f64f504c6398ec00acfb4c99420a6aec7e4c8d5ac76316f"
+  },
+  {
+   "path": "project/visual/gpt-round1/harbour-bridge.png",
+   "bytes": 2721200,
+   "sha256": "21bab9786964152174255c80a55d8f8b4b2fddb60e6f3cf03a3363ebf47916fe"
+  },
+  {
+   "path": "project/visual/gpt-round1/harbour-quay.png",
+   "bytes": 3409877,
+   "sha256": "648196d6e3f52894adca13c5e69243834afd29b51d3695d3076f687fb074d59f"
+  },
+  {
+   "path": "project/visual/gpt-round1/harbour-street.png",
+   "bytes": 3131752,
+   "sha256": "8cafda77202946a91693be632c5ff79f98cb57ad6c7193e1b14711d3be0dd5f2"
+  },
+  {
+   "path": "project/visual/gpt-round1/kmu-street.png",
+   "bytes": 2902634,
+   "sha256": "a5f3b2e2ea3a83379aea8441041dfc3bfb62e870f1518042c77f3581b4f370b1"
+  },
+  {
+   "path": "project/visual/gpt-round2/NOTES.md",
+   "bytes": 958,
+   "sha256": "454296f8360826789e37f271445fa643cb0b71d299cd589a86d06bf9e39cfc51"
+  },
+  {
+   "path": "project/visual/gpt-round2/harbour-market-hall.png",
+   "bytes": 3351936,
+   "sha256": "c61252f2b4ff9fb98e9fdc0715869552fa2fddff6f3a08487bceb7f993251bfa"
+  },
+  {
+   "path": "project/visual/gpt-round2/harbour-quay.png",
+   "bytes": 3124895,
+   "sha256": "db1bd69a6776435d52a513044eb5b04864d5e89e9f2646e71a6bafb9389189ac"
+  },
+  {
+   "path": "project/visual/gpt-round3/NOTES.md",
+   "bytes": 1108,
+   "sha256": "6f06cb5993c55b6b30dd84f553fc0e00e732942ea4073ee841d3e6e745fdcf5b"
+  },
+  {
+   "path": "project/visual/gpt-round3/harbour-market-hall.png",
+   "bytes": 3311021,
+   "sha256": "35ef3983e09873b3d15adfde0b5fa4c85ab93e4d3c8b8501f4bfcd78d7c5db02"
+  },
+  {
+   "path": "project/visual/harbour-building-a-north.png",
+   "bytes": 64397,
+   "sha256": "f1313398404ae235c4782806c4f5d61689e7ffacd2d5d803066549df4babdc95"
+  },
+  {
+   "path": "project/visual/harbour-building-a-south.png",
+   "bytes": 111781,
+   "sha256": "a39b1f07e87eb9e6b0aadc887f154e9a9697a5fe1f9a72e585b0cf434381f96e"
+  },
+  {
+   "path": "project/visual/harbour-massing.png",
+   "bytes": 154413,
+   "sha256": "49f858334e4a06a447ba191bf737cd4ce12db816aa9bdf08bc1cfb586b60a867"
+  },
+  {
+   "path": "project/visual/harbour-site-plan.png",
+   "bytes": 150523,
+   "sha256": "af68821f09ce2a73751c6edf54112a95f8f676f508616863554331123840d5a2"
+  },
+  {
+   "path": "project/visual/harbour-warehouse-interior-plan.png",
+   "bytes": 75282,
+   "sha256": "812e12c37001c1b786235a7249da95a37be7ef549777f9fe0c204b6b38fefae4"
+  },
+  {
+   "path": "project/visual/harbour-warehouse-interior-view.png",
+   "bytes": 112071,
+   "sha256": "71feb2cdfe86189f444819d52c438b44440d6f7c2fbe88359543d56658565c10"
+  },
+  {
+   "path": "project/visual/harbour-warehouse-section.png",
+   "bytes": 110682,
+   "sha256": "faf585c46344e3b111a0ac76c925e8aa41a7b34636ff5b59429c7421973d6f35"
+  },
+  {
+   "path": "project/visual/harbour-warehouse-south.png",
+   "bytes": 109049,
+   "sha256": "6e6d4f60f15954202f922c1efd25f4344e9a41c60ec737435b47ac90c28866cd"
+  },
+  {
+   "path": "project/visual/kmu-south.png",
+   "bytes": 44026,
+   "sha256": "8487fd318945c0e16b2b701e2d2fe2db0f1c90a9dcc449d4fd1cc40e43e5cc99"
+  },
+  {
+   "path": "project/visual/process/gpt-session-1-request-and-kmu.png",
+   "bytes": 877409,
+   "sha256": "0e0ffe56d198dcdfa1203504d9733c113c611c4544ead39bbd6b6222893b6922"
+  },
+  {
+   "path": "project/visual/process/gpt-session-2-model-reviews-brief.png",
+   "bytes": 210488,
+   "sha256": "c77d78b3e7e16fee5c5e00d1121da085b42e30138610d9e8ab8fbd2a5baf5fb4"
+  },
+  {
+   "path": "project/visual/process/gpt-session-3-regenerated-quay.png",
+   "bytes": 810192,
+   "sha256": "1a3c1b10786974cbc770c2ac04fe7dcaeb635ca5fd9139dc19ec9362b7d353e3"
+  },
+  {
+   "path": "project/visual/render/look.json",
+   "bytes": 1995,
+   "sha256": "1af908f59831e41d53ed50f2f2f5ef18449f5daa20c5b3da439c832ae46c0ee0"
+  },
+  {
+   "path": "project/visual/render/market_hall.py",
+   "bytes": 5935,
+   "sha256": "9c06814a7877e0900f4f63786f768c76801011c105213631386b653005255ccd"
+  },
+  {
+   "path": "project/visual/render/match.py",
+   "bytes": 1487,
+   "sha256": "0fb1bc2ca52d1616c96261fc94172dbb7ff43163a918264449882080cd0034ab"
+  },
+  {
+   "path": "project/visual/render/rounds/look-r1.json",
+   "bytes": 1375,
+   "sha256": "6222ca9839ae401be85147b5cf50a5eeb7c6546abe02422ebf8be8aba4dfbf04"
+  },
+  {
+   "path": "project/visual/render/rounds/look-r2.json",
+   "bytes": 1933,
+   "sha256": "bb3faff618d5324e5a1dae03d1619249625e2130adfd2148616a7e4574723228"
+  },
+  {
+   "path": "project/visual/render/rounds/look-r3.json",
+   "bytes": 1995,
+   "sha256": "1af908f59831e41d53ed50f2f2f5ef18449f5daa20c5b3da439c832ae46c0ee0"
+  },
+  {
+   "path": "project/visual/render/rounds/market-hall-r1.jpg",
+   "bytes": 93169,
+   "sha256": "ee48a7731579d7241362fe193684179554b0cb8ca94124f610437cb1ced3217a"
+  },
+  {
+   "path": "project/visual/render/rounds/market-hall-r2.jpg",
+   "bytes": 104396,
+   "sha256": "fce4a40b05227526b5ba4c3f9f8b96d2c73f761f3113aab9456d7c4485292dbf"
+  },
+  {
+   "path": "project/visual/render/rounds/market-hall-r3.jpg",
+   "bytes": 104000,
+   "sha256": "bbe92829a36d939dc491fb01e5ee478c9165c130564d876ff76dde21b9e882d1"
+  },
+  {
+   "path": "project/visual/render/rounds/side-by-side.jpg",
+   "bytes": 276535,
+   "sha256": "87858e30147a408d28fdf026bc9a9fa02014e2417c54c018c28006215e948e5b"
+  },
+  {
+   "path": "project/visual/sketches.py",
+   "bytes": 32646,
+   "sha256": "3bb84cc92cf2788ed06787c3fd4f985c45db06d550ab4a324f9ccdff0fb3e8ab"
+  },
+  {
+   "path": "scripts/build_project.py",
+   "bytes": 5381,
+   "sha256": "292aa75caf6e26b6cd0f3d8aa5ec7b072cf9f78a6e9b524a11b68ca443597813"
+  },
+  {
+   "path": "scripts/check_checkpoints.py",
+   "bytes": 6960,
+   "sha256": "4ec839c1855ccbd072211d18eda487a872dd76b13bcfc57fbd22875c0ce591a7"
+  },
+  {
+   "path": "scripts/drawings/create_set.py",
+   "bytes": 5699,
+   "sha256": "224059307f53d3eb326d3200b1a550e9b7f7b19d844ed10685e4b90d3c1f82a6"
+  },
+  {
+   "path": "scripts/drawings/sheets_to_pdf.py",
+   "bytes": 975,
+   "sha256": "3aae753123506495cc3ca3c3035a6a1ba32d28524a29151b190b07d0aef914ce"
+  },
+  {
+   "path": "scripts/fingerprint.py",
+   "bytes": 29125,
+   "sha256": "bc78eb44a35f66523e99237902cdff50dcc8a899d75fb5270765bac95884584f"
+  },
+  {
+   "path": "scripts/render/render_views.py",
+   "bytes": 9747,
+   "sha256": "ddc288047ae0a48f8cd19fb2163ba3eb059e3c1574bc2b51201c086ace6228df"
+  },
+  {
+   "path": "scripts/sync_layouts.py",
+   "bytes": 5249,
+   "sha256": "5ef52248dcaf0c993634c7a47d98a38674ae692d636beacf3d4cb42d53ab218b"
+  },
+  {
+   "path": "scripts/twin/omniverse_capture.py",
+   "bytes": 2724,
+   "sha256": "3506a36689cebac262ac024db21101156e0bb286b3aec8c3bbf1a8a1e9be4301"
+  },
+  {
+   "path": "scripts/twin/unreal_capture.py",
+   "bytes": 8693,
+   "sha256": "8142db0c7676fa312220366a6e51c7d1a2eabc8f04d66da280a1b2b440278876"
+  },
+  {
+   "path": "scripts/twin/usd_export.py",
+   "bytes": 7799,
+   "sha256": "f2e55c4bd9daf6bb504b5b5cab113f9c38fba3b8f1b2a3d1283fb0f1fddc3d16"
+  }
+ ]
+}

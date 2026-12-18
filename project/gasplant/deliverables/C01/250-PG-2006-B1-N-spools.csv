@@ -1,6 +1,7 @@
-Line,Spool,PipeLength_m,Fittings,Envelope_m
-250-PG-2006-B1-N,S1,8.62,2,8.7 x 1.2 x 0.0
-250-PG-2006-B1-N,S2,8.41,2,8.7 x 1.0 x 0.4
-250-PG-2006-B1-N,S3,3.95,2,4.2 x 1.0 x 0.4
-250-PG-2006-B1-N,S4,6.33,0,6.3 x 0.0 x 0.0
-250-PG-2006-B1-N,S5,6.85,2,6.7 x 1.2 x 0.6
+Line,Spool,Kind,PipeLength_m,Fittings,CentrelineExtents_m
+250-PG-2006-B1-N,S1,spool,8.62,2,8.7 x 1.2 x 0.0
+250-PG-2006-B1-N,S2,spool,8.41,2,8.7 x 1.0 x 0.4
+250-PG-2006-B1-N,S3,spool,3.95,2,4.2 x 1.0 x 0.4
+250-PG-2006-B1-N,S4,spool,6.33,0,6.3 x 0.0 x 0.0
+250-PG-2006-B1-N,S5,spool,6.85,2,6.7 x 1.2 x 0.6
+250-PG-2006-B1-N,L1,loose pipe,0.10,0,0.1 x 0.0 x 0.0

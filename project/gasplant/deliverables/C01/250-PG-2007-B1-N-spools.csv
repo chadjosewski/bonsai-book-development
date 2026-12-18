@@ -1,2 +1,3 @@
-Line,Spool,PipeLength_m,Fittings,Envelope_m
-250-PG-2007-B1-N,S1,4.84,2,3.0 x 1.8 x 1.7
+Line,Spool,Kind,PipeLength_m,Fittings,CentrelineExtents_m
+250-PG-2007-B1-N,S1,spool,4.84,2,3.0 x 1.8 x 1.7
+250-PG-2007-B1-N,L1,loose pipe,0.10,0,0.1 x 0.0 x 0.0

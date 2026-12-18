@@ -54,7 +54,12 @@ EXPECT = {
     25: [("Pset_WallCommon on every wall", lambda m: pset_on_all(m, "IfcWall", "Pset_WallCommon"))],
     34: [("base quantities on every wall", lambda m: pset_on_all(m, "IfcWall", "Qto_WallBaseQuantities"))],
     36: [("a work schedule", lambda m: count(m, "IfcWorkSchedule") == 1)],
-    37: [("a structural analysis model", lambda m: count(m, "IfcStructuralAnalysisModel") == 1)],
+    37: [("a structural analysis model", lambda m: count(m, "IfcStructuralAnalysisModel") == 1),
+         ("the analysis model holds the 5 members and 6 connections",
+          lambda m: sorted(e.is_a() for r in m.by_type("IfcRelAssignsToGroup")
+                           if r.RelatingGroup.is_a("IfcStructuralAnalysisModel") for e in r.RelatedObjects)
+          == ["IfcStructuralCurveMember"] * 5 + ["IfcStructuralPointConnection"] * 6)],
+    58: [("the architecture alone: no duct segments", lambda m: count(m, "IfcDuctSegment") == 0)],
     40: [("no ducts in the architect's model", lambda m: count(m, "IfcDuctSegment") == 0)],
     42: [
         ("three external styles", lambda m: count(m, "IfcExternallyDefinedSurfaceStyle") == 3),
@@ -64,17 +69,12 @@ EXPECT = {
 }
 
 
-# Issues the book knows about, by chapter: (schema issues, schema + rule issues).
-# These checkpoints record the model as the chapters leave it, including Bonsai's
-# intermediate states. A count that changes, up or down, is reported as a failure.
-#   15-19: types created before their materials (an empty layer set; profiles without a profile).
-#   19-28: the railing type is USERDEFINED without an ElementType (fixed in Chapter 57).
-#   29-42: 25 rule issues, cleaned up in Chapter 57 (linear moment unit fixed separately).
-# The committed v1 checkpoints carry them; chapter 15's is new in v2 and built by script.
-KNOWN = {16: (4, 4), 17: (1, 1), 18: (1, 1), 19: (1, 2)}
-KNOWN.update({chapter: (0, 1) for chapter in range(20, 29)})
-KNOWN.update({chapter: (0, 25) for chapter in range(29, 41)})
-KNOWN[42] = (0, 25)
+# Issues the book knows about, by chapter: none. Since the 2026-12-18 review the committed
+# checkpoints in project/kmu/ are the scripted builds (build/kmu/), the same bytes as the release
+# packages, and all validate clean. The one deliberately defective file is Chapter 67.1's
+# validation/42-validation-exercise.ifc, checked separately below: 25 issues with rules.
+KNOWN = {}
+EXERCISES = {"validation/42-validation-exercise.ifc": (0, 25)}
 
 
 def layout_problems(model):
@@ -123,6 +123,15 @@ def main():
         elements = count(model, "IfcElement")
         print(f"{status:5}  {path.name:<28} {model.schema:<5} {elements:>4} elements  {'; '.join(problems)}")
         failures += bool(problems)
+    if not build:
+        for name, (schema_issues, rule_issues) in EXERCISES.items():
+            model = ifcopenshell.open(str(PROJECT / name))
+            logger = ifcopenshell.validate.json_logger()
+            ifcopenshell.validate.validate(model, logger, express_rules=rules)
+            expected = rule_issues if rules else schema_issues
+            ok = len(logger.statements) == expected
+            print(f"{'ok' if ok else 'FAIL':5}  {name:<28} {len(logger.statements)} issue(s), {expected} planted")
+            failures += not ok
     print(f"\n{failures} checkpoint(s) failed")
     sys.exit(1 if failures else 0)
 

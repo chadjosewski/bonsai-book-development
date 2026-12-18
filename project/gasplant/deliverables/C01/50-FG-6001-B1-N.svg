@@ -31,4 +31,5 @@
 <text x="650" y="294" font-weight="bold">Pipe class</text><text x="975" y="294" text-anchor="end">B1, Class 600</text>
 <text x="650" y="324" font-weight="bold">Spools</text><text x="975" y="324" text-anchor="end">1, 0 field welds</text>
 <text x="650" y="340">S1: 6.3 m</text>
+<text x="650" y="356">Loose pipe, with the valves</text><text x="975" y="356" text-anchor="end">0.1 m</text>
 </svg>
