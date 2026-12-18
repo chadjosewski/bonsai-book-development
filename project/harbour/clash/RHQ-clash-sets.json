@@ -1,0 +1,35 @@
+[
+    {
+        "name": "STR vs MEC",
+        "mode": "intersection",
+        "a": [{"file": "../harbour-str/STR-01-structure.ifc", "selector": "IfcBeam, IfcColumn", "mode": "i"}],
+        "b": [{"file": "../harbour-mec/MEC-01-mechanical.ifc"}],
+        "tolerance": 0.002,
+        "check_all": false
+    },
+    {
+        "name": "STR vs PLU",
+        "mode": "intersection",
+        "a": [{"file": "../harbour-str/STR-01-structure.ifc", "selector": "IfcBeam, IfcColumn", "mode": "i"}],
+        "b": [{"file": "../harbour-plu/PLU-02-plumbing.ifc"}],
+        "tolerance": 0.002,
+        "check_all": false
+    },
+    {
+        "name": "STR vs ELE",
+        "mode": "intersection",
+        "a": [{"file": "../harbour-str/STR-01-structure.ifc", "selector": "IfcBeam, IfcColumn", "mode": "i"}],
+        "b": [{"file": "../harbour-ele/ELE-01-patched.ifc"}],
+        "tolerance": 0.002,
+        "check_all": false
+    },
+    {
+        "name": "Car park clear height",
+        "mode": "clearance",
+        "a": [{"file": "../harbour-str/STR-01-structure.ifc", "selector": "IfcSlab, Name=\"B1 raft\"", "mode": "i"}],
+        "b": [{"file": "../harbour-plu/PLU-02-plumbing.ifc", "selector": "IfcPipeSegment, IfcFireSuppressionTerminal, Name=/Sprinkler.*/", "mode": "i"},
+              {"file": "../harbour-mec/MEC-01-mechanical.ifc", "selector": "IfcDuctSegment, IfcFan, Name=/Car park.*/", "mode": "i"}],
+        "clearance": 2.5,
+        "check_all": true
+    }
+]

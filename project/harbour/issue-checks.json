@@ -1,0 +1,7 @@
+{
+  "ids": ["ids/RHQ-EIR-design.ids"],
+  "georeferencing": {"CRS": "EPSG:25832", "Eastings": 451560.0, "Northings": 5429027.5, "OrthogonalHeight": 107.5,
+                     "XAxisAbscissa": 0.999194395, "XAxisOrdinate": -0.040131793, "Scale": 1.0},
+  "brief_areas": {"tolerance_percent": 5,
+                  "sizes": {"2-room apartment": 66.0, "3-room apartment": 88.0, "4-room apartment": 120.0}}
+}

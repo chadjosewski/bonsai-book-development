@@ -1,0 +1,132 @@
+diff --git a/src/ifcpatch/ifcpatch/recipes/ExtractElements.py b/src/ifcpatch/ifcpatch/recipes/ExtractElements.py
+index 6aba195..f759aa8 100644
+--- a/src/ifcpatch/ifcpatch/recipes/ExtractElements.py
++++ b/src/ifcpatch/ifcpatch/recipes/ExtractElements.py
+@@ -94,6 +94,7 @@ class Patcher(ifcpatch.BasePatcher):
+         for element in ifcopenshell.util.selector.filter_elements(self.file, self.query):
+             self.add_element(element)
+         self.create_spatial_tree()
++        self.copy_relationships_between_elements()
+         self.file = self.new
+ 
+     def add_element(self, element: ifcopenshell.entity_instance) -> None:
+@@ -143,6 +144,43 @@ class Patcher(ifcpatch.BasePatcher):
+             self.add_decomposition_parents(parent, new_parent)
+             self.add_spatial_structures(parent, new_parent)
+ 
++    def copy_relationships_between_elements(self) -> None:
++        """Copy the fills and path connections whose two ends were both extracted.
++
++        append_asset copies an element with what it depends on, including its openings, but not
++        relationships to other elements: a window arrives without the opening it fills, a wall
++        without its joins to other walls. Where both ends are in the new file, copy the
++        relationship, keeping its GlobalId."""
++
++        def get_new(element: ifcopenshell.entity_instance) -> Union[ifcopenshell.entity_instance, None]:
++            try:
++                return self.new.by_guid(element.GlobalId)
++            except RuntimeError:
++                return None
++
++        for rel in self.file.by_type("IfcRelFillsElement"):
++            opening, filling = get_new(rel.RelatingOpeningElement), get_new(rel.RelatedBuildingElement)
++            if opening and filling and not get_new(rel):
++                self.new.createIfcRelFillsElement(
++                    rel.GlobalId, self.owner_history, rel.Name, rel.Description, opening, filling
++                )
++        for rel in self.file.by_type("IfcRelConnectsPathElements"):
++            relating, related = get_new(rel.RelatingElement), get_new(rel.RelatedElement)
++            if relating and related and not get_new(rel):
++                self.new.createIfcRelConnectsPathElements(
++                    rel.GlobalId,
++                    self.owner_history,
++                    rel.Name,
++                    rel.Description,
++                    self.new.add(rel.ConnectionGeometry) if rel.ConnectionGeometry else None,
++                    relating,
++                    related,
++                    rel.RelatingPriorities,
++                    rel.RelatedPriorities,
++                    rel.RelatedConnectionType,
++                    rel.RelatingConnectionType,
++                )
++
+     def create_spatial_tree(self) -> None:
+         for relating_structure_guid, related_elements in self.contained_ins.items():
+             self.new.createIfcRelContainedInSpatialStructure(
+diff --git a/src/ifcpatch/test/test_ExtractElements.py b/src/ifcpatch/test/test_ExtractElements.py
+index 164ec19..e6e3e58 100644
+--- a/src/ifcpatch/test/test_ExtractElements.py
++++ b/src/ifcpatch/test/test_ExtractElements.py
+@@ -21,10 +21,12 @@ import os
+ import ifcopenshell
+ import ifcopenshell.api.aggregate
+ import ifcopenshell.api.context
++import ifcopenshell.api.feature
+ import ifcopenshell.api.geometry
+ import ifcopenshell.api.georeference
+ import ifcopenshell.api.root
+ import ifcopenshell.api.spatial
++import ifcopenshell.guid
+ import ifcopenshell.util.element
+ import numpy
+ import pytest
+@@ -131,6 +133,58 @@ class TestExtractElements(test.bootstrap.IFC4):
+         assert output.by_type("IfcProject")[0].GlobalId == project.GlobalId
+         assert output.by_type("IfcWall")[0].GlobalId == wall.GlobalId
+ 
++    def test_keep_fills_between_extracted_elements(self):
++        ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcProject")
++        wall = ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcWall")
++        opening = ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcOpeningElement")
++        window = ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcWindow")
++        ifcopenshell.api.feature.add_feature(self.file, feature=opening, element=wall)
++        ifcopenshell.api.feature.add_filling(self.file, opening=opening, element=window)
++
++        output = ifcpatch.execute({"file": self.file, "recipe": "ExtractElements", "arguments": ["IfcWall, IfcWindow"]})
++
++        window_new = output.by_guid(window.GlobalId)
++        assert window_new.FillsVoids
++        assert window_new.FillsVoids[0].RelatingOpeningElement.GlobalId == opening.GlobalId
++        assert (
++            window_new.FillsVoids[0].RelatingOpeningElement.VoidsElements[0].RelatingBuildingElement.GlobalId
++            == wall.GlobalId
++        )
++
++    def test_skip_fills_to_elements_not_extracted(self):
++        ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcProject")
++        wall = ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcWall")
++        opening = ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcOpeningElement")
++        window = ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcWindow")
++        ifcopenshell.api.feature.add_feature(self.file, feature=opening, element=wall)
++        ifcopenshell.api.feature.add_filling(self.file, opening=opening, element=window)
++
++        output = ifcpatch.execute({"file": self.file, "recipe": "ExtractElements", "arguments": ["IfcWall"]})
++
++        assert not output.by_type("IfcWindow")
++        assert not output.by_type("IfcRelFillsElement")
++
++    def test_keep_path_connections_between_extracted_elements(self):
++        ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcProject")
++        wall1 = ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcWall")
++        wall2 = ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcWall")
++        wall3 = ifcopenshell.api.root.create_entity(self.file, ifc_class="IfcSlab")
++        rel = self.file.createIfcRelConnectsPathElements(
++            ifcopenshell.guid.new(), None, None, None, None, wall1, wall2, [], [], "ATSTART", "ATEND"
++        )
++        self.file.createIfcRelConnectsPathElements(
++            ifcopenshell.guid.new(), None, None, None, None, wall1, wall3, [], [], "ATPATH", "ATEND"
++        )
++
++        output = ifcpatch.execute({"file": self.file, "recipe": "ExtractElements", "arguments": ["IfcWall"]})
++
++        connections = output.by_type("IfcRelConnectsPathElements")
++        assert len(connections) == 1
++        assert connections[0].GlobalId == rel.GlobalId
++        assert connections[0].RelatingElement.GlobalId == wall1.GlobalId
++        assert connections[0].RelatedElement.GlobalId == wall2.GlobalId
++        assert (connections[0].RelatingConnectionType, connections[0].RelatedConnectionType) == ("ATEND", "ATSTART")
++
+ 
+ class TestExtractElementsIFC2X3(test.bootstrap.IFC2X3, TestExtractElements):
+     pass

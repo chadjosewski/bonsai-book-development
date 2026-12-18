@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Helvetica, Arial, sans-serif" font-size="11">
+<style>text.h { stroke: #ffffff; stroke-width: 4px; fill: #ffffff; }</style>
+<rect width="1000" height="560" fill="#ffffff"/>
+<line x1="630" y1="60" x2="630" y2="540" stroke="#cccccc"/>
+<text x="20" y="22" font-size="14" font-weight="bold">250-PG-2008-B1-N</text>
+<text x="20" y="38" fill="#555">Isometric sketch, not to scale. Dimensions in mm, centre to centre.</text>
+<polyline points="40.0,400.6 159.1,331.9 159.1,226.1 396.4,89.1 600.0,206.6 600.0,510.9" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+<text class="h" x="94.5" y="361.6" text-anchor="end" fill="#2b59c3">1170</text>
+<text class="d" x="94.5" y="361.6" text-anchor="end" fill="#2b59c3">1170</text>
+<text class="h" x="169.1" y="283.0" text-anchor="start" fill="#2b59c3">900</text>
+<text class="d" x="169.1" y="283.0" text-anchor="start" fill="#2b59c3">900</text>
+<text class="h" x="272.7" y="152.9" text-anchor="end" fill="#2b59c3">2330</text>
+<text class="d" x="272.7" y="152.9" text-anchor="end" fill="#2b59c3">2330</text>
+<text class="h" x="493.2" y="160.5" text-anchor="end" fill="#2b59c3">2000</text>
+<text class="d" x="493.2" y="160.5" text-anchor="end" fill="#2b59c3">2000</text>
+<text class="h" x="610.0" y="362.8" text-anchor="start" fill="#2b59c3">2588</text>
+<text class="d" x="610.0" y="362.8" text-anchor="start" fill="#2b59c3">2588</text>
+<polygon points="77.9,389.1 84.5,364.5 93.5,380.1 68.9,373.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text class="h" x="48.0" y="392.6" text-anchor="start" font-weight="bold">START</text>
+<text class="l" x="48.0" y="392.6" text-anchor="start" font-weight="bold">START</text>
+<circle cx="40.0" cy="400.6" r="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text class="h" x="600.0" y="534.9" text-anchor="middle" font-weight="bold">END</text>
+<text class="l" x="600.0" y="534.9" text-anchor="middle" font-weight="bold">END</text>
+<circle cx="600.0" cy="510.9" r="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="940.0" y1="110.0" x2="905.4" y2="90.0" stroke="#1a1a1a" stroke-width="2"/>
+<polygon points="905.4,90.0 916.5,90.7 911.5,99.3" fill="#1a1a1a"/>
+<text x="901.4" y="84.0" text-anchor="end" font-weight="bold">N</text>
+<line x1="600.0" y1="331.6" x2="574.0" y2="331.6" stroke="#555" stroke-width="0.8"/>
+<ellipse cx="574.0" cy="331.6" rx="11" ry="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="574.0" y="335.1" text-anchor="middle" font-size="9" font-weight="bold">S1</text>
+<text x="650" y="200" font-weight="bold">Bill of materials</text>
+<text x="650" y="216">PIPE-B1-DN250</text><text x="975" y="216" text-anchor="end">5.1 m</text>
+<text x="650" y="232">BALL-CL600-DN250</text><text x="975" y="232" text-anchor="end">1</text>
+<text x="650" y="248">BEND-B1-DN250</text><text x="975" y="248" text-anchor="end">4</text>
+<text x="650" y="278" font-weight="bold">Pipe class</text><text x="975" y="278" text-anchor="end">B1, Class 600</text>
+<text x="650" y="308" font-weight="bold">Spools</text><text x="975" y="308" text-anchor="end">1, 0 field welds</text>
+<text x="650" y="324">S1: 5.0 m</text>
+</svg>

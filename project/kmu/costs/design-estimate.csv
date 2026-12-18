@@ -1,0 +1,8 @@
+Index,Identification,Name,Unit,Value,Query,Property
+1,300,Building construction,,,,
+2,330,External walls,m2,420,"IfcWall, type=""EW-340""",NetSideArea
+2,334,External windows and doors,,1100,IfcWindow + IfcDoor,
+2,343,Columns and beams,m3,650,IfcColumn + IfcBeam,NetVolume
+2,351,Floor structures,m2,190,IfcSlab,NetArea
+2,352,Floor finishes,m2,75,"IfcCovering, type=""FL-80""",NetArea
+2,363,Roof coverings,m2,160,"IfcCovering, type=""RF-260""",NetArea

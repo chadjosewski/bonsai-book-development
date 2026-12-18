@@ -1,0 +1,301 @@
+{
+ "sky": 0.45,
+ "sun": 4.0,
+ "samples": 96,
+ "resolution": [
+  1920,
+  1080
+ ],
+ "views": [
+  {
+   "name": "01-quarter-from-the-south-west",
+   "camera": [
+    -38,
+    -52,
+    38
+   ],
+   "target": [
+    42,
+    14,
+    6
+   ],
+   "lens": 35,
+   "sun_azimuth": 200,
+   "sun_elevation": 35,
+   "exposure": -0.3
+  },
+  {
+   "name": "02-harbour-street",
+   "camera": [
+    22,
+    -24,
+    1.7
+   ],
+   "target": [
+    40,
+    10,
+    1.7
+   ],
+   "lens": 22,
+   "level": true,
+   "shift_y": 0.22,
+   "sun_azimuth": 160,
+   "sun_elevation": 30,
+   "exposure": 0.0
+  },
+  {
+   "name": "03-from-the-north-east",
+   "camera": [
+    128,
+    72,
+    34
+   ],
+   "target": [
+    42,
+    14,
+    6
+   ],
+   "lens": 35,
+   "sun_azimuth": 120,
+   "sun_elevation": 30,
+   "exposure": -0.2
+  },
+  {
+   "name": "04-market-hall",
+   "camera": [
+    86,
+    7,
+    1.6
+   ],
+   "target": [
+    57,
+    7,
+    1.6
+   ],
+   "lens": 20,
+   "level": true,
+   "shift_y": 0.15,
+   "sun_azimuth": 135,
+   "sun_elevation": 22,
+   "exposure": 1.0,
+   "lights": [
+    [
+     62,
+     7,
+     6.5,
+     400
+    ],
+    [
+     70,
+     7,
+     6.5,
+     400
+    ],
+    [
+     78,
+     7,
+     6.5,
+     400
+    ],
+    [
+     86,
+     7,
+     6.5,
+     400
+    ]
+   ]
+  },
+  {
+   "name": "05-car-park-b1",
+   "camera": [
+    1.5,
+    21.5,
+    -1.9
+   ],
+   "target": [
+    45,
+    21.5,
+    -2.0999999999999996
+   ],
+   "lens": 20,
+   "level": true,
+   "sun_azimuth": 180,
+   "sun_elevation": 40,
+   "exposure": 0.8,
+   "lights": [
+    [
+     5,
+     13.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     5,
+     21.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     5,
+     29.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     12,
+     13.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     12,
+     21.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     12,
+     29.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     19,
+     13.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     19,
+     21.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     19,
+     29.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     26,
+     13.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     26,
+     21.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     26,
+     29.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     33,
+     13.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     33,
+     21.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     33,
+     29.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     40,
+     13.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     40,
+     21.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     40,
+     29.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     47,
+     13.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     47,
+     21.5,
+     -0.6999999999999997,
+     150
+    ],
+    [
+     47,
+     29.5,
+     -0.6999999999999997,
+     150
+    ]
+   ]
+  },
+  {
+   "name": "06-services-in-the-structure",
+   "camera": [
+    -30,
+    -40,
+    36
+   ],
+   "target": [
+    30,
+    12,
+    6
+   ],
+   "lens": 35,
+   "sun_azimuth": 200,
+   "sun_elevation": 45,
+   "exposure": -0.2,
+   "hide": [
+    "IfcWall",
+    "IfcCurtainWall",
+    "IfcWindow",
+    "IfcDoor",
+    "IfcRoof",
+    "IfcCovering",
+    "IfcPlate",
+    "IfcMember",
+    "IfcRailing",
+    "IfcStair",
+    "IfcStairFlight",
+    "IfcFurniture",
+    "IfcSlab",
+    "IfcRamp",
+    "IfcRampFlight",
+    "IfcBuildingElementProxy",
+    "IfcGeographicElement",
+    "IfcSolarDevice",
+    "IfcTransportElement",
+    "IfcElementAssembly"
+   ],
+   "ground": false
+  }
+ ],
+ "ground": [
+  0.32,
+  0.33,
+  0.3
+ ],
+ "ground_z": -0.45
+}

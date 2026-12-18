@@ -1,0 +1,104 @@
+[
+    {
+        "name": "STR vs MEC",
+        "mode": "intersection",
+        "a": [
+            {
+                "file": "../harbour-str/STR-02-analysis.ifc",
+                "selector": "IfcBeam, IfcColumn",
+                "mode": "i"
+            }
+        ],
+        "b": [
+            {
+                "file": "../harbour-mec/MEC-05-coordinated.ifc"
+            }
+        ],
+        "tolerance": 0.002,
+        "check_all": true
+    },
+    {
+        "name": "STR vs PLU",
+        "mode": "intersection",
+        "a": [
+            {
+                "file": "../harbour-str/STR-02-analysis.ifc",
+                "selector": "IfcBeam, IfcColumn",
+                "mode": "i"
+            }
+        ],
+        "b": [
+            {
+                "file": "../harbour-plu/PLU-05-coordinated.ifc"
+            }
+        ],
+        "tolerance": 0.002,
+        "check_all": true
+    },
+    {
+        "name": "STR vs ELE",
+        "mode": "intersection",
+        "a": [
+            {
+                "file": "../harbour-str/STR-02-analysis.ifc",
+                "selector": "IfcBeam, IfcColumn",
+                "mode": "i"
+            }
+        ],
+        "b": [
+            {
+                "file": "../harbour-ele/ELE-04-coordinated.ifc"
+            }
+        ],
+        "tolerance": 0.002,
+        "check_all": true
+    },
+    {
+        "name": "MEC vs PLU",
+        "mode": "intersection",
+        "a": [
+            {
+                "file": "../harbour-mec/MEC-05-coordinated.ifc"
+            }
+        ],
+        "b": [
+            {
+                "file": "../harbour-plu/PLU-05-coordinated.ifc"
+            }
+        ],
+        "tolerance": 0.002,
+        "check_all": true
+    },
+    {
+        "name": "MEC vs ELE",
+        "mode": "intersection",
+        "a": [
+            {
+                "file": "../harbour-mec/MEC-05-coordinated.ifc"
+            }
+        ],
+        "b": [
+            {
+                "file": "../harbour-ele/ELE-04-coordinated.ifc"
+            }
+        ],
+        "tolerance": 0.002,
+        "check_all": true
+    },
+    {
+        "name": "PLU vs ELE",
+        "mode": "intersection",
+        "a": [
+            {
+                "file": "../harbour-plu/PLU-05-coordinated.ifc"
+            }
+        ],
+        "b": [
+            {
+                "file": "../harbour-ele/ELE-04-coordinated.ifc"
+            }
+        ],
+        "tolerance": 0.002,
+        "check_all": true
+    }
+]

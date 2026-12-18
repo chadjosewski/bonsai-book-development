@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+    <info>
+        <title>Rheinhafen Quarter: information requirements, construction stage (HOAI 5), proposed</title>
+        <version>1.0</version>
+        <author>bim@hafen-projekt.example</author>
+        <date>2026-12-04</date>
+        <purpose>Design-stage deliveries from every discipline (EIR § 4)</purpose>
+        <milestone>Design issue</milestone>
+    </info>
+    <specifications>
+        <specification name="Building elements are classified in Uniclass" ifcVersion="IFC4" identifier="EIR-4.1" instructions="Classify the element's type from Uniclass 2015, table EF (or Pr for products).">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCWALL" />
+                            <xs:enumeration value="IFCSLAB" />
+                            <xs:enumeration value="IFCCOLUMN" />
+                            <xs:enumeration value="IFCBEAM" />
+                            <xs:enumeration value="IFCMEMBER" />
+                            <xs:enumeration value="IFCPLATE" />
+                            <xs:enumeration value="IFCCURTAINWALL" />
+                            <xs:enumeration value="IFCDOOR" />
+                            <xs:enumeration value="IFCWINDOW" />
+                            <xs:enumeration value="IFCRAMPFLIGHT" />
+                            <xs:enumeration value="IFCCOVERING" />
+                        </xs:restriction>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <classification cardinality="required">
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value="(EF|Pr)_.*" />
+                        </xs:restriction>
+                    </value>
+                    <system>
+                        <simpleValue>Uniclass</simpleValue>
+                    </system>
+                </classification>
+            </requirements>
+        </specification>
+        <specification name="Building elements have a DIN 276 cost group" ifcVersion="IFC4" identifier="EIR-4.2" instructions="Three-digit cost group, DIN 276:2018-12.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCWALL" />
+                            <xs:enumeration value="IFCSLAB" />
+                            <xs:enumeration value="IFCCOLUMN" />
+                            <xs:enumeration value="IFCBEAM" />
+                            <xs:enumeration value="IFCMEMBER" />
+                            <xs:enumeration value="IFCPLATE" />
+                            <xs:enumeration value="IFCCURTAINWALL" />
+                            <xs:enumeration value="IFCDOOR" />
+                            <xs:enumeration value="IFCWINDOW" />
+                            <xs:enumeration value="IFCRAMPFLIGHT" />
+                            <xs:enumeration value="IFCCOVERING" />
+                        </xs:restriction>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <classification cardinality="required">
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value="[1-8][0-9]{2}" />
+                        </xs:restriction>
+                    </value>
+                    <system>
+                        <simpleValue>DIN 276</simpleValue>
+                    </system>
+                </classification>
+            </requirements>
+        </specification>
+        <specification name="Doors have a fire rating" ifcVersion="IFC4" identifier="EIR-4.3" instructions="From the fire strategy. NONE for a door with no fire requirement.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCDOOR</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_DoorCommon</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>FireRating</simpleValue>
+                    </baseName>
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="T30-RS" />
+                            <xs:enumeration value="T30" />
+                            <xs:enumeration value="T90" />
+                            <xs:enumeration value="NONE" />
+                        </xs:restriction>
+                    </value>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Spaces are numbered, named, classified and on a storey" ifcVersion="IFC4" identifier="EIR-4.4" instructions="Name is the room number, storey and room: 01.03. LongName is its use.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCSPACE</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELAGGREGATES" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCBUILDINGSTOREY</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+                <classification cardinality="required">
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value="SL_.*" />
+                        </xs:restriction>
+                    </value>
+                    <system>
+                        <simpleValue>Uniclass</simpleValue>
+                    </system>
+                </classification>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>Name</simpleValue>
+                    </name>
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value="(B-)?(U1|[0-9]{2})\.[0-9]{2}" />
+                        </xs:restriction>
+                    </value>
+                </attribute>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>LongName</simpleValue>
+                    </name>
+                </attribute>
+            </requirements>
+        </specification>
+        <specification name="No proxy elements" ifcVersion="IFC4" identifier="EIR-4.5" instructions="Model every element with its proper class.">
+            <applicability minOccurs="0" maxOccurs="0">
+                <entity>
+                    <name>
+                        <simpleValue>IFCBUILDINGELEMENTPROXY</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements />
+        </specification>
+    </specifications>
+</ids>

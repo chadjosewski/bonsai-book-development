@@ -8,10 +8,10 @@ Each book version has a [release](../../releases). In a release:
 
 | File | What it is |
 | --- | --- |
-| `kmu-26-drawings.zip` | One chapter's files: `start/` is the model as the chapter begins, `finished/` the result and the files the chapter uses, in their folders |
-| `26-drawings.ifc` | A single checkpoint model, as linked from the chapter |
+| `kmu-29-drawings-and-views.zip` | One chapter's files: `start/` is the model as the chapter begins, `finished/` the result and the files the chapter uses, in their folders |
+| `29-drawings.ifc` | A single checkpoint model, as linked from the chapter (`26-classification.ifc` is Chapter 26's, and so on) |
 | `kmu-complete.zip` | Every checkpoint and file for the KMU project |
-| `index.json` | Every package with its size and SHA-256 checksum |
+| `first-index.json`, `kmu-index.json`, `harbour-index.json` | For each project, every package with its size and SHA-256 checksum |
 
 `v2-preview` is a rolling pre-release that follows the book while it's being written. Once the book is published, each edition gets a fixed release (`v2.0.0`, …) whose files never change, so links in a printed copy keep working.
 
@@ -20,12 +20,24 @@ The files are pinned to **Bonsai 0.9.0post1** on **Blender 5.2**. Open IFC files
 ## Projects
 
 - **KMU office, Karlsruhe:** the small office and shop building of the Core tier.
-- **Rheinhafen Quarter, Karlsruhe:** the mixed-use block and market hall of the Intermediate and Advanced tiers (added as its models are built).
+- **Rheinhafen Quarter, Karlsruhe:** the mixed-use block and market hall of the Intermediate and Advanced tiers, with the consultants' models.
+- **Moorbrück gas plant:** the process plant of Part 16 and the digital twin of Part 18.
+
+## The projects' source files
+
+The repository itself (not the release) holds the files the chapters link to, in the folders they name:
+
+- [`project/`](project/): every reference project, its checkpoints, the build step that makes each checkpoint (`project/<project>/build/`), and the standards, libraries, layouts, schedules, IDS files and scripts the chapters use. The services sets of Chapter 77.3 are in [`project/harbour-mec/`](project/harbour-mec/), [`project/harbour-plu/`](project/harbour-plu/) and [`project/harbour-ele/`](project/harbour-ele/), with the shared code in [`project/build/annotate_sets.py`](project/build/annotate_sets.py) and [`project/build/drawing_sets.py`](project/build/drawing_sets.py); the gas plant of Part 16 is in [`project/gasplant/`](project/gasplant/), its drawings step in [`project/gasplant/build/s09_drawings_c01.py`](project/gasplant/build/s09_drawings_c01.py), the isometrics in [`project/gasplant/deliverables/`](project/gasplant/deliverables/).
+- [`scripts/`](scripts/): the scripts the chapters run outside a project folder: `drawings/` (making a set's drawings and sheets in Blender, printing sheets to PDF), `render/` and `twin/` (Part 18's USD export and captures), and `build_project.py`, which rebuilds a project's checkpoints from an empty file: `python scripts/build_project.py kmu --compare` from the repository's root checks each against the committed one.
+
+The render scenes and the USD stage of Chapters 109 to 112 (`*-renders.blend`, `RHQ-C01.usdc`) are ordinary files here: a plain clone or a download of the repository's zip has them, with no Git LFS.
+
+This is a copy of the book's working files, updated with each release of the book. The book's text and its build tooling are kept separately.
 
 ## How the files are made
 
-Every checkpoint is rebuilt by script from an empty project and checked against the book's chapters before release; the build scripts live with the book's source. Please report a problem with a file in this repository's [issues](../../issues).
+Every checkpoint is rebuilt by script from an empty project and checked against the book's chapters before release. Please report a problem with a file in this repository's [issues](../../issues).
 
 ## Licence
 
-The example files are licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0), the same as the book's text. See [`LICENSE.md`](LICENSE.md).
+The example files are licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0), the same as the book's text. See [`LICENSE.md`](LICENSE.md). The code (`.py`, `.ps1` and other scripts) is licensed under the GNU General Public License, version 3 or later: see [`LICENSE-CODE`](LICENSE-CODE).

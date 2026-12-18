@@ -1,0 +1,430 @@
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix ref: <https://brickschema.org/schema/Brick/ref#> .
+@prefix rhq: <urn:rheinhafen-quarter#> .
+
+rhq:AHU-01 a brick:AHU ;
+    brick:feeds rhq:Level_1_diffuser_north_1,
+        rhq:Level_1_diffuser_north_2,
+        rhq:Level_1_diffuser_north_3,
+        rhq:Level_1_diffuser_north_4,
+        rhq:Level_1_diffuser_north_5,
+        rhq:Level_1_diffuser_north_6,
+        rhq:Level_1_diffuser_north_7,
+        rhq:Level_1_diffuser_south_1,
+        rhq:Level_1_diffuser_south_2,
+        rhq:Level_1_diffuser_south_3,
+        rhq:Level_1_diffuser_south_4,
+        rhq:Level_1_diffuser_south_5,
+        rhq:Level_1_diffuser_south_6,
+        rhq:Level_1_diffuser_south_7,
+        rhq:Level_2_diffuser_north_1,
+        rhq:Level_2_diffuser_north_2,
+        rhq:Level_2_diffuser_north_3,
+        rhq:Level_2_diffuser_north_4,
+        rhq:Level_2_diffuser_north_5,
+        rhq:Level_2_diffuser_north_6,
+        rhq:Level_2_diffuser_north_7,
+        rhq:Level_2_diffuser_south_1,
+        rhq:Level_2_diffuser_south_2,
+        rhq:Level_2_diffuser_south_3,
+        rhq:Level_2_diffuser_south_4,
+        rhq:Level_2_diffuser_south_5,
+        rhq:Level_2_diffuser_south_6,
+        rhq:Level_2_diffuser_south_7,
+        rhq:Level_3_diffuser_north_1,
+        rhq:Level_3_diffuser_north_2,
+        rhq:Level_3_diffuser_north_3,
+        rhq:Level_3_diffuser_north_4,
+        rhq:Level_3_diffuser_north_5,
+        rhq:Level_3_diffuser_north_6,
+        rhq:Level_3_diffuser_north_7,
+        rhq:Level_3_diffuser_south_1,
+        rhq:Level_3_diffuser_south_2,
+        rhq:Level_3_diffuser_south_3,
+        rhq:Level_3_diffuser_south_4,
+        rhq:Level_3_diffuser_south_5,
+        rhq:Level_3_diffuser_south_6,
+        rhq:Level_3_diffuser_south_7 ;
+    brick:hasPoint rhq:AHU01_SAT,
+        rhq:AHU01_SAT_SP ;
+    ref:hasExternalReference rhq:ifc_3lafTKk_5T0BHaOuVS21UA .
+
+rhq:AHU01_SAT a brick:Supply_Air_Temperature_Sensor ;
+    ref:hasExternalReference rhq:AHU01_SAT_ts .
+
+rhq:AHU01_SAT_SP a brick:Supply_Air_Temperature_Setpoint ;
+    ref:hasExternalReference rhq:AHU01_SAT_SP_ts .
+
+rhq:AHU01_SAT_SP_ts a ref:TimeseriesReference ;
+    ref:hasTimeseriesId "ahu01_sat_sp" .
+
+rhq:AHU01_SAT_ts a ref:TimeseriesReference ;
+    ref:hasTimeseriesId "ahu01_sat" .
+
+rhq:Level1_ZAT a brick:Zone_Air_Temperature_Sensor ;
+    ref:hasExternalReference rhq:Level1_ZAT_ts .
+
+rhq:Level1_ZAT_ts a ref:TimeseriesReference ;
+    ref:hasTimeseriesId "level1_zat" .
+
+rhq:Level2_ZAT a brick:Zone_Air_Temperature_Sensor ;
+    ref:hasExternalReference rhq:Level2_ZAT_ts .
+
+rhq:Level2_ZAT_ts a ref:TimeseriesReference ;
+    ref:hasTimeseriesId "level2_zat" .
+
+rhq:Level3_ZAT a brick:Zone_Air_Temperature_Sensor ;
+    ref:hasExternalReference rhq:Level3_ZAT_ts .
+
+rhq:Level3_ZAT_ts a ref:TimeseriesReference ;
+    ref:hasTimeseriesId "level3_zat" .
+
+rhq:Level_1_diffuser_north_1 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_0lbbfyKDXNjwMoph2LmQAY .
+
+rhq:Level_1_diffuser_north_2 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_3zEaIwA7rK1e_KCyEn_a2l .
+
+rhq:Level_1_diffuser_north_3 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_0bl9UqYi5LoxsgbeLYnoP5 .
+
+rhq:Level_1_diffuser_north_4 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_1nR8f2$MnMp9m6W_hmTvG_> .
+
+rhq:Level_1_diffuser_north_5 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_1OY1Gj5AvLBg3_g5Q4gMWv .
+
+rhq:Level_1_diffuser_north_6 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_1ZudrhSxnUrvP3PAsM93Fl .
+
+rhq:Level_1_diffuser_north_7 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_1PBjdZw_jT1R$nedv8TTRx> .
+
+rhq:Level_1_diffuser_south_1 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_04OeQWvg9HvwyAvkBxuu4W .
+
+rhq:Level_1_diffuser_south_2 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_0nGwwjbRjQEfrqmZvB2yUN .
+
+rhq:Level_1_diffuser_south_3 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_0bNCn2evTV0QjiTGkC5Cbo .
+
+rhq:Level_1_diffuser_south_4 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_00ARMLaozSmeBkvmiumQSQ .
+
+rhq:Level_1_diffuser_south_5 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_0Zb5qDYtPIIx8EYLtsAsqu .
+
+rhq:Level_1_diffuser_south_6 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_1TbMUUPFvNX862LNPGHRL7 .
+
+rhq:Level_1_diffuser_south_7 a brick:Diffuser ;
+    brick:feeds rhq:Level_1_offices ;
+    ref:hasExternalReference rhq:ifc_2ejS5027XPUu9LHdjSkAMc .
+
+rhq:Level_2_diffuser_north_1 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_2cZ79uHqvUkgcUYh$HEc8x> .
+
+rhq:Level_2_diffuser_north_2 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference rhq:ifc_2fhwnye7zTeOAN18w2dvZg .
+
+rhq:Level_2_diffuser_north_3 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference rhq:ifc_198eMNeF1Sy9NjLaK_Wkby .
+
+rhq:Level_2_diffuser_north_4 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_3$55dcc_fI9Ph_NI_QTSqU> .
+
+rhq:Level_2_diffuser_north_5 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference rhq:ifc_1JPRgjWCrKJAeh7S2QJdGI .
+
+rhq:Level_2_diffuser_north_6 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_06G$Y$1fbKEunclbgTOrRU> .
+
+rhq:Level_2_diffuser_north_7 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference rhq:ifc_3hsdT0jj9IORr8nG7OKKfK .
+
+rhq:Level_2_diffuser_south_1 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference rhq:ifc_3gorFNu_DP1vFY42sAJvR9 .
+
+rhq:Level_2_diffuser_south_2 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference rhq:ifc_03LOUOxXjHNA7IZwKxPB8d .
+
+rhq:Level_2_diffuser_south_3 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_3F$ZCc0VjI78Y5LDOkRpHh> .
+
+rhq:Level_2_diffuser_south_4 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference rhq:ifc_0LNu7nyxzGwQdHdqfjL5xK .
+
+rhq:Level_2_diffuser_south_5 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_1vG$r19tjTh9G5AqaT8kH$> .
+
+rhq:Level_2_diffuser_south_6 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference rhq:ifc_22CAbG1CjKCfO56lcY1yxm .
+
+rhq:Level_2_diffuser_south_7 a brick:Diffuser ;
+    brick:feeds rhq:Level_2_offices ;
+    ref:hasExternalReference rhq:ifc_1Tc3TL2tTJDxzX2yL4Wvuz .
+
+rhq:Level_3_diffuser_north_1 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference rhq:ifc_2S8zRvRDPToQfsBnicx4P9 .
+
+rhq:Level_3_diffuser_north_2 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference rhq:ifc_1NnEC6wZLJ_gXiQxoRxuXW .
+
+rhq:Level_3_diffuser_north_3 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_0PlJI7MdbOovA7$N7QN9_U> .
+
+rhq:Level_3_diffuser_north_4 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_10y8Bmtn1OyPzdMxiMYT$a> .
+
+rhq:Level_3_diffuser_north_5 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_1ELZtbTs1QjvHv0$poOgeu> .
+
+rhq:Level_3_diffuser_north_6 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference rhq:ifc_26NVDwQsTQxA22MaZssF62 .
+
+rhq:Level_3_diffuser_north_7 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference rhq:ifc_3tbS5jdwLQwwNL0nPxn0ZL .
+
+rhq:Level_3_diffuser_south_1 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference rhq:ifc_3tuodKBXjRi8TGUJSCyhxi .
+
+rhq:Level_3_diffuser_south_2 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_1$Fr6daJPPd9gGko0IHRQs> .
+
+rhq:Level_3_diffuser_south_3 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference rhq:ifc_3ml7F49XXUWA2xX_1ckuVj .
+
+rhq:Level_3_diffuser_south_4 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference rhq:ifc_2kjTO_QoTOFvznJs4hI8Tw .
+
+rhq:Level_3_diffuser_south_5 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference rhq:ifc_33rresx1XGexJlajlH4LKK .
+
+rhq:Level_3_diffuser_south_6 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference <urn:rheinhafen-quarter#ifc_1gskh2tG5Lmv$I006r0xA4> .
+
+rhq:Level_3_diffuser_south_7 a brick:Diffuser ;
+    brick:feeds rhq:Level_3_offices ;
+    ref:hasExternalReference rhq:ifc_2hAaRJUf5PNu2wktGj0grV .
+
+rhq:ifc_00ARMLaozSmeBkvmiumQSQ a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "00ARMLaozSmeBkvmiumQSQ" .
+
+rhq:ifc_03LOUOxXjHNA7IZwKxPB8d a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "03LOUOxXjHNA7IZwKxPB8d" .
+
+rhq:ifc_04OeQWvg9HvwyAvkBxuu4W a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "04OeQWvg9HvwyAvkBxuu4W" .
+
+<urn:rheinhafen-quarter#ifc_06G$Y$1fbKEunclbgTOrRU> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "06G$Y$1fbKEunclbgTOrRU" .
+
+rhq:ifc_0LNu7nyxzGwQdHdqfjL5xK a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "0LNu7nyxzGwQdHdqfjL5xK" .
+
+<urn:rheinhafen-quarter#ifc_0PlJI7MdbOovA7$N7QN9_U> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "0PlJI7MdbOovA7$N7QN9_U" .
+
+rhq:ifc_0Zb5qDYtPIIx8EYLtsAsqu a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "0Zb5qDYtPIIx8EYLtsAsqu" .
+
+rhq:ifc_0bNCn2evTV0QjiTGkC5Cbo a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "0bNCn2evTV0QjiTGkC5Cbo" .
+
+rhq:ifc_0bl9UqYi5LoxsgbeLYnoP5 a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "0bl9UqYi5LoxsgbeLYnoP5" .
+
+rhq:ifc_0lbbfyKDXNjwMoph2LmQAY a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "0lbbfyKDXNjwMoph2LmQAY" .
+
+rhq:ifc_0nGwwjbRjQEfrqmZvB2yUN a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "0nGwwjbRjQEfrqmZvB2yUN" .
+
+<urn:rheinhafen-quarter#ifc_1$Fr6daJPPd9gGko0IHRQs> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1$Fr6daJPPd9gGko0IHRQs" .
+
+<urn:rheinhafen-quarter#ifc_10y8Bmtn1OyPzdMxiMYT$a> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "10y8Bmtn1OyPzdMxiMYT$a" .
+
+rhq:ifc_198eMNeF1Sy9NjLaK_Wkby a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "198eMNeF1Sy9NjLaK_Wkby" .
+
+<urn:rheinhafen-quarter#ifc_1ELZtbTs1QjvHv0$poOgeu> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1ELZtbTs1QjvHv0$poOgeu" .
+
+rhq:ifc_1JPRgjWCrKJAeh7S2QJdGI a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1JPRgjWCrKJAeh7S2QJdGI" .
+
+rhq:ifc_1NnEC6wZLJ_gXiQxoRxuXW a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1NnEC6wZLJ_gXiQxoRxuXW" .
+
+rhq:ifc_1OY1Gj5AvLBg3_g5Q4gMWv a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1OY1Gj5AvLBg3_g5Q4gMWv" .
+
+<urn:rheinhafen-quarter#ifc_1PBjdZw_jT1R$nedv8TTRx> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1PBjdZw_jT1R$nedv8TTRx" .
+
+rhq:ifc_1TbMUUPFvNX862LNPGHRL7 a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1TbMUUPFvNX862LNPGHRL7" .
+
+rhq:ifc_1Tc3TL2tTJDxzX2yL4Wvuz a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1Tc3TL2tTJDxzX2yL4Wvuz" .
+
+rhq:ifc_1ZudrhSxnUrvP3PAsM93Fl a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1ZudrhSxnUrvP3PAsM93Fl" .
+
+<urn:rheinhafen-quarter#ifc_1gskh2tG5Lmv$I006r0xA4> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1gskh2tG5Lmv$I006r0xA4" .
+
+<urn:rheinhafen-quarter#ifc_1nR8f2$MnMp9m6W_hmTvG_> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1nR8f2$MnMp9m6W_hmTvG_" .
+
+<urn:rheinhafen-quarter#ifc_1vG$r19tjTh9G5AqaT8kH$> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "1vG$r19tjTh9G5AqaT8kH$" .
+
+rhq:ifc_22CAbG1CjKCfO56lcY1yxm a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "22CAbG1CjKCfO56lcY1yxm" .
+
+rhq:ifc_26NVDwQsTQxA22MaZssF62 a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "26NVDwQsTQxA22MaZssF62" .
+
+rhq:ifc_2S8zRvRDPToQfsBnicx4P9 a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "2S8zRvRDPToQfsBnicx4P9" .
+
+<urn:rheinhafen-quarter#ifc_2cZ79uHqvUkgcUYh$HEc8x> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "2cZ79uHqvUkgcUYh$HEc8x" .
+
+rhq:ifc_2ejS5027XPUu9LHdjSkAMc a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "2ejS5027XPUu9LHdjSkAMc" .
+
+rhq:ifc_2fhwnye7zTeOAN18w2dvZg a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "2fhwnye7zTeOAN18w2dvZg" .
+
+rhq:ifc_2hAaRJUf5PNu2wktGj0grV a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "2hAaRJUf5PNu2wktGj0grV" .
+
+rhq:ifc_2kjTO_QoTOFvznJs4hI8Tw a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "2kjTO_QoTOFvznJs4hI8Tw" .
+
+<urn:rheinhafen-quarter#ifc_3$55dcc_fI9Ph_NI_QTSqU> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "3$55dcc_fI9Ph_NI_QTSqU" .
+
+rhq:ifc_33rresx1XGexJlajlH4LKK a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "33rresx1XGexJlajlH4LKK" .
+
+<urn:rheinhafen-quarter#ifc_3F$ZCc0VjI78Y5LDOkRpHh> a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "3F$ZCc0VjI78Y5LDOkRpHh" .
+
+rhq:ifc_3gorFNu_DP1vFY42sAJvR9 a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "3gorFNu_DP1vFY42sAJvR9" .
+
+rhq:ifc_3hsdT0jj9IORr8nG7OKKfK a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "3hsdT0jj9IORr8nG7OKKfK" .
+
+rhq:ifc_3lafTKk_5T0BHaOuVS21UA a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "3lafTKk_5T0BHaOuVS21UA" .
+
+rhq:ifc_3ml7F49XXUWA2xX_1ckuVj a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "3ml7F49XXUWA2xX_1ckuVj" .
+
+rhq:ifc_3tbS5jdwLQwwNL0nPxn0ZL a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "3tbS5jdwLQwwNL0nPxn0ZL" .
+
+rhq:ifc_3tuodKBXjRi8TGUJSCyhxi a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "3tuodKBXjRi8TGUJSCyhxi" .
+
+rhq:ifc_3zEaIwA7rK1e_KCyEn_a2l a ref:IFCReference ;
+    ref:hasIfcProjectReference "MEC-03-handover.ifc" ;
+    ref:ifcGlobalID "3zEaIwA7rK1e_KCyEn_a2l" .
+
+rhq:Level_1_offices a brick:HVAC_Zone ;
+    brick:hasPoint rhq:Level1_ZAT .
+
+rhq:Level_2_offices a brick:HVAC_Zone ;
+    brick:hasPoint rhq:Level2_ZAT .
+
+rhq:Level_3_offices a brick:HVAC_Zone ;
+    brick:hasPoint rhq:Level3_ZAT .
+

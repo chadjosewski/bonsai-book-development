@@ -1,0 +1,56 @@
+Line,From,To,Route,Valves,Description
+400-PG-1001-C1-N,bl:BL-INLET,V-101/in,direct@1.2,ball@end;inst:PT-1001,Gathering line from the battery limit to the pig receiver
+400-PG-1002-C1-N,V-101/out,V-102/in,direct@4.0,ball@start,Pig receiver to slug catcher
+300-PG-1003-C1-N,V-102/gas,V-103/in,rack-upper,ball@start;inst:PT-1003,Slug catcher gas to inlet separator
+100-PG-1004-C1-N,V-102/liquid,V-103/liquid in,rack-lower,ball@start,Slug catcher liquids to inlet separator
+100-CO-1005-C1-N,V-103/condensate,cv:LV-1005,direct@0.4,ball@end,Separator condensate to its level control valve
+100-CO-1006-A1-N,cv:LV-1005,T-602/in,direct@7.8,gate@end;tee:TEE-1006@x=70.0:DOWN,Condensate to tank 2
+100-CO-1009-A1-N,tee:TEE-1006,T-601/in,direct@6.9,gate@start,Condensate to tank 1
+80-PW-1007-C1-N,V-103/water,cv:LV-1007,direct@0.4:yx,ball@end,Separator water to its level control valve
+80-PW-1008-A1-N,cv:LV-1007,T-603/in,direct@7.2,gate@end,Produced water to its tank
+300-PG-1010-C1-N,V-103/gas,cap:CAP-1010,direct@5.3,ball@start;tee:TEE-2001@x=62.0:DOWN;tee:TEE-2002@x=61.35:DOWN;inst:PT-1010,Separator gas to the suction header
+300-PG-2001-C1-N,tee:TEE-2001,V-201A/in,direct@2.5,ball@end,Suction to scrubber A
+300-PG-2002-C1-N,tee:TEE-2002,V-201B/in,direct@3.5:yx,ball@end,Suction to scrubber B
+300-PG-2003-C1-N,V-201A/out,K-201A/suction,direct@4.8,ball@end,Scrubber A to compressor A
+300-PG-2004-C1-N,V-201B/out,K-201B/suction,direct@4.8,ball@end,Scrubber B to compressor B
+250-PG-2005-B1-N,K-201A/discharge,E-201A/in,rack-lower,check@start;gate@start,Compressor A discharge to aftercooler A
+250-PG-2006-B1-N,K-201B/discharge,E-201B/in,rack-lower,check@start;ball@start,Compressor B discharge to aftercooler B
+250-PG-2007-B1-N,E-201A/out,tee:TEE-3001A,direct@3.5,ball@start,Aftercooler A to the discharge header
+250-PG-2008-B1-N,E-201B/out,tee:TEE-3001B,direct@4.4,ball@start,Aftercooler B to the discharge header
+300-PG-3001-B1-N,cap:CAP-3001,C-301/gas in,direct@1.5,tee:TEE-3001A@x=60.5:UP;tee:TEE-3001B@x=61.5:UP;inst:TT-3001,Discharge header to the glycol contactor
+300-PG-3002-B1-N,C-301/gas out,E-301/in,direct@11.5,ball@start;inst:PT-3002,Contactor gas to the gas/glycol exchanger
+300-PG-4001-B1-N,E-301/out,cap:CAP-4001,rack-lower,ball@start;tee:TEE-4002@x=85.7:DOWN;tee:TEE-4003@x=86.5:DOWN;tee:TEE-6001@x=88.3:UP,Dry gas header to the meter runs
+300-PG-4002-B1-N,tee:TEE-4002,FT-401A/in,direct@2.9,ball@end,Meter run A inlet
+300-PG-4003-B1-N,tee:TEE-4003,FT-401B/in,direct@2.2:yx,ball@end,Meter run B inlet
+300-PG-4004-B1-N,FT-401B/out,V-501/in,direct@3.0,ball@start;tee:TEE-4005@x=94.0:UP;inst:FT-4004,Metered gas to the pig launcher
+300-PG-4005-B1-N,FT-401A/out,tee:TEE-4005,direct@4.6,ball@start,Meter run A outlet
+300-PG-5001-B1-N,V-501/out,bl:BL-EXPORT,direct@1.2,ball@start;inst:PT-5001,Export line to the battery limit
+50-TG-3003-B1-H,X-302/lean out,C-301/lean TEG,direct@10.4,check@end;ball@end,Lean TEG to the contactor
+50-TG-3004-B1-H,C-301/rich TEG,cv:LV-3004,direct@0.8,ball@start,Rich TEG to its level control valve
+50-TG-3005-A1-H,cv:LV-3004,X-302/rich in,direct@0.8:xy,gate@end,Rich TEG to regeneration
+50-FG-6001-B1-N,tee:TEE-6001,cv:PV-6001,direct@6.6,ball@start,Fuel gas take-off to the letdown valve
+50-FG-6002-A1-N,cv:PV-6001,V-902/in,direct@1.5,gate@end;inst:PT-6001,Fuel gas to the scrubber
+50-FG-6003-A1-N,V-902/out,K-201A/fuel,rack-upper,gate@start;tee:TEE-6004@x=56.0:DOWN;tee:TEE-6005@x=80.0:DOWN,Fuel gas header
+25-FG-6004-A1-N,tee:TEE-6004,K-201B/fuel,direct@4.6:yx,ball@end,Fuel gas to compressor B
+25-FG-6005-A1-N,tee:TEE-6005,X-302/fuel,direct@4.0,ball@end,Fuel gas to the reboiler
+100-CO-6011-A1-N,T-601/out,P-601A/suction,direct@0.3,gate@start,Tank 1 to loading pump A
+100-CO-6012-A1-N,T-602/out,P-601B/suction,direct@0.3,gate@start,Tank 2 to loading pump B
+80-PW-6013-A1-N,T-603/out,P-603/suction,direct@0.3,gate@start,Water tank to its loading pump
+80-CO-6021-A1-N,P-601A/discharge,bl:BL-LOAD-1,direct@0.6,check@start;gate@end,Condensate loading point 1
+80-CO-6022-A1-N,P-601B/discharge,bl:BL-LOAD-2,direct@0.6,check@start;gate@end,Condensate loading point 2
+80-PW-6023-A1-N,P-603/discharge,bl:BL-LOAD-3,direct@0.6,check@start;gate@end,Produced water loading point
+80-FL-7010-A1-N,psv:PSV-1021,tee:TEE-7010,direct@8.0,,Slug catcher relief to the flare header
+80-FL-7011-A1-N,psv:PSV-1031,tee:TEE-7011,direct@8.0,,Separator relief to the flare header
+80-FL-7012-A1-N,psv:PSV-2011A,tee:TEE-7012,direct@8.0,,Scrubber A relief to the flare header
+80-FL-7013-A1-N,psv:PSV-2011B,tee:TEE-7013,direct@8.0,,Scrubber B relief to the flare header
+80-FL-7014-A1-N,psv:PSV-3011,tee:TEE-7014,direct@11.0,,Contactor relief to the flare header
+300-FL-7001-A1-N,cap:CAP-7001,V-701/in,rack-upper,tee:TEE-7011@x=40.5:UP;tee:TEE-7010@x=43.0:UP;tee:TEE-7012@x=65.0:UP;tee:TEE-7013@x=66.0:UP;tee:TEE-7014@x=75.0:UP,Flare header to the knock-out drum
+300-FL-7002-A1-N,V-701/out,FL-701/in,direct@5.5,,Knock-out drum to the flare
+100-DR-8001-A1-N,cap:CAP-8001,V-801/in,direct@-1.2,tee:TEE-8011@x=46.0:UP;tee:TEE-8012@x=45.0:UP;tee:TEE-8013@x=64.0:UP;tee:TEE-8014@x=66.8:UP;tee:TEE-8015@x=74.0:UP,Closed drain header to the drain drum
+50-DR-8011-A1-N,V-102/drain,tee:TEE-8011,direct@-0.6,gate@start,Slug catcher drain
+50-DR-8012-A1-N,V-103/drain,tee:TEE-8012,direct@-0.6,gate@start,Separator drain
+50-DR-8013-A1-N,V-201A/drain,tee:TEE-8013,direct@-0.6,gate@start,Scrubber A drain
+50-DR-8014-A1-N,V-201B/drain,tee:TEE-8014,direct@-0.6,gate@start,Scrubber B drain
+50-DR-8015-A1-N,C-301/drain,tee:TEE-8015,direct@-0.6,gate@start,Contactor drain
+25-IA-9001-G1-N,X-901/out,V-901/in,direct@1.0,ball@end,Instrument air to the receiver
+25-IA-9002-G1-N,V-901/out,cap:CAP-9002,rack-upper,ball@start,Instrument air header

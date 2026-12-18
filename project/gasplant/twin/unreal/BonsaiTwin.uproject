@@ -1,0 +1,11 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Bonsai for Blender: In Practice, Chapter 112: the twin in Unreal Engine",
+	"Plugins": [
+		{"Name": "USDImporter", "Enabled": true},
+		{"Name": "PythonScriptPlugin", "Enabled": true},
+		{"Name": "EditorScriptingUtilities", "Enabled": true}
+	]
+}

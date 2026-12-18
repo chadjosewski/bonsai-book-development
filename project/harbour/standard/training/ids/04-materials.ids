@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+    <info>
+        <title>Exercise 4: material data</title>
+        <version>1.0</version>
+        <author>training@kmu-architekten.example</author>
+        <date>2027-01-04</date>
+    </info>
+    <specifications>
+        <specification name="Materials have a density" ifcVersion="IFC4" description="Every material has its MassDensity, in kg/m³, between 5 and 25,000 (Chapter 24).">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCMATERIAL</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCMASSDENSITYMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_MaterialCommon</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>MassDensity</simpleValue>
+                    </baseName>
+                    <value>
+                        <xs:restriction base="xs:double">
+                            <xs:minInclusive value="5"/>
+                            <xs:maxInclusive value="25000"/>
+                        </xs:restriction>
+                    </value>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Materials have a thermal conductivity" ifcVersion="IFC4" description="Every material has its ThermalConductivity (Chapter 24).">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCMATERIAL</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCTHERMALCONDUCTIVITYMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_MaterialThermal</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>ThermalConductivity</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+    </specifications>
+</ids>

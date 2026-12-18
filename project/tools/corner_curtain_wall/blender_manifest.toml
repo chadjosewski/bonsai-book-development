@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "corner_curtain_wall"
+version = "1.1.2"
+name = "Corner Curtain Wall"
+tagline = "Curtain walls that turn their corners in glass, for Bonsai"
+maintainer = "KMU Architekten <coordination@kmu-architekten.example>"
+type = "add-on"
+website = "https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/tools/corner_curtain_wall"
+tags = ["Object", "Modeling"]
+
+blender_version_min = "5.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "/tests/", ".*", "*.zip"]

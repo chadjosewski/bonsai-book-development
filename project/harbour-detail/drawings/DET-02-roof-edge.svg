@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420.0mm" height="297.0mm" viewBox="0 0 420.0 297.0" font-family="Helvetica, Arial, sans-serif">
+<rect width="420.0" height="297.0" fill="#ffffff"/>
+<defs>
+<pattern id="diagonal" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.5" stroke="#5a2a1a" stroke-width="0.25"/></pattern>
+<pattern id="dots" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.25" fill="#444444"/></pattern>
+<pattern id="wave" width="4" height="2" patternUnits="userSpaceOnUse"><path d="M0,1 Q1,0 2,1 T4,1" fill="none" stroke="#7a6a30" stroke-width="0.2"/></pattern>
+<pattern id="grain" width="3" height="1.2" patternUnits="userSpaceOnUse"><line x1="0" y1="0.6" x2="3" y2="0.6" stroke="#6a4a20" stroke-width="0.2"/></pattern>
+</defs>
+<style>text { font-size: 2.8px; } .title { font-weight: bold; }</style>
+<path d="M 112.50,184.00 L 112.50,74.00 L 120.50,74.00 L 128.50,74.00 L 128.50,184.00 L 128.50,214.00 L 112.50,214.00 L 112.50,184.00 Z" fill="#fee798" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 112.50,184.00 L 112.50,74.00 L 120.50,74.00 L 128.50,74.00 L 128.50,184.00 L 128.50,214.00 L 112.50,214.00 L 112.50,184.00 Z" fill="url(#wave)" fill-rule="evenodd" stroke="none"/>
+<path d="M 111.50,184.00 L 111.50,74.00 L 112.00,74.00 L 112.50,74.00 L 112.50,184.00 L 112.50,214.00 L 111.50,214.00 L 111.50,184.00 Z" fill="#ffffff" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 156.50,173.75 L 156.50,173.50 L 216.50,173.50 L 216.50,174.00 L 156.50,174.00 L 156.50,173.75 Z" fill="#1a1a1a" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 156.50,161.50 L 156.50,149.50 L 216.50,149.50 L 216.50,173.50 L 156.50,173.50 L 156.50,161.50 Z" fill="#ffffff" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 156.50,161.50 L 156.50,149.50 L 216.50,149.50 L 216.50,173.50 L 156.50,173.50 L 156.50,161.50 Z" fill="url(#wave)" fill-rule="evenodd" stroke="none"/>
+<path d="M 156.50,149.00 L 156.50,148.50 L 216.50,148.50 L 216.50,149.50 L 156.50,149.50 L 156.50,149.00 Z" fill="#37373a" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 156.50,147.25 L 156.50,146.00 L 216.50,146.00 L 216.50,148.50 L 156.50,148.50 L 156.50,147.25 Z" fill="#5d5d63" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 186.50,142.00 L 186.50,138.00 L 216.50,138.00 L 216.50,146.00 L 186.50,146.00 L 186.50,142.00 Z" fill="#7d6c54" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 186.50,142.00 L 186.50,138.00 L 216.50,138.00 L 216.50,146.00 L 186.50,146.00 L 186.50,142.00 Z" fill="url(#dots)" fill-rule="evenodd" stroke="none"/>
+<path d="M 156.50,142.00 L 156.50,138.00 L 171.50,138.00 L 186.50,138.00 L 186.50,142.00 L 186.50,146.00 L 171.50,146.00 L 156.50,146.00 L 156.50,142.00 Z" fill="#beb8ac" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 156.50,142.00 L 156.50,138.00 L 171.50,138.00 L 186.50,138.00 L 186.50,142.00 L 186.50,146.00 L 171.50,146.00 L 156.50,146.00 L 156.50,142.00 Z" fill="url(#dots)" fill-rule="evenodd" stroke="none"/>
+<path d="M 148.50,123.75 L 148.50,74.00 L 152.00,74.00 L 155.50,74.00 L 155.50,123.75 L 155.50,173.50 L 152.00,173.50 L 148.50,173.50 L 148.50,123.75 Z" fill="#b5f0ff" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 148.50,123.75 L 148.50,74.00 L 152.00,74.00 L 155.50,74.00 L 155.50,123.75 L 155.50,173.50 L 152.00,173.50 L 148.50,173.50 L 148.50,123.75 Z" fill="url(#wave)" fill-rule="evenodd" stroke="none"/>
+<path d="M 155.50,74.00 L 142.50,74.00 L 128.50,74.00 L 128.50,73.50 L 128.50,73.00 L 142.50,73.00 L 155.50,73.00 L 156.00,73.00 L 156.50,73.00 L 156.50,73.50 L 156.50,74.00 L 156.50,110.75 L 156.50,148.50 L 156.00,148.50 L 155.50,148.50 L 155.50,110.75 L 155.50,74.00 Z" fill="#37373a" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 107.50,76.00 L 107.50,70.00 L 107.50,64.00 L 133.50,65.30 L 159.50,66.60 L 159.50,69.60 L 159.50,72.60 L 159.35,72.60 L 159.20,72.60 L 159.20,69.75 L 159.20,66.90 L 133.50,65.60 L 107.80,64.30 L 107.80,70.15 L 107.80,76.00 L 107.65,76.00 L 107.50,76.00 Z" fill="#1a1a1a" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 130.50,70.50 L 130.50,68.00 L 142.50,68.00 L 154.50,68.00 L 154.50,70.50 L 154.50,73.00 L 142.50,73.00 L 130.50,73.00 L 130.50,70.50 Z" fill="#caa172" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 130.50,70.50 L 130.50,68.00 L 142.50,68.00 L 154.50,68.00 L 154.50,70.50 L 154.50,73.00 L 142.50,73.00 L 130.50,73.00 L 130.50,70.50 Z" fill="url(#grain)" fill-rule="evenodd" stroke="none"/>
+<path d="M 107.90,69.01 L 107.90,65.53 L 118.95,65.53 L 130.00,65.53 L 130.00,69.01 L 130.00,72.50 L 118.95,72.50 L 107.90,72.50 L 107.90,69.01 Z" fill="#6c6f72" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 148.50,188.00 L 148.50,174.00 L 216.50,174.00 L 216.50,202.00 L 148.50,202.00 L 148.50,188.00 Z" fill="#cacac4" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 148.50,188.00 L 148.50,174.00 L 216.50,174.00 L 216.50,202.00 L 148.50,202.00 L 148.50,188.00 Z" fill="url(#dots)" fill-rule="evenodd" stroke="none"/>
+<path d="M 128.50,184.00 L 128.50,74.00 L 138.50,74.00 L 148.50,74.00 L 148.50,184.00 L 148.50,214.00 L 128.50,214.00 L 128.50,184.00 Z" fill="#cacac4" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
+<path d="M 128.50,184.00 L 128.50,74.00 L 138.50,74.00 L 148.50,74.00 L 148.50,184.00 L 148.50,214.00 L 128.50,214.00 L 128.50,184.00 Z" fill="url(#dots)" fill-rule="evenodd" stroke="none"/>
+<circle cx="118.95" cy="67.27" r="0.6" fill="#c0392b"/>
+<polyline points="118.95,67.27 314.00,28.00 318.00,28.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="29.00">Cleat, aluminium</text>
+<circle cx="142.50" cy="69.25" r="0.6" fill="#c0392b"/>
+<polyline points="142.50,69.25 314.00,45.69 318.00,45.69" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="46.69">Timber batten</text>
+<circle cx="107.65" cy="69.88" r="0.6" fill="#c0392b"/>
+<polyline points="107.65,69.88 314.00,63.38 318.00,63.38" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="64.38">Coping, aluminium 3 mm,</text>
+<text x="320.0" y="67.98">fall 5 % inwards, drip</text>
+<circle cx="156.00" cy="92.38" r="0.6" fill="#c0392b"/>
+<polyline points="156.00,92.38 314.00,81.08 318.00,81.08" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="82.08">Bitumen membrane, two layers,</text>
+<text x="320.0" y="85.68">turned up and over</text>
+<circle cx="112.00" cy="129.00" r="0.6" fill="#c0392b"/>
+<polyline points="112.00,129.00 314.00,98.77 318.00,98.77" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="99.77">Render, silicone, 10</text>
+<circle cx="120.50" cy="129.00" r="0.6" fill="#c0392b"/>
+<polyline points="120.50,129.00 314.00,116.46 318.00,116.46" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="117.46">ETICS, mineral wool 160</text>
+<circle cx="138.50" cy="129.00" r="0.6" fill="#c0392b"/>
+<polyline points="138.50,129.00 314.00,134.15 318.00,134.15" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="135.15">Concrete wall 200</text>
+<text x="320.0" y="138.75">and upstand</text>
+<circle cx="171.50" cy="140.00" r="0.6" fill="#c0392b"/>
+<polyline points="171.50,140.00 314.00,151.85 318.00,151.85" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="152.85">Gravel strip 300</text>
+<circle cx="201.50" cy="140.00" r="0.6" fill="#c0392b"/>
+<polyline points="201.50,140.00 314.00,169.54 318.00,169.54" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="170.54">Extensive substrate 80</text>
+<circle cx="186.50" cy="146.63" r="0.6" fill="#c0392b"/>
+<polyline points="186.50,146.63 314.00,187.23 318.00,187.23" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="188.23">Drainage board 25</text>
+<circle cx="152.00" cy="148.63" r="0.6" fill="#c0392b"/>
+<polyline points="152.00,148.63 314.00,204.92 318.00,204.92" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="205.92">XPS 80</text>
+<circle cx="186.50" cy="155.50" r="0.6" fill="#c0392b"/>
+<polyline points="186.50,155.50 314.00,222.62 318.00,222.62" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="223.62">EPS 240, to falls</text>
+<circle cx="182.50" cy="181.00" r="0.6" fill="#c0392b"/>
+<polyline points="182.50,181.00 314.00,240.31 318.00,240.31" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="241.31">Roof slab 280</text>
+<rect x="30.00" y="275.0" width="10.00" height="1.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.2"/>
+<text x="30.00" y="273.5" text-anchor="middle">0</text>
+<rect x="40.00" y="275.0" width="10.00" height="1.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="0.2"/>
+<text x="40.00" y="273.5" text-anchor="middle">100</text>
+<rect x="50.00" y="275.0" width="10.00" height="1.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.2"/>
+<text x="50.00" y="273.5" text-anchor="middle">200</text>
+<rect x="60.00" y="275.0" width="10.00" height="1.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="0.2"/>
+<text x="60.00" y="273.5" text-anchor="middle">300</text>
+<text x="70.00" y="273.5" text-anchor="middle">400 mm</text>
+<text x="30.0" y="281.0">SCALE 1:10 AT A3. SECTION AT x = 9.825, LOOKING WEST; OUTSIDE ON THE LEFT</text>
+<rect x="300.0" y="262.0" width="112.0" height="28.0" fill="none" stroke="#1a1a1a" stroke-width="0.4"/>
+<text x="303.0" y="268.0" class="title">RHEINHAFEN QUARTER</text>
+<text x="303.0" y="274.0" class="title">ROOF EDGE, SOUTH PARAPET</text>
+<text x="303.0" y="280.0" class="">RHQ-A-DE-0201, drawn from DET-02-roof-edge.ifc</text>
+<text x="303.0" y="286.0" class="">Fictional project for a book. Not for construction.</text>
+</svg>

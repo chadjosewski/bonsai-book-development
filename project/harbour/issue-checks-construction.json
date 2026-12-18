@@ -1,0 +1,27 @@
+{
+  "ids": [
+    "ids/RHQ-EIR-construction.ids"
+  ],
+  "georeferencing": {
+    "CRS": "EPSG:25832",
+    "Eastings": 451560.0,
+    "Northings": 5429027.5,
+    "OrthogonalHeight": 107.5,
+    "XAxisAbscissa": 0.999194395,
+    "XAxisOrdinate": -0.040131793,
+    "Scale": 1.0
+  },
+  "brief_areas": {
+    "tolerance_percent": 5,
+    "sizes": {
+      "2-room apartment": 66.0,
+      "3-room apartment": 88.0,
+      "4-room apartment": 120.0
+    },
+    "agreed": {
+      "04.05": 58.4,
+      "05.05": 58.4
+    },
+    "agreed_note": "2026-12-17: the west 2-room apartments give 5.8 m² to the office risers' shaft (ARC-32); the client accepted (BRIEF.md § 3)."
+  }
+}

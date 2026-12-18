@@ -1,0 +1,112 @@
+{
+ "note": "Render-only assets for detail_layer.py: flange proportions after ASME B16.5 Class 300, rounded; colours for painted parts. Not a catalogue.",
+ "views": [
+  "02-compression-and-the-rack",
+  "05-compressor-a-valves"
+ ],
+ "od": {
+  "15": 21.3,
+  "20": 26.7,
+  "25": 33.4,
+  "40": 48.3,
+  "50": 60.3,
+  "80": 88.9,
+  "100": 114.3,
+  "150": 168.3,
+  "200": 219.1,
+  "250": 273.1,
+  "300": 323.9,
+  "400": 406.4
+ },
+ "flanges": {
+  "15": {
+   "od": 95,
+   "thickness": 15,
+   "bolts": 4,
+   "bolt": 16
+  },
+  "20": {
+   "od": 117,
+   "thickness": 16,
+   "bolts": 4,
+   "bolt": 16
+  },
+  "25": {
+   "od": 124,
+   "thickness": 18,
+   "bolts": 4,
+   "bolt": 16
+  },
+  "40": {
+   "od": 156,
+   "thickness": 21,
+   "bolts": 4,
+   "bolt": 20
+  },
+  "50": {
+   "od": 165,
+   "thickness": 22,
+   "bolts": 8,
+   "bolt": 16
+  },
+  "80": {
+   "od": 210,
+   "thickness": 29,
+   "bolts": 8,
+   "bolt": 20
+  },
+  "100": {
+   "od": 254,
+   "thickness": 32,
+   "bolts": 8,
+   "bolt": 20
+  },
+  "150": {
+   "od": 318,
+   "thickness": 37,
+   "bolts": 12,
+   "bolt": 20
+  },
+  "200": {
+   "od": 381,
+   "thickness": 41,
+   "bolts": 12,
+   "bolt": 22
+  },
+  "250": {
+   "od": 445,
+   "thickness": 48,
+   "bolts": 16,
+   "bolt": 27
+  },
+  "300": {
+   "od": 521,
+   "thickness": 51,
+   "bolts": 16,
+   "bolt": 30
+  },
+  "400": {
+   "od": 648,
+   "thickness": 59,
+   "bolts": 20,
+   "bolt": 30
+  }
+ },
+ "paint": {
+  "control": [
+   0.75,
+   0.55,
+   0.1
+  ],
+  "relief": [
+   0.7,
+   0.12,
+   0.1
+  ],
+  "cage": [
+   0.85,
+   0.7,
+   0.1
+  ]
+ }
+}

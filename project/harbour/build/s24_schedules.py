@@ -1,0 +1,93 @@
+"""ARC, step 24: schedules, and the ironmonger's hardware sets back on the door types (BRIEF.md § 9).
+
+Writes the door schedule (one row per door type, with the marks of its doors) and the room schedule (every space
+with its DIN 277 group and area) as spreadsheets in schedules/, and puts both on sheet A-601. The
+door types' KMU_Door.HardwareSet comes back from the ironmonger, Beschlag Hoffmann, in the sheet
+exchange/RHQ-hardware-from-ironmonger.ods (written here as they returned it) and is applied to the
+types. Chapter 64 does it with Spreadsheet Import/Export.
+
+Licence: GPL-3.0-or-later.
+"""
+import pathlib
+import sys
+
+import ifcopenshell.api.pset
+import ifcopenshell.util.classification
+import ifcopenshell.util.element
+import pandas
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "build"))
+import drawings  # noqa: E402
+import layouts  # noqa: E402
+import s22_titleblock  # noqa: E402
+
+CHECKPOINT = "ARC-24-schedules"
+HARDWARE = {"D-100-210": "HS-01", "D-129-230": "HS-02", "D-135-230": "HS-03", "DP-100-210": "HS-04"}
+
+
+def write_schedules(model, root):
+    """The door and room schedules, from the model as it is now (step 33 writes them again at the issue).
+
+    Doors: one row per type, with the marks of its doors and its hardware set. Rooms: a row per space,
+    except that an apartment divided into rooms (step 29) is one row, its IfcZone: its rooms' net
+    areas added, at one decimal, so the schedule and the area check (Chapter 57) give the same figure."""
+    door_types = sorted(model.by_type("IfcDoorType"), key=lambda t: t.Name)
+    doors = pandas.DataFrame([{
+        "Type": t.Name,
+        "Marks": ", ".join(sorted(d.Tag for d in t.Types[0].RelatedObjects if d.Tag)),
+        "Width (m)": round(t.Types[0].RelatedObjects[0].OverallWidth, 2),
+        "Fire rating": ifcopenshell.util.element.get_pset(t, "Pset_DoorCommon", "FireRating"),
+        "Security": ", ".join(ifcopenshell.util.element.get_pset(t, "KMU_Door", "SecurityClass") or []),
+        "Hardware set": ifcopenshell.util.element.get_pset(t, "KMU_Door", "HardwareSet") or HARDWARE.get(t.Name)}
+        for t in door_types])
+    # Each column as wide as its longest entry, and a type's marks over continuation rows: in one cell,
+    # D-100-210's forty-odd marks ran under the columns beside it.
+    drawings.write_schedule(doors, root / "schedules" / "door-schedule.ods", wrap=["Marks"], limit=30)
+
+    def area(space):
+        return ifcopenshell.util.element.get_pset(space, "Qto_SpaceBaseQuantities", "NetFloorArea") or 0.0
+
+    def codes(spaces, uniclass=True):
+        return ", ".join(sorted({r.Identification for s in spaces for r in ifcopenshell.util.classification.get_references(s)
+                                 if uniclass or not r.Identification.startswith("SL_")}))
+
+    rows, grouped = [], set()
+    for zone in model.by_type("IfcZone"):
+        rooms = [o for rel in zone.IsGroupedBy for o in rel.RelatedObjects if o.is_a("IfcSpace")]
+        if not rooms:
+            continue
+        grouped.update(rooms)
+        rows.append({"Room": zone.Name, "Use": f"{zone.LongName} ({len(rooms)} rooms)",
+                     "Codes": codes(rooms, uniclass=False), "Area (m²)": round(sum(area(r) for r in rooms), 1)})
+    for space in model.by_type("IfcSpace"):
+        if space not in grouped:
+            rows.append({"Room": space.Name, "Use": space.LongName, "Codes": codes([space]),
+                         "Area (m²)": round(area(space), 1)})
+    # An apartment's row has its rooms' DIN 277 groups only: their Uniclass codes, one per room type, made
+    # a list of seven codes on every apartment row. The rooms keep theirs in the model.
+    drawings.write_schedule(pandas.DataFrame(sorted(rows, key=lambda r: r["Room"])),
+                            root / "schedules" / "room-schedule.ods", wrap=["Codes"], limit=30)
+
+
+def build(model):
+    root = layouts.ROOT
+    door_types = sorted(model.by_type("IfcDoorType"), key=lambda t: t.Name)
+
+    # The ironmonger's reply: the sheet KMU sent, GlobalId and type, with the hardware set filled in.
+    reply = pandas.DataFrame([{"GlobalId": t.GlobalId, "Type": t.Name, "Hardware set": HARDWARE[t.Name]}
+                              for t in door_types])
+    reply.to_excel(root / "exchange" / "RHQ-hardware-from-ironmonger.ods", index=False, engine="odf")
+    for t in door_types:
+        pset = ifcopenshell.util.element.get_pset(t, "KMU_Door")
+        ifcopenshell.api.pset.edit_pset(model, pset=model.by_id(pset["id"]), properties={"HardwareSet": HARDWARE[t.Name]})
+
+    write_schedules(model, root)
+
+    door_schedule = drawings.add_schedule(model, "door-schedule", "schedules/door-schedule.ods")
+    room_schedule = drawings.add_schedule(model, "room-schedule", "schedules/room-schedule.ods")
+    sheet = drawings.add_sheet(model, "A-601", "SCHEDULES", "KMU-A1")
+    s22_titleblock.stamp(model, sheet, [("P01", "2026-12-22", "Schedules added")])
+    items = [("SCHEDULE", drawings.add_schedule_to_sheet(model, sheet, door_schedule), door_schedule, 40.0, 40.0, 235.0, 220.0),
+             ("SCHEDULE", drawings.add_schedule_to_sheet(model, sheet, room_schedule), room_schedule, 300.0, 40.0, 190.0, 470.0)]
+    layouts.write(sheet, "KMU-A1", "A1", items)
+    return model

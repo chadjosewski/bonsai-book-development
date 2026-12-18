@@ -1,0 +1,38 @@
+[
+    {
+        "name": "Services vs structure",
+        "mode": "intersection",
+        "a": [
+            {
+                "file": "38-federated.ifc",
+                "selector": "IfcBeam, IfcColumn, IfcSlab, IfcWall",
+                "mode": "i"
+            }
+        ],
+        "b": [
+            {
+                "file": "disciplines/kmu-mep.ifc"
+            }
+        ],
+        "tolerance": 0.002,
+        "check_all": false
+    },
+    {
+        "name": "Services clearance",
+        "mode": "clearance",
+        "a": [
+            {
+                "file": "38-federated.ifc",
+                "selector": "IfcBeam, IfcSlab",
+                "mode": "i"
+            }
+        ],
+        "b": [
+            {
+                "file": "disciplines/kmu-mep.ifc"
+            }
+        ],
+        "clearance": 0.1,
+        "check_all": false
+    }
+]

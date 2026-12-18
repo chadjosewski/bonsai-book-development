@@ -1,0 +1,41 @@
+# Example files for the Rheinhafen Quarter's architecture, one package per chapter (Parts 7 to 12).
+#
+# scripts/package_examples.py turns this into downloadable zips, as for KMU (kmu.yml). The quarter's
+# build steps don't run in chapter order, and some steps (the frame, the envelope, the interiors'
+# fit-out) belong to no chapter, so each chapter names its start: the checkpoint its build step
+# starts from. The consultants' models are packaged from their own projects.
+#
+#   start:      the IFC the chapter starts from (null: none)
+#   checkpoint: the IFC this chapter produces
+#   files:      other files the chapter uses or produces, relative to project/harbour/
+
+project: harbour
+title: Rheinhafen Quarter, Karlsruhe (architecture, KMU Architekten)
+chapters:
+  44: {slug: multi-building-project-setup, start: null, checkpoint: ARC-01-setup, files: [BRIEF.md]}
+  45: {slug: survey-site-levels-existing-warehouse, start: ARC-07-interiors, checkpoint: ARC-08-warehouse-existing}
+  46: {slug: phasing, start: ARC-08-warehouse-existing, checkpoint: ARC-09-warehouse-phases}
+  47: {slug: complex-walls, start: ARC-06-openings, checkpoint: ARC-07-interiors}
+  48: {slug: basements-ramps-below-grade, start: ARC-01-setup, checkpoint: ARC-02-basement}
+  49: {slug: cores-lifts-vertical-circulation, start: ARC-03-frame, checkpoint: ARC-04-cores}
+  50: {slug: office-standard, start: ARC-09-warehouse-phases, checkpoint: ARC-10-numbered, files: [standard/KMU-office-standard.md]}
+  51: {slug: type-libraries, start: ARC-10-numbered, checkpoint: ARC-11-library, files: [library/KMU-Library.ifc, "library/manufacturer/*"]}
+  52: {slug: advanced-property-sets, start: ARC-11-library, checkpoint: ARC-12-psets, files: [standard/psets/KMU-psets.ifc]}
+  53: {slug: classification-systems, start: ARC-12-psets, checkpoint: ARC-13-classified, files: [standard/classification/KMU-DIN276.ifc]}
+  54: {slug: ifccsv-round-trips, start: ARC-13-classified, checkpoint: ARC-14-tenancies, files: [exchange/RHQ-tenancies-from-agent.xlsx]}
+  55: {slug: ids-for-an-eir, start: ARC-14-tenancies, checkpoint: ARC-15-requirements, files: [ids/RHQ-EIR-design.ids]}
+  56: {slug: area-measurement, start: ARC-15-requirements, checkpoint: ARC-16-areas, files: [standard/classification/KMU-DIN277.ifc]}
+  57: {slug: model-quality, start: ARC-16-areas, checkpoint: ARC-17-issue, files: [standard/check_issue.py]}
+  58: {slug: view-setup, start: ARC-17-issue, checkpoint: ARC-18-views}
+  59: {slug: interior-elevations-details-site, start: ARC-18-views, checkpoint: ARC-19-more-views}
+  60: {slug: annotation-at-scale, start: ARC-19-more-views, checkpoint: ARC-20-annotation}
+  61: {slug: drawing-styles-per-scale, start: ARC-20-annotation, checkpoint: ARC-21-styles, files: [drawings/assets/kmu.css]}
+  62: {slug: title-blocks-and-revisions, start: ARC-21-styles, checkpoint: ARC-22-titleblock, files: [layouts/titleblocks/KMU-A1.svg, schedules/RHQ-drawing-register.ods]}
+  63: {slug: sheet-sets-and-batch-issue, start: ARC-22-titleblock, checkpoint: ARC-23-sheet-set, files: ["layouts/*.svg"]}
+  64: {slug: schedules-that-round-trip, start: ARC-23-sheet-set, checkpoint: ARC-24-schedules, files: ["schedules/*", exchange/RHQ-hardware-from-ironmonger.ods]}
+  65: {slug: drawing-linked-models, start: ARC-24-schedules, checkpoint: ARC-25-linked}
+  "75.1": {slug: hvac-construction-issue, start: ARC-31-basement-and-hall, checkpoint: ARC-32-riser-shaft}
+  "77.2": {slug: construction-drawing-sets, start: ARC-32-riser-shaft, checkpoint: ARC-33-construction-issue}
+  78: {slug: 5d-costs-and-programme, start: ARC-25-linked, checkpoint: ARC-26-costs}
+  79: {slug: programmes-p6-msproject, start: ARC-26-costs, checkpoint: ARC-27-programme}
+  81: {slug: sustainability-energy-carbon, start: ARC-27-programme, checkpoint: ARC-28-sustainability}

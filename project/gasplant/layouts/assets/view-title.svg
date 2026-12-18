@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- The book's view title (Chapter 105.2): Bonsai's three fields on a title 140 mm wide,
+     as the sets' longest drawing names need. -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 140 10" width="140mm" height="10mm">
+  <circle cx="5" cy="5" r="4.85" style="fill:none;stroke:#000000;stroke-width:0.3"/>
+  <path d="M 9.85,5 H 138" style="fill:none;stroke:#000000;stroke-width:0.26"/>
+  <text x="5" y="6.46" style="font-size:4.96px;font-family:'OpenGost Type B TT';text-anchor:middle">{{Identification}}</text>
+  <text x="11.3" y="3.54" style="font-size:3.54px;font-family:'OpenGost Type B TT'">{{Name}}</text>
+  <text x="11.46" y="8.41" style="font-size:3.54px;font-family:'OpenGost Type B TT'">{{Scale}}</text>
+</svg>

@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+    <info>
+        <title>Moorbrück gas plant: handover requirements</title>
+        <version>1.0</version>
+        <description>What the federated plant model must carry at handover (Chapter 105)</description>
+        <author>piping@moorbrueck-gas.example</author>
+        <date>2027-03-01</date>
+    </info>
+    <specifications>
+        <specification name="Every pipe has its line" ifcVersion="IFC4X3_ADD2" description="Pipe segments carry their line number, class and size (MBR_Line)">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCPIPESEGMENT</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>MBR_Line</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>LineNumber</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>MBR_Line</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>PipeClass</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>MBR_Line</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>NominalDiameter</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Every piping fitting has its line" ifcVersion="IFC4X3_ADD2" description="Bends, tees, caps and battery limits of a pipe class carry their line number">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCPIPEFITTING</simpleValue>
+                    </name>
+                </entity>
+                <property>
+                    <propertySet>
+                        <simpleValue>MBR_PipeClass</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>PipeClass</simpleValue>
+                    </baseName>
+                </property>
+            </applicability>
+            <requirements>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>MBR_Line</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>LineNumber</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Every valve has a rating" ifcVersion="IFC4X3_ADD2" description="Valves carry their pressure rating (MBR_Valve); Chapter 104 checks it against the line's class">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCVALVE</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>MBR_Valve</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Rating</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Every pipe is in a system" ifcVersion="IFC4X3_ADD2" description="Pipe segments belong to their service's distribution system">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCPIPESEGMENT</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELASSIGNSTOGROUP" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCDISTRIBUTIONSYSTEM</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+            </requirements>
+        </specification>
+        <specification name="Every vessel is tagged" ifcVersion="IFC4X3_ADD2" description="Tanks and vessels carry their equipment tag">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCTANK</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>Tag</simpleValue>
+                    </name>
+                </attribute>
+            </requirements>
+        </specification>
+        <specification name="Every pipe has a material" ifcVersion="IFC4X3_ADD2" description="Pipe segments have their material through their type's profile set">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCPIPESEGMENT</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <material cardinality="required" />
+            </requirements>
+        </specification>
+    </specifications>
+</ids>

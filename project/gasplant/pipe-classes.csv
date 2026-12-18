@@ -1,0 +1,5 @@
+Class,Rating,Material,Flange,Gasket,Bolting,CorrosionAllowance,ScheduleToDN40,ScheduleFromDN50,Valves,Service
+A1,Class 150,"Carbon steel, ASTM A106 Gr. B seamless","ASME B16.5 weld neck, raised face","Spiral wound, 316 / graphite","ASTM A193 B7 / A194 2H",3.0,80,40,"Gate DN50 and up, ball up to DN40, swing check","Utilities, condensate, produced water, flare, drains, TEG regeneration"
+C1,Class 300,"Carbon steel, ASTM A106 Gr. B seamless","ASME B16.5 weld neck, raised face","Spiral wound, 316 / graphite","ASTM A193 B7 / A194 2H",3.0,80,40,"Ball, full bore; swing check","Inlet gas at 35 bar(g), up to the compressor suction"
+B1,Class 600,"Carbon steel, ASTM A106 Gr. B seamless","ASME B16.5 weld neck, raised face","Spiral wound, 316 / graphite","ASTM A193 B7 / A194 2H",3.0,80,80,"Ball, full bore; piston check","Compressor discharge, dehydration, metering, export"
+G1,Class 150,"Carbon steel, galvanised, ASTM A53 Gr. B",Threaded,,,0.0,80,40,"Ball, threaded","Instrument air"

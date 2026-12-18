@@ -1,0 +1,55 @@
+# Example files for the KMU reference project, one package per chapter.
+#
+# scripts/package_examples.py turns this into downloadable zips: for each chapter,
+# the file to start from (the previous checkpoint), the finished result (this
+# chapter's checkpoint) and the files the chapter uses, with their folders kept so
+# relative paths inside the IFC files still work.
+#
+#   checkpoint: the IFC this chapter produces, or omit if the model doesn't change
+#   files:      other files the chapter uses or produces, relative to project/kmu/
+#
+# Paths to checkpoints are resolved from the build output (build/kmu/) when the
+# chapter has a build script, otherwise from the committed file in project/kmu/.
+
+project: kmu
+title: KMU office, Karlsruhe
+chapters:
+  9: {slug: schemas-units-templates, checkpoint: 09-project-setup, files: [received/bike-shed-ifc2x3.ifc, scripts/make_bike_shed.py]}
+  10: {slug: spatial-structure, checkpoint: 10-spatial-structure}
+  11: {slug: grids-and-levels, checkpoint: 11-grids}
+  12: {slug: georeferencing, checkpoint: 12-georeferenced}
+  13: {slug: libraries, checkpoint: 13-libraries}
+  14: {slug: walls, checkpoint: 14-walls}
+  15: {slug: slabs-and-floors, checkpoint: 15-slabs}
+  16: {slug: roofs, checkpoint: 16-roofs}
+  17: {slug: columns-and-beams, checkpoint: 17-structure}
+  18: {slug: openings-doors-windows, checkpoint: 18-openings}
+  19: {slug: stairs-and-railings, checkpoint: 19-stair}
+  20: {slug: coverings-and-finishes, checkpoint: 20-coverings}
+  21: {slug: spaces-and-zones, checkpoint: 21-spaces}
+  22: {slug: custom-elements, checkpoint: 22-custom-elements}
+  23: {slug: types-and-occurrences, checkpoint: 23-types}
+  24: {slug: materials-layers-profiles, checkpoint: 24-materials}
+  25: {slug: property-sets, checkpoint: 25-psets, files: [templates/kmu-psets.ifc]}
+  26: {slug: classification-and-bsdd, checkpoint: 26-classification}
+  27: {slug: bulk-editing, checkpoint: 27-bulk}
+  28: {slug: ids-validation, checkpoint: 28-validated, files: [ids/kmu-requirements.ids, ids/make_ids.py]}
+  29: {slug: drawings-and-views, checkpoint: 29-drawings}
+  30: {slug: annotation, checkpoint: 30-annotation}
+  31: {slug: drawing-styles, checkpoint: 31-styles, files: [drawings/assets/kmu.css]}
+  32: {slug: sheets-and-titleblocks, checkpoint: 32-sheets, files: [drawings/assets/kmu.css, "layouts/*.svg"]}
+  33: {slug: schedules, checkpoint: 33-schedules, files: [drawings/assets/kmu.css, "layouts/*.svg", "schedules/door-and-window-schedule.*", "schedules/room-schedule.*"]}
+  34: {slug: quantity-takeoff, checkpoint: 34-quantities, files: ["schedules/quantities-by-type.*"]}
+  35: {slug: cost-schedules, checkpoint: 35-costs, files: ["costs/*"]}
+  36: {slug: work-schedules-4d, checkpoint: 36-work-schedule, files: [schedules/construction-programme.xml]}
+  37: {slug: structural-analysis, checkpoint: 37-structural, files: [scripts/frame_b.py]}
+  38: {slug: services-and-systems, checkpoint: 38-services}
+  39: {slug: facility-management, checkpoint: 39-handover, files: [fm/kmu-cobie.xlsx]}
+  40: {slug: linking-and-coordinating, checkpoint: 40-federated, files: [disciplines/kmu-mep.ifc, scripts/make_mep.py, clash/kmu-clash-sets.json, bcf/kmu-coordination.bcf]}
+  41: {slug: interoperability}
+  42: {slug: visualization-in-cycles, checkpoint: 42-render, files: [render/kmu-materials.blend, render/render_scene.py]}
+  58: {slug: merging-and-patching, checkpoint: 58-validated, files: [disciplines/kmu-mep.ifc]}
+  72: {slug: git-and-revisions}
+  82: {slug: ifcopenshell-python, checkpoint: 82-scripted, files: [scripts/window_report.py, scripts/wall_volumes.py, scripts/daylight.py]}
+  88: {slug: ifcpatch-recipes, files: [recipes/DaylightCheck.py]}
+  94: {slug: large-models, files: [scripts/make_tower.py]}

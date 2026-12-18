@@ -1,0 +1,130 @@
+{
+ "samples": 96,
+ "resolution": [
+  1920,
+  1080
+ ],
+ "sky": 0.2,
+ "sun": 3.0,
+ "views": [
+  {
+   "name": "01-plant-from-the-south-west",
+   "camera": [
+    2,
+    -22,
+    42
+   ],
+   "target": [
+    62,
+    36,
+    0
+   ],
+   "lens": 30,
+   "sun_azimuth": 200,
+   "sun_elevation": 38,
+   "exposure": -1.3
+  },
+  {
+   "name": "02-compression-and-the-rack",
+   "camera": [
+    44,
+    6,
+    14
+   ],
+   "target": [
+    62,
+    38,
+    4
+   ],
+   "lens": 28,
+   "sun_azimuth": 220,
+   "sun_elevation": 35,
+   "exposure": -1.3
+  },
+  {
+   "name": "03-contactor-platform",
+   "camera": [
+    88,
+    34,
+    15
+   ],
+   "target": [
+    74.5,
+    47,
+    6.5
+   ],
+   "lens": 28,
+   "sun_azimuth": 200,
+   "sun_elevation": 40,
+   "exposure": -1.3
+  },
+  {
+   "name": "04-scrubber-a-platform",
+   "camera": [
+    71.5,
+    28.5,
+    9.0
+   ],
+   "target": [
+    65.3,
+    32.7,
+    4.0
+   ],
+   "lens": 35,
+   "sun_azimuth": 250,
+   "sun_elevation": 45,
+   "exposure": -1.3
+  },
+  {
+   "name": "05-compressor-a-valves",
+   "camera": [
+    61.5,
+    39.0,
+    6.8
+   ],
+   "target": [
+    56.5,
+    34.0,
+    3.0
+   ],
+   "lens": 30,
+   "sun_azimuth": 220,
+   "sun_elevation": 40,
+   "exposure": -1.3
+  },
+  {
+   "name": "06-slug-catcher-relief",
+   "camera": [
+    52,
+    62,
+    14
+   ],
+   "target": [
+    42,
+    50,
+    4
+   ],
+   "lens": 30,
+   "sun_azimuth": 200,
+   "sun_elevation": 40,
+   "exposure": -1.3
+  },
+  {
+   "name": "07-supports-and-the-shelter",
+   "camera": [
+    44,
+    18,
+    3.2
+   ],
+   "target": [
+    56,
+    29,
+    4.2
+   ],
+   "lens": 22,
+   "sun_azimuth": 220,
+   "sun_elevation": 40,
+   "exposure": -1.3
+  }
+ ]
+}

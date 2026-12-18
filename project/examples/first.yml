@@ -1,0 +1,8 @@
+# Example files for Chapter 8's throwaway first project (see kmu.yml for the format).
+# Chapter 7's sample model, AC20-FZK-Haus, isn't packaged: the chapter links to its
+# publisher's download instead.
+
+project: first
+title: First project (Chapter 8)
+chapters:
+  8: {slug: first-project, checkpoint: 08-first-project}

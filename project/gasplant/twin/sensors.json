@@ -1,0 +1,158 @@
+{
+ "PT-1001": {
+  "measures": "Inlet pressure at the battery limit",
+  "unit": "bar(g)",
+  "normal": 35.0,
+  "band": [
+   32.0,
+   38.0
+  ],
+  "alarm": [
+   28.0,
+   40.0
+  ]
+ },
+ "PT-1003": {
+  "measures": "Slug catcher gas outlet pressure",
+  "unit": "bar(g)",
+  "normal": 34.6,
+  "band": [
+   31.5,
+   37.5
+  ],
+  "alarm": [
+   28.0,
+   40.0
+  ]
+ },
+ "PT-1010": {
+  "measures": "Compressor suction header pressure",
+  "unit": "bar(g)",
+  "normal": 34.0,
+  "band": [
+   31.0,
+   36.0
+  ],
+  "alarm": [
+   28.0,
+   38.0
+  ]
+ },
+ "PT-3002": {
+  "measures": "Contactor gas inlet pressure",
+  "unit": "bar(g)",
+  "normal": 70.5,
+  "band": [
+   66.0,
+   74.0
+  ],
+  "alarm": [
+   60.0,
+   78.0
+  ]
+ },
+ "TT-3001": {
+  "measures": "Contactor gas inlet temperature",
+  "unit": "°C",
+  "normal": 38.0,
+  "band": [
+   30.0,
+   45.0
+  ],
+  "alarm": [
+   20.0,
+   55.0
+  ]
+ },
+ "FT-4004": {
+  "measures": "Export gas flow",
+  "unit": "kSm³/h",
+  "normal": 50.0,
+  "band": [
+   40.0,
+   55.0
+  ],
+  "alarm": [
+   20.0,
+   60.0
+  ]
+ },
+ "PT-5001": {
+  "measures": "Export pressure at the battery limit",
+  "unit": "bar(g)",
+  "normal": 70.0,
+  "band": [
+   66.0,
+   74.0
+  ],
+  "alarm": [
+   60.0,
+   78.0
+  ]
+ },
+ "PT-6001": {
+  "measures": "Fuel gas pressure after PV-6001",
+  "unit": "bar(g)",
+  "normal": 6.0,
+  "band": [
+   5.5,
+   6.5
+  ],
+  "alarm": [
+   5.0,
+   7.0
+  ]
+ },
+ "LT-1002": {
+  "measures": "Slug catcher liquid level",
+  "unit": "%",
+  "normal": 35.0,
+  "band": [
+   20.0,
+   60.0
+  ],
+  "alarm": [
+   10.0,
+   80.0
+  ]
+ },
+ "LT-1005": {
+  "measures": "Inlet separator condensate level",
+  "unit": "%",
+  "normal": 45.0,
+  "band": [
+   30.0,
+   60.0
+  ],
+  "alarm": [
+   15.0,
+   80.0
+  ]
+ },
+ "LT-1007": {
+  "measures": "Inlet separator water interface level",
+  "unit": "%",
+  "normal": 40.0,
+  "band": [
+   25.0,
+   55.0
+  ],
+  "alarm": [
+   10.0,
+   75.0
+  ]
+ },
+ "LT-3004": {
+  "measures": "Contactor rich TEG level",
+  "unit": "%",
+  "normal": 50.0,
+  "band": [
+   35.0,
+   65.0
+  ],
+  "alarm": [
+   20.0,
+   80.0
+  ]
+ }
+}

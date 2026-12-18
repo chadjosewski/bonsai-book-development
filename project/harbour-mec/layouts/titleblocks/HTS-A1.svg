@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Haustechnik Süd: A1 title block for the Rheinhafen Quarter (Chapter 63).
+     A mustache template: Bonsai fills {{...}} from the sheet's IfcDocumentInformation.
+     The two groups marked data-type="grid-north" and "true-north" are turned by Bonsai to the
+     project's grid and true north. The date cell is wide enough for the full IfcDateTime Bonsai
+     prints, 2027-01-15T00:00:00, in a slightly smaller size (2026-12-17: it overran the NORTH cell). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="841mm" height="594mm" viewBox="0 0 841 594">
+  <style>
+    .frame { fill: none; stroke: black; stroke-width: 0.7; }
+    .rule { fill: none; stroke: black; stroke-width: 0.25; }
+    .label { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 2.5px; fill: #444444; }
+    .value { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 4.2px; fill: black; }
+    .big { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 9px; fill: black; }
+    .office { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 6px; fill: black; font-weight: bold; }
+    .date { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 3.4px; fill: black; }
+    .arrow { fill: black; stroke: none; }
+  </style>
+  <rect class="frame" x="20" y="10" width="811" height="574"/>
+  <!-- the title panel, 180 x 74 mm, bottom right -->
+  <g transform="translate(651,510)">
+    <rect class="frame" x="0" y="0" width="180" height="74"/>
+    <line class="rule" x1="0" y1="12" x2="180" y2="12"/>
+    <line class="rule" x1="0" y1="26" x2="180" y2="26"/>
+    <line class="rule" x1="0" y1="44" x2="180" y2="44"/>
+    <line class="rule" x1="0" y1="58" x2="180" y2="58"/>
+    <line class="rule" x1="120" y1="44" x2="120" y2="74"/>
+    <line class="rule" x1="60" y1="58" x2="60" y2="74"/>
+    <line class="rule" x1="164" y1="58" x2="164" y2="74"/>
+    <text class="office" x="4" y="8.5">HAUSTECHNIK SÜD</text>
+    <text class="label" x="120" y="5">PROJECT</text>
+    <text class="value" x="120" y="10">RHEINHAFEN QUARTER</text>
+    <text class="label" x="4" y="16">DRAWING</text>
+    <text class="value" x="4" y="22.5">{{Name}}</text>
+    <text class="label" x="4" y="30">LATEST REVISION</text>
+    <text class="value" x="4" y="36">{{Description}}</text>
+    <text class="label" x="4" y="48">SHEET</text>
+    <text class="big" x="4" y="55.5">{{Identification}}</text>
+    <text class="label" x="124" y="48">REVISION</text>
+    <text class="big" x="124" y="55.5">{{Revision}}</text>
+    <text class="label" x="4" y="62">STAGE</text>
+    <text class="value" x="4" y="69">{{IntendedUse}}</text>
+    <text class="label" x="64" y="62">SUITABILITY</text>
+    <text class="value" x="64" y="69">{{Purpose}}</text>
+    <text class="label" x="124" y="62">DATE</text>
+    <text class="date" x="124" y="69">{{LastRevisionTime}}</text>
+    <text class="label" x="166" y="62">NORTH</text>
+    <g transform="translate(172.5,68)">
+      <g data-type="true-north"><path class="arrow" d="M 0,-5 L 2,3 L 0,1.5 L -2,3 Z"/></g>
+    </g>
+  </g>
+  <text class="label" x="651" y="507">DO NOT SCALE. CHECK ALL DIMENSIONS ON SITE. THE REVISION REGISTER IS ISSUED WITH THE SET.</text>
+</svg>

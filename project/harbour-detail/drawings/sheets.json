@@ -1,0 +1,72 @@
+{
+ "DET-01-curtain-wall": {
+  "cut_x": 9.825000000000003,
+  "number": "RHQ-A-DE-0101",
+  "title": "CURTAIN WALL AT THE LEVEL 1 SLAB EDGE",
+  "labels": {
+   "Glazing unit above": "Triple glazing 40 mm\n6 / 12 / 4 / 14 / 4, argon",
+   "Spandrel back pan, insulated": "Back pan, mineral wool 100",
+   "Fire stop, mineral wool and smoke seal": "Fire stop and smoke seal,\nEI 90",
+   "Level 1 slab, edge": "Flat slab 250, C30/37,\npower floated",
+   "Spandrel panel": "Spandrel glass, enamelled",
+   "Glazing unit below": "Triple glazing 40 mm",
+   "Transom above the spandrel": "Transom MU-60x200:\ncap, pressure plate, two chambers",
+   "Transom below the spandrel": "Transom MU-60x200"
+  },
+  "window": [
+   -0.06,
+   3.55,
+   0.75,
+   5.15
+  ]
+ },
+ "DET-02-roof-edge": {
+  "cut_x": 9.825000000000003,
+  "number": "RHQ-A-DE-0201",
+  "title": "ROOF EDGE, SOUTH PARAPET",
+  "labels": {
+   "Parapet coping": "Coping, aluminium 3 mm,\nfall 5 % inwards, drip",
+   "Coping cleat": "Cleat, aluminium",
+   "Timber batten under the coping, falling inwards": "Timber batten",
+   "Membrane upstand": "Bitumen membrane, two layers,\nturned up and over",
+   "Upstand insulation": "XPS 80",
+   "Gravel strip": "Gravel strip 300",
+   "Extensive substrate": "Extensive substrate 80",
+   "Drainage and retention board": "Drainage board 25",
+   "EPS insulation, falls": "EPS 240, to falls",
+   "Roof slab": "Roof slab 280",
+   "ETICS render": "Render, silicone, 10",
+   "ETICS insulation": "ETICS, mineral wool 160",
+   "Level 5 south wall and parapet": "Concrete wall 200\nand upstand"
+  },
+  "window": [
+   -0.08,
+   21.1,
+   1.05,
+   22.68
+  ]
+ },
+ "DET-03-eaves-bearing": {
+  "cut_x": 61.0,
+  "number": "RHQ-B-DE-0301",
+  "title": "RAFTER BEARING AT THE SOUTH EAVES",
+  "labels": {
+   "Standing-seam roof": "Standing-seam steel",
+   "Roof insulation, mineral wool": "Mineral wool 240",
+   "Roof deck, OSB": "OSB 30",
+   "Warehouse rafter 1 south": "Rafter HEA 200, S355",
+   "Web stiffener 1": "Web stiffeners 10, both sides",
+   "Sole plate, tapered, welded to the rafter": "Sole plate, tapered,\nwelded to the rafter",
+   "Bearing plate": "Bearing plate 10,\n2 × M16 resin anchors",
+   "Padstone": "Padstone, concrete, 150",
+   "Warehouse south wall, first floor (1928)": "Existing brick 380 (1928)",
+   "Internal insulation": "Calcium silicate 80"
+  },
+  "window": [
+   -0.35,
+   7.55,
+   0.95,
+   8.95
+  ]
+ }
+}

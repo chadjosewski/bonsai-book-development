@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+    <info>
+        <title>Exercise 5: classification</title>
+        <version>1.0</version>
+        <author>training@kmu-architekten.example</author>
+        <date>2027-01-04</date>
+    </info>
+    <specifications>
+        <specification name="Walls are classified" ifcVersion="IFC4" description="Every wall, or its type, has a Uniclass reference (Chapter 26).">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCWALL</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <classification cardinality="required">
+                    <system>
+                        <simpleValue>Uniclass</simpleValue>
+                    </system>
+                </classification>
+            </requirements>
+        </specification>
+        <specification name="Doors are classified" ifcVersion="IFC4" description="Every door, or its type, has a Uniclass reference (Chapter 26).">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCDOOR</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <classification cardinality="required">
+                    <system>
+                        <simpleValue>Uniclass</simpleValue>
+                    </system>
+                </classification>
+            </requirements>
+        </specification>
+    </specifications>
+</ids>

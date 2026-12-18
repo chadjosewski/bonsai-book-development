@@ -1,0 +1,57 @@
+{
+ "samples": 48,
+ "resolution": [1920, 1080],
+ "views": [
+  {
+   "name": "01-across-the-basin",
+   "when": "2027-06-21T19:30+02:00",
+   "camera": [
+    40,
+    133,
+    1.3
+   ],
+   "target": [
+    46,
+    20,
+    1.3
+   ],
+   "lens": 35,
+   "shift_y": 0.12,
+   "exposure": -0.8
+  },
+  {
+   "name": "02-aerial-from-the-north-east",
+   "when": "2027-09-21T11:00+02:00",
+   "camera": [
+    330,
+    330,
+    160
+   ],
+   "target": [
+    46,
+    20,
+    5
+   ],
+   "lens": 50,
+   "level": false,
+   "exposure": -1.0
+  },
+  {
+   "name": "03-from-the-street",
+   "when": "2027-06-21T10:00+02:00",
+   "camera": [
+    -30,
+    -16,
+    1.7
+   ],
+   "target": [
+    40,
+    8,
+    1.7
+   ],
+   "lens": 24,
+   "shift_y": 0.2,
+   "exposure": -0.8
+  }
+ ]
+}

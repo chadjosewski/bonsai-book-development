@@ -1,0 +1,28 @@
+Tag,Service,IFC class,Type,Size,Design pressure,Design temperature,Nozzles,Area
+C-301,Glycol contactor,IfcTank,PRESSUREVESSEL,1.4 × 10 m,80 bar(g),80 °C,6,Dehydration
+E-201A,"Compressor aftercooler A, air-cooled",IfcHeatExchanger,AIRCOOLED,8 × 4 × 4 m,80 bar(g),80 °C,2,Compression
+E-201B,"Compressor aftercooler B, air-cooled",IfcHeatExchanger,AIRCOOLED,8 × 4 × 4 m,80 bar(g),80 °C,2,Compression
+E-301,Gas/glycol exchanger,IfcHeatExchanger,SHELLANDTUBE,0.6 × 4 m,80 bar(g),80 °C,2,Dehydration
+FL-701,Elevated flare,IfcBurner,FLARETIP,0.6 × 30 m,10 bar(g),120 °C,1,Relief
+FT-401A,Fiscal ultrasonic meter run A,IfcFlowMeter,GASMETER,10 × 0.6 × 0.6 m,80 bar(g),80 °C,2,Metering and export
+FT-401B,Fiscal ultrasonic meter run B,IfcFlowMeter,GASMETER,10 × 0.6 × 0.6 m,80 bar(g),80 °C,2,Metering and export
+K-201A,"Gas compressor A, reciprocating, gas-engine driven",IfcCompressor,RECIPROCATING,12 × 5 × 4 m,80 bar(g),80 °C,3,Compression
+K-201B,"Gas compressor B, reciprocating, gas-engine driven",IfcCompressor,RECIPROCATING,12 × 5 × 4 m,80 bar(g),80 °C,3,Compression
+P-601A,Condensate loading pump A,IfcPump,ENDSUCTION,1 × 2 × 0.8 m,10 bar(g),120 °C,2,Liquids
+P-601B,Condensate loading pump B,IfcPump,ENDSUCTION,1 × 2 × 0.8 m,10 bar(g),120 °C,2,Liquids
+P-603,Produced water loading pump,IfcPump,ENDSUCTION,1 × 2 × 0.8 m,10 bar(g),120 °C,2,Liquids
+T-601,Condensate tank 1,IfcTank,STORAGE,4 × 6 m,10 bar(g),120 °C,2,Liquids
+T-602,Condensate tank 2,IfcTank,STORAGE,4 × 6 m,10 bar(g),120 °C,2,Liquids
+T-603,Produced water tank,IfcTank,STORAGE,3.5 × 5 m,10 bar(g),120 °C,2,Liquids
+V-101,Pig receiver,IfcPipeFitting,PIGTRAP,0.6 × 6 m,40 bar(g),60 °C,3,Inlet
+V-102,Slug catcher,IfcTank,PRESSUREVESSEL,2.4 × 12 m,40 bar(g),60 °C,4,Inlet
+V-103,"Inlet separator, three-phase",IfcTank,PRESSUREVESSEL,1.8 × 7 m,40 bar(g),60 °C,7,Inlet
+V-201A,Compressor suction scrubber A,IfcTank,PRESSUREVESSEL,1.2 × 4 m,40 bar(g),60 °C,4,Compression
+V-201B,Compressor suction scrubber B,IfcTank,PRESSUREVESSEL,1.2 × 4 m,40 bar(g),60 °C,4,Compression
+V-501,Pig launcher,IfcPipeFitting,PIGTRAP,0.5 × 5 m,80 bar(g),80 °C,2,Metering and export
+V-701,Flare knock-out drum,IfcTank,PRESSUREVESSEL,2 × 6 m,10 bar(g),120 °C,3,Relief
+V-801,Closed drain drum,IfcTank,PRESSUREVESSEL,1.5 × 4 m,10 bar(g),120 °C,1,Utilities
+V-901,Instrument air receiver,IfcTank,PRESSUREVESSEL,0.8 × 2.5 m,10 bar(g),120 °C,2,Utilities
+V-902,Fuel gas scrubber,IfcTank,PRESSUREVESSEL,0.6 × 2.5 m,10 bar(g),120 °C,2,Utilities
+X-302,TEG regeneration package,IfcElementAssembly,PACKAGE,10 × 4 × 3 m,10 bar(g),120 °C,0,Dehydration
+X-901,Instrument air package,IfcCompressor,ROTARYSCREW,4 × 2 × 2 m,10 bar(g),120 °C,1,Utilities

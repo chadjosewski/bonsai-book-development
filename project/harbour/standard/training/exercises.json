@@ -1,0 +1,97 @@
+{
+  "exercises": [
+    {
+      "id": 1,
+      "title": "Walls",
+      "chapters": [
+        14,
+        23
+      ],
+      "start": "13-libraries.ifc",
+      "solution": "14-walls.ifc",
+      "ids": "ids/01-walls.ids",
+      "typed": [
+        {
+          "name": "Walls are typed",
+          "class": "IfcWall",
+          "text": "Every wall comes from a type, so it can be changed in one place (Chapter 14)."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Doors and windows",
+      "chapters": [
+        18
+      ],
+      "start": "17-structure.ifc",
+      "solution": "18-openings.ifc",
+      "ids": "ids/02-openings.ids",
+      "typed": [
+        {
+          "name": "Doors are typed",
+          "class": "IfcDoor",
+          "text": "Every door comes from a type, so it can be changed in one place (Chapter 18)."
+        },
+        {
+          "name": "Windows are typed",
+          "class": "IfcWindow",
+          "text": "Every window comes from a type, so it can be changed in one place (Chapter 18)."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Spaces",
+      "chapters": [
+        21
+      ],
+      "start": "20-coverings.ifc",
+      "solution": "21-spaces.ifc",
+      "ids": "ids/03-spaces.ids",
+      "typed": []
+    },
+    {
+      "id": 4,
+      "title": "Material data",
+      "chapters": [
+        24
+      ],
+      "start": "23-types.ifc",
+      "solution": "24-materials.ifc",
+      "ids": "ids/04-materials.ids",
+      "typed": []
+    },
+    {
+      "id": 5,
+      "title": "Classification",
+      "chapters": [
+        26
+      ],
+      "start": "25-psets.ifc",
+      "solution": "26-classification.ifc",
+      "ids": "ids/05-classification.ids",
+      "typed": []
+    },
+    {
+      "id": 6,
+      "title": "Common property sets",
+      "chapters": [
+        25
+      ],
+      "start": "24-materials.ifc",
+      "solution": "25-psets.ifc",
+      "ids": "ids/06-psets.ids",
+      "typed": [],
+      "on_type": [
+        {
+          "name": "Door fire ratings are on the door type",
+          "class": "IfcDoor",
+          "pset": "Pset_DoorCommon",
+          "property": "FireRating",
+          "text": "Set FireRating on the door type, not on each door, so every door of the type has it and changing it is one edit (Chapter 25)."
+        }
+      ]
+    }
+  ]
+}

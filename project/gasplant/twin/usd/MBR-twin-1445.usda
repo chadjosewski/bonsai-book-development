@@ -1,0 +1,1784 @@
+#usda 1.0
+(
+    customLayerData = {
+        string "twin:model" = "MBR-C01.usdc"
+        string "twin:moment" = "2027-06-01T14:45:00"
+    }
+    defaultPrim = "root"
+    metersPerUnit = 1
+    subLayers = [
+        @MBR-C01.usdc@
+    ]
+    upAxis = "Z"
+)
+
+def Scope "TwinState"
+{
+    def Material "Status_normal"
+    {
+        token outputs:surface.connect = </TwinState/Status_normal/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.15, 0.65, 0.25)
+            color3f inputs:emissiveColor = (0.09, 0.39, 0.15)
+            float inputs:roughness = 0.4
+            token outputs:surface
+        }
+    }
+
+    def Material "Status_warning"
+    {
+        token outputs:surface.connect = </TwinState/Status_warning/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.95, 0.62, 0.05)
+            color3f inputs:emissiveColor = (0.57, 0.372, 0.03)
+            float inputs:roughness = 0.4
+            token outputs:surface
+        }
+    }
+
+    def Material "Status_alarm"
+    {
+        token outputs:surface.connect = </TwinState/Status_alarm/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.85, 0.08, 0.06)
+            color3f inputs:emissiveColor = (0.51, 0.048, 0.036)
+            float inputs:roughness = 0.4
+            token outputs:surface
+        }
+    }
+}
+
+over "root"
+{
+    over "IfcSensor_PT_1001_on_400_PG_1001_C1_N" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Inlet pressure at the battery limit"
+        custom string twin:status = "normal"
+        custom string twin:unit = "bar(g)"
+        custom double twin:value = 37.19
+
+        over "_11_13692_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_PT_1003_on_300_PG_1003_C1_N" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Slug catcher gas outlet pressure"
+        custom string twin:status = "normal"
+        custom string twin:unit = "bar(g)"
+        custom double twin:value = 37.27
+
+        over "_11_12406_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_PT_1010_on_300_PG_1010_C1_N" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Compressor suction header pressure"
+        custom string twin:status = "warning"
+        custom string twin:unit = "bar(g)"
+        custom double twin:value = 37.48
+
+        over "_11_17269_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_PT_3002_on_300_PG_3002_B1_N" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Contactor gas inlet pressure"
+        custom string twin:status = "warning"
+        custom string twin:unit = "bar(g)"
+        custom double twin:value = 62.99
+
+        over "_11_16661_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_TT_3001_on_300_PG_3001_B1_N" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Contactor gas inlet temperature"
+        custom string twin:status = "normal"
+        custom string twin:unit = "°C"
+        custom double twin:value = 38.15
+
+        over "_11_16167_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_FT_4004_on_300_PG_4004_B1_N" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Export gas flow"
+        custom string twin:status = "warning"
+        custom string twin:unit = "kSm³/h"
+        custom double twin:value = 26.12
+
+        over "_11_15624_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_PT_5001_on_300_PG_5001_B1_N" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Export pressure at the battery limit"
+        custom string twin:status = "warning"
+        custom string twin:unit = "bar(g)"
+        custom double twin:value = 61.51
+
+        over "_11_16079_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_PT_6001_on_50_FG_6002_A1_N" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Fuel gas pressure after PV-6001"
+        custom string twin:status = "normal"
+        custom string twin:unit = "bar(g)"
+        custom double twin:value = 6.07
+
+        over "_11_19904_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_LT_1002_Slug_catcher_liquid_level" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Slug catcher liquid level"
+        custom string twin:status = "normal"
+        custom string twin:unit = "%"
+        custom double twin:value = 54.98
+
+        over "_11_2169_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_LT_1005_Inlet_separator_condensate_level" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Inlet separator condensate level"
+        custom string twin:status = "warning"
+        custom string twin:unit = "%"
+        custom double twin:value = 75.2
+
+        over "_11_2196_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_LT_1007_Inlet_separator_water_interface_level" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Inlet separator water interface level"
+        custom string twin:status = "normal"
+        custom string twin:unit = "%"
+        custom double twin:value = 52.23
+
+        over "_11_2223_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcSensor_LT_3004_Contactor_rich_TEG_level" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        custom string twin:measures = "Contactor rich TEG level"
+        custom string twin:status = "normal"
+        custom string twin:unit = "%"
+        custom double twin:value = 50.38
+
+        over "_11_2250_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_400_PG_1001_C1_N_BL_INLET" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_13650_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcValve_400_PG_1001_C1_N_ball_valve" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_13791_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_400_PG_1001_C1_N_pipe_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_13801_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_400_PG_1001_C1_N_pipe" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_13752_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1003_C1_N_pipe_006" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12823_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1003_C1_N_bend" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_7645_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1003_C1_N_bend_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_7645_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1003_C1_N_bend_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_7645_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcValve_300_PG_1003_C1_N_ball_valve" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12902_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1003_C1_N_pipe_005" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12803_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1003_C1_N_bend_003" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_7645_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1003_C1_N_bend_004" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_7645_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1003_C1_N_pipe_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12843_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1003_C1_N_pipe_003" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12763_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1003_C1_N_pipe_008" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12917_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1003_C1_N_pipe_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12783_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1003_C1_N_pipe_004" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12743_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1003_C1_N_bend_005" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_7645_006" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1003_C1_N_pipe" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12723_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1003_C1_N_bend_006" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_7645_007" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1003_C1_N_pipe_007" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_12863_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcValve_300_PG_1010_C1_N_ball_valve" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_18201_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1010_C1_N_tee_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_17443_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1010_C1_N_pipe_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_17461_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1010_C1_N_pipe_003" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_18163_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1010_C1_N_pipe" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_17421_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1010_C1_N_bend" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_7645_008" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1010_C1_N_CAP_1010" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_17231_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1010_C1_N_pipe_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_17481_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_1010_C1_N_pipe_004" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_18210_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_1010_C1_N_tee" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_17443_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3002_B1_N_pipe_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16600_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_3002_B1_N_bend_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14615_004" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_3002_B1_N_bend" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14615_003" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3002_B1_N_pipe_004" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16614_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3002_B1_N_pipe" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16586_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3002_B1_N_pipe_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16572_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcValve_300_PG_3002_B1_N_ball_valve" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15236_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3002_B1_N_pipe_003" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16628_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_3002_B1_N_bend_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14615_005" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_3001_B1_N_bend_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14615_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_3001_B1_N_tee_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14840_002" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_3001_B1_N_bend" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14615_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3001_B1_N_pipe_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16345_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3001_B1_N_pipe" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16325_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3001_B1_N_pipe_004" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16365_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3001_B1_N_pipe_003" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16405_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_3001_B1_N_CAP_3001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16129_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_3001_B1_N_pipe_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16385_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_3001_B1_N_tee" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14840_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_4004_B1_N_bend_003" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14615_021" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_4004_B1_N_pipe_004" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15574_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcValve_300_PG_4004_B1_N_ball_valve" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15193_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_4004_B1_N_pipe_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15453_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_4004_B1_N_bend_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14615_019" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_4004_B1_N_pipe_006" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15546_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_4004_B1_N_pipe_003" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15523_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_4004_B1_N_pipe_005" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15602_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_4004_B1_N_bend" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14615_018" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_4004_B1_N_pipe_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15495_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_4004_B1_N_bend_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14615_020" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_4004_B1_N_tee" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_14840_006" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_4004_B1_N_pipe" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15467_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcValve_300_PG_5001_B1_N_ball_valve" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_15408_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_5001_B1_N_pipe" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16043_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_300_PG_5001_B1_N_pipe_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16057_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_300_PG_5001_B1_N_BL_EXPORT" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_16094_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_50_FG_6002_A1_N_pipe_003" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_19797_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_50_FG_6002_A1_N_pipe_005" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_19825_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_50_FG_6002_A1_N_bend_003" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_3561_021" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_50_FG_6002_A1_N_pipe" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_19741_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_50_FG_6002_A1_N_pipe_004" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_19882_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_50_FG_6002_A1_N_bend" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_3561_018" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_50_FG_6002_A1_N_bend_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_3561_020" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_50_FG_6002_A1_N_pipe_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_19713_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcValve_50_FG_6002_A1_N_gate_valve" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_19868_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeSegment_50_FG_6002_A1_N_pipe_002" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_19769_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcPipeFitting_50_FG_6002_A1_N_bend_001" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_3561_019" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcTank_V_102_Slug_catcher" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_267_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcTank_V_103_Inlet_separator__three_phase" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_warning> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_412_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_warning> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "IfcTank_C_301_Glycol_contactor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TwinState/Status_normal> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+
+        over "_11_958_001" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </TwinState/Status_normal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+}
+

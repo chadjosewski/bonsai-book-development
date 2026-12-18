@@ -1,0 +1,18 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('ViewDefinition[DesignTransferView]'),'2;1');
+FILE_NAME('/dev/null','2026-12-04T00:00:00',(''),(''),'IfcOpenShell 0.9.0.post1','IfcOpenShell 0.9.0.post1','Nobody');
+FILE_SCHEMA(('IFC4'));
+ENDSEC;
+DATA;
+#1=IFCPROJECT('3sSVQlCvr4Z9T7UinfWPu3',$,'KMU property set templates',$,$,$,$,$,$);
+#2=IFCPROPERTYSETTEMPLATE('3QNMWpe4jCiuWJw_gh7xJd',$,'KMU_Door',$,.PSET_TYPEDRIVENOVERRIDE.,'IfcDoor,IfcDoorType',(#5,#3));
+#3=IFCSIMPLEPROPERTYTEMPLATE('31NNijxP9BFQw6TGN_OOdh',$,'SecurityClass','Burglar resistance to DIN EN 1627',.P_ENUMERATEDVALUE.,'IfcLabel',$,#4,$,$,$,.READWRITE.);
+#4=IFCPROPERTYENUMERATION('KMU_SecurityClass',(IFCLABEL('NONE'),IFCLABEL('RC1N'),IFCLABEL('RC2'),IFCLABEL('RC3')),$);
+#5=IFCSIMPLEPROPERTYTEMPLATE('2BGU6Sb3P6CvY7oip4tZcu',$,'HardwareSet','The ironmongery set, as in the ironmonger''s schedule',.P_SINGLEVALUE.,'IfcLabel',$,$,$,$,$,.READWRITE.);
+#6=IFCPROPERTYSETTEMPLATE('1q1URBwPfEu9gsvdoI9Aky',$,'KMU_Window',$,.PSET_TYPEDRIVENOVERRIDE.,'IfcWindow,IfcWindowType',(#7));
+#7=IFCSIMPLEPROPERTYTEMPLATE('37uGIAAZjEPBwvtc4si9DM',$,'SoundReductionIndex','Weighted sound reduction index Rw, dB',.P_SINGLEVALUE.,'IfcReal',$,$,$,$,$,.READWRITE.);
+#8=IFCPROPERTYSETTEMPLATE('1oFhIQnpX4KvogC15BL82V',$,'KMU_Space',$,.PSET_OCCURRENCEDRIVEN.,'IfcSpace',(#9));
+#9=IFCSIMPLEPROPERTYTEMPLATE('1aILUtmSz1JQoE38Tp57O1',$,'Tenancy','Who rents it',.P_SINGLEVALUE.,'IfcLabel',$,$,$,$,$,.READWRITE.);
+ENDSEC;
+END-ISO-10303-21;

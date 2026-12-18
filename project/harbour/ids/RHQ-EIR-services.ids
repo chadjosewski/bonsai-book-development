@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+    <info>
+        <title>Rheinhafen Quarter: information requirements, building services, design stage (HOAI 3)</title>
+        <version>0.1</version>
+        <description>Proposed to HTS and EPK for agreement; not yet in the register.</description>
+        <author>coordination@kmu-architekten.example</author>
+        <date>2027-01-15</date>
+    </info>
+    <specifications>
+        <specification name="Services elements belong to a system" ifcVersion="IFC4" description="So that every element can be traced to the system it serves, and schedules be made per system">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCDUCTSEGMENT" />
+                            <xs:enumeration value="IFCDUCTFITTING" />
+                            <xs:enumeration value="IFCAIRTERMINAL" />
+                            <xs:enumeration value="IFCFAN" />
+                            <xs:enumeration value="IFCUNITARYEQUIPMENT" />
+                            <xs:enumeration value="IFCPIPESEGMENT" />
+                            <xs:enumeration value="IFCPIPEFITTING" />
+                            <xs:enumeration value="IFCSANITARYTERMINAL" />
+                            <xs:enumeration value="IFCFIRESUPPRESSIONTERMINAL" />
+                            <xs:enumeration value="IFCLIGHTFIXTURE" />
+                            <xs:enumeration value="IFCPROTECTIVEDEVICE" />
+                            <xs:enumeration value="IFCSOLARDEVICE" />
+                            <xs:enumeration value="IFCELECTRICDISTRIBUTIONBOARD" />
+                            <xs:enumeration value="IFCTRANSFORMER" />
+                        </xs:restriction>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELASSIGNSTOGROUP" cardinality="required">
+                    <entity>
+                        <name>
+                            <xs:restriction base="xs:string">
+                                <xs:enumeration value="IFCDISTRIBUTIONSYSTEM" />
+                                <xs:enumeration value="IFCDISTRIBUTIONCIRCUIT" />
+                            </xs:restriction>
+                        </name>
+                    </entity>
+                </partOf>
+            </requirements>
+        </specification>
+        <specification name="Services elements are classified in Uniclass" ifcVersion="IFC4" description="Products (Pr) or systems (Ss), on the type or the occurrence">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCDUCTSEGMENT" />
+                            <xs:enumeration value="IFCDUCTFITTING" />
+                            <xs:enumeration value="IFCAIRTERMINAL" />
+                            <xs:enumeration value="IFCFAN" />
+                            <xs:enumeration value="IFCUNITARYEQUIPMENT" />
+                            <xs:enumeration value="IFCPIPESEGMENT" />
+                            <xs:enumeration value="IFCPIPEFITTING" />
+                            <xs:enumeration value="IFCSANITARYTERMINAL" />
+                            <xs:enumeration value="IFCFIRESUPPRESSIONTERMINAL" />
+                            <xs:enumeration value="IFCLIGHTFIXTURE" />
+                            <xs:enumeration value="IFCPROTECTIVEDEVICE" />
+                            <xs:enumeration value="IFCSOLARDEVICE" />
+                            <xs:enumeration value="IFCELECTRICDISTRIBUTIONBOARD" />
+                            <xs:enumeration value="IFCTRANSFORMER" />
+                        </xs:restriction>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <classification cardinality="required">
+                    <system>
+                        <simpleValue>Uniclass</simpleValue>
+                    </system>
+                </classification>
+            </requirements>
+        </specification>
+        <specification name="Air terminals have a design air flow" ifcVersion="IFC4">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCAIRTERMINAL</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCVOLUMETRICFLOWRATEMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_AirTerminalOccurrence</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>AirFlowRate</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Sanitary terminals have discharge units" ifcVersion="IFC4" description="DIN EN 12056-2 discharge units, for sizing the stacks">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCSANITARYTERMINAL</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCREAL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>KMU_Drainage</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>DischargeUnits</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Light fixtures have a wattage" ifcVersion="IFC4">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCLIGHTFIXTURE</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCPOWERMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_LightFixtureTypeCommon</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>TotalWattage</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Equipment has a manufacturer and model" ifcVersion="IFC4">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCFAN" />
+                            <xs:enumeration value="IFCUNITARYEQUIPMENT" />
+                            <xs:enumeration value="IFCTRANSFORMER" />
+                            <xs:enumeration value="IFCELECTRICDISTRIBUTIONBOARD" />
+                        </xs:restriction>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_ManufacturerTypeInformation</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Manufacturer</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_ManufacturerTypeInformation</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>ModelLabel</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+    </specifications>
+</ids>

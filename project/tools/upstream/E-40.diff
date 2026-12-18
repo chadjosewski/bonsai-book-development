@@ -1,0 +1,49 @@
+--- a/src/ifcpatch/ifcpatch/recipes/SplitByBuildingStorey.py
++++ b/src/ifcpatch/ifcpatch/recipes/SplitByBuildingStorey.py
+@@ -47,9 +47,6 @@
+ 
+     def patch(self) -> None:
+         import tempfile
+-        from shutil import copyfile
+-
+-        import ifcopenshell
+ 
+         if self.output_dir is None:
+             output_dir = Path()
+@@ -59,14 +56,23 @@
+                 raise ValueError(f"Provided path is a file, not a directory: {output_dir}")
+             output_dir.mkdir(parents=True, exist_ok=True)
+ 
+-        temp_file = tempfile.NamedTemporaryFile(suffix=".ifc", delete=False)
+-        self.file.write(temp_file.name)
++        # Close the handle before writing to the path: Windows can't replace a file that is open.
++        handle, temp_path = tempfile.mkstemp(suffix=".ifc")
++        os.close(handle)
++        try:
++            self.file.write(temp_path)
++            self.split(temp_path, output_dir)
++        finally:
++            os.unlink(temp_path)
++
++    def split(self, temp_path: str, output_dir: Path) -> None:
++        from shutil import copyfile
+ 
+         storeys = self.file.by_type("IfcBuildingStorey")
+         for i, storey in enumerate(storeys):
+             filename = f"{i}-{storey.Name}.ifc"
+             dest = filename if output_dir == None else output_dir / filename
+-            copyfile(temp_file.name, dest)
++            copyfile(temp_path, dest)
+             old_ifc: ifcopenshell.file = ifcopenshell.open(dest)
+             new_ifc = ifcopenshell.file(schema=self.file.schema)
+ 
+@@ -94,9 +100,6 @@
+                     new_ifc.remove(element)
+             new_ifc.write(dest)
+ 
+-        temp_file.close()
+-        os.unlink(temp_file.name)
+-
+     def is_in_storey(self, element: ifcopenshell.entity_instance, storey: ifcopenshell.entity_instance) -> bool:
+         return (
+             (contained_in_structure := element.ContainedInStructure)

@@ -1,0 +1,10 @@
+Container,Originator,Discipline,Description,Stage,Requirements,File
+RHQ-KMU-A-ZZ-M3-ARC-0001.ifc,KMU,Architecture,"Buildings A and B, architecture",Design,ids/RHQ-EIR-design.ids,ARC-28-sustainability.ifc
+RHQ-KMU-A-ZZ-M3-ARC-0001.ifc,KMU,Architecture,"Buildings A and B, architecture",Tender,ids/RHQ-EIR-design.ids;ids/RHQ-EIR-tender.ids,ARC-28-sustainability.ifc
+RHQ-SRG-A-ZZ-M3-STR-0001.ifc,SRG,Structure,"Building A frame, basement and analysis model",Design,ids/RHQ-EIR-design.ids,../harbour-str/STR-02-analysis.ifc
+RHQ-HTS-A-ZZ-M3-MEC-0001.ifc,HTS,Mechanical,"Ventilation, heating, cooling",Design,,../harbour-mec/MEC-03-handover.ifc
+RHQ-HTS-A-ZZ-M3-PLU-0001.ifc,HTS,Plumbing,"Water, drainage, sprinklers",Design,,../harbour-plu/PLU-03-systems.ifc
+RHQ-EPK-A-ZZ-M3-ELE-0001.ifc,EPK,Electrical,"Distribution, lighting, PV",Design,,../harbour-ele/ELE-02-circuits.ifc
+RHQ-VMW-ZZ-ZZ-M3-SIT-0001.ifc,VMW,Site,"Survey: terrain, trees, warehouse scan",Design,,../harbour-site/SIT-02-scan.ifc
+RHQ-BGK-ZZ-ZZ-M3-GEO-0001.ifc,BGK,Geotechnics,Site investigation boreholes,Design,,../harbour-geo/GEO-01-boreholes.ifc
+RHQ-IVK-ZZ-ZZ-M3-ROA-0001.ifc,IVK,Roads,"Hafenstraße extension and basin bridge",Design,,../harbour-road/RD-01-road.ifc
