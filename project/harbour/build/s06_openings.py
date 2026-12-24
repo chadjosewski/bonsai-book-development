@@ -63,8 +63,16 @@ DOORS = {
 
 
 def build(model):
+    import glazed_doors                              # it imports this module
+
+    # The balcony door's type, added with the openings: the project template doesn't have it.
+    made = {m.Name: m for m in model.by_type("IfcMaterial")}
+    for spec in D.TYPES:
+        if spec.step == 6:
+            kit.make_type(model, spec, made)
     types = {name: _window_type(model, name, *spec) for name, spec in WINDOWS.items()}
     types |= {name: _door_type(model, name, *spec) for name, spec in DOORS.items()}
+    types[D.BALCONY_DOOR] = glazed_doors.balcony_type(model)
     maps = {}
 
     # Punched windows and service doors in the ETICS walls.
@@ -77,7 +85,7 @@ def build(model):
         for side, type_name, c in D.window_positions(storey):
             wall = kit.by_name(model, "IfcWall", f"{storey} external wall {side}")
             door = D.TYPES_BY_NAME[type_name].ifc_class == "IfcDoorType"
-            kind = "service door" if door else "window"
+            kind = ("balcony door" if type_name == D.BALCONY_DOOR else "service door") if door else "window"
             counts[(kind, side)] = counts.get((kind, side), 0) + 1
             _fill(model, container, wall, types[type_name], maps, centre_point[side](c),
                   f"{storey} {kind} {side} {counts[(kind, side)]}")
@@ -107,17 +115,7 @@ def _fill(model, container, wall, element_type, maps, centre, name):
     """An opening in `wall` centred on the plan point `centre`, at the type's sill, filled with an
     occurrence of `element_type`, as Bonsai's window and door tools place one."""
     spec = D.TYPES_BY_NAME[element_type.Name]
-    door = element_type.is_a("IfcDoorType")
-    ifc_class = "IfcDoor" if door else "IfcWindow"
-    filling = ifcopenshell.api.root.create_entity(model, ifc_class=ifc_class, name=name,
-                                                  predefined_type="DOOR" if door else "WINDOW")
-    ifcopenshell.api.spatial.assign_container(model, products=[filling], relating_structure=container)
-    ifcopenshell.api.type.assign_type(model, related_objects=[filling], relating_type=element_type)
-    data = json.loads(ifcopenshell.util.element.get_pset(element_type, "BBIM_Door" if door else "BBIM_Window", "Data"))
-    attributes = {"OverallHeight": data["overall_height"], "OverallWidth": data["overall_width"]}
-    attributes["OperationType" if door else "PartitioningType"] = data["door_type" if door else "window_type"]
-    ifcopenshell.api.attribute.edit_attributes(model, product=filling, attributes=attributes)
-
+    filling = _filling(model, container, element_type, name)
     matrix = ifcopenshell.util.placement.get_local_placement(wall.ObjectPlacement)
     start, along = matrix[:2, 3], matrix[:2, 0]
     offset = float(np.dot(np.array(centre) - start, along)) - spec.size[0] / 2
@@ -131,6 +129,28 @@ def _fill(model, container, wall, element_type, maps, centre, name):
     ifcopenshell.api.feature.add_feature(model, feature=opening, element=wall)
     ifcopenshell.api.feature.add_filling(model, opening=opening, element=filling)
     _move_aspects(model, element_type, filling)
+    return filling
+
+
+def _filling(model, container, element_type, name):
+    """Create a typed occurrence for either a new opening or a retained one.
+
+    The type schedule also describes custom parts, which have no BBIM_Window parameters.
+    """
+    spec = D.TYPES_BY_NAME[element_type.Name]
+    door = element_type.is_a("IfcDoorType")
+    ifc_class = "IfcDoor" if door else "IfcWindow"
+    filling = ifcopenshell.api.root.create_entity(model, ifc_class=ifc_class, name=name,
+                                                  predefined_type="DOOR" if door else "WINDOW")
+    ifcopenshell.api.spatial.assign_container(model, products=[filling], relating_structure=container)
+    ifcopenshell.api.type.assign_type(model, related_objects=[filling], relating_type=element_type)
+    width, height = spec.size
+    attributes = {"OverallHeight": height, "OverallWidth": width}
+    if door:
+        attributes["OperationType"] = element_type.OperationType
+    else:
+        attributes["PartitioningType"] = element_type.PartitioningType
+    ifcopenshell.api.attribute.edit_attributes(model, product=filling, attributes=attributes)
     return filling
 
 
@@ -264,9 +284,12 @@ def _door_type(model, name, operation, lining, panel, external):
     return element_type
 
 
-def _common(model, element_type, name, external):
+def _common(model, element_type, name, external, glazing=None):
     pset = ifcopenshell.api.pset.add_pset(model, product=element_type, name=name)
-    ifcopenshell.api.pset.edit_pset(model, pset=pset, properties={"IsExternal": external})
+    properties = {"IsExternal": external}
+    if glazing:
+        properties["GlazingAreaFraction"] = glazing
+    ifcopenshell.api.pset.edit_pset(model, pset=pset, properties=properties)
 
 
 def _contexts(model):

@@ -287,3 +287,21 @@ def build_set(model, checkpoint, folder, letter, discipline, office, titleblock,
         writer.writeheader()
         writer.writerows(rows)
     return rows
+
+
+def finished_views(model):
+    """Exclude removed elements in C01 views, including those in linked architecture.
+
+    Keep the special filters of the three phase plans. The drawing cameras, tags
+    and opening geometry stay in place. Only their visibility changes.
+    """
+    removed = "/Pset_.*Common/.Status=DEMOLISH"
+    phases = {"B MARKET HALL EXISTING", "B MARKET HALL DEMOLITION", "B MARKET HALL NEW"}
+    for camera in model.by_type("IfcAnnotation"):
+        if camera.ObjectType != "DRAWING" or camera.Name in phases:
+            continue
+        pset = ifcopenshell.util.element.get_pset(camera, "EPset_Drawing")
+        filters = (pset.get("Exclude") or "").split(" + ")
+        if removed not in filters:
+            excludes = " + ".join(filter(None, [*filters, removed]))
+            ifcopenshell.api.pset.edit_pset(model, pset=model.by_id(pset["id"]), properties={"Exclude": excludes})

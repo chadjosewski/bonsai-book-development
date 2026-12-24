@@ -9,8 +9,7 @@ Working notes and prompt guide for **chapter 101, "From concept images to matche
 | `project/harbour/BRIEF.md` | The design brief: the source of truth for every number |
 | `project/visual/sketches.py` and `*.png` | Reference sketches drawn to dimension from the brief |
 | `project/visual/IMAGE-BRIEF.md` | The live image brief: style rules, descriptions, current prompts |
-| `project/visual/gpt-round1/`, `gpt-round2/`, `gpt-round3/` | The images each round produced, with review notes |
-| `project/visual/process/` | Screenshots of the ChatGPT session: what was sent, the model's review of the brief, a regenerated image |
+| `project/visual/gpt-round1/`, `gpt-round2/`, `gpt-round3/` | The images each round produced |
 | `project/visual/concept_render.py` | A quick Blender massing render, tried and set aside (see step 2) |
 | This file | The process, the prompts and the lessons |
 
@@ -84,14 +83,14 @@ A fictional plot of 92 × 46 m on a Rhine harbour basin in south-west Germany. H
 - **Size:** 32 m along the street × 14 m deep, two storeys, standing 9 m east of Building A.
 - **Height:** eaves +8.40 m, ridge +11.40 m. The ridge runs east–west, so the street sees the long side and the roof slope, with gables at the east and west ends. *(Confirmed in `BRIEF.md`, 2026-12-05.)*
 - **Walls:** red-brown clinker brick, cleaned and repointed, with a darker brick string course at first-floor level (+4.20 m).
-- **Windows:** eight bays of tall round-arched openings on each floor, fitted with new slim dark steel windows divided into three vertical panes.
-- **Entrance:** a new wide opening in the middle of the ground floor, made by joining two arched bays, with a steel lintel and glazed doors into the market hall.
+- **Windows.** Eight bays on each long side. Round brick heads with a full 0.80 m rise above straight jambs. Slim dark steel divides the 1.60 m width into four lights. Three rows below the spring and vertical bars continuing into the arch. Lower openings 2.80 m tall, upper ones 3.00 m. Leave the deep brick reveals exposed inside and out.
+- **South wall.** Keep all eight arched bays at ground level. The early sketch of an entrance through two bays predates the window survey. The converted opening is upstairs in the west gable, at the bridge.
 - **Roof:** new standing-seam metal roof in mid-grey.
-- **Inside:** a double-height market hall with timber stalls, open up to the new steel roof. At the west end (the end facing Building A) the kept 1928 first floor is a gallery with a café and events space; the glazed bridge arrives onto it through the west gable, and a stair and lift lead down to the hall. *(Adopted from GPT round 2, with the gallery moved to the bridge end.)*
+- **Inside.** Double-height market with exposed brick and timber stalls. Keep the original timber gallery in the western three bays. Face west towards the glazed bridge doors. The open steel stair, wall handrail and steel balustrade are on your right, the glazed lift on your left. A slim steel guard follows the gallery edge between them.
 
 #### The bridge
 
-A fully glazed steel link bridge, 9 m long and 3 m wide, joins Building A to the warehouse at level 1 (underside about +4.5 m), across the paved forecourt between them. It is carried by slim steel Warren trusses (diagonal members) set in the side walls behind the glazing.
+A fully glazed steel bridge crosses the 9 m gap. In plan it skews 1.40 m south from the office corridor to the centre of the west gable. Keep two slender Warren trusses inside the glazing. The deck is 3 m wide at the walls and falls from +4.50 to +4.20 m. Each glazed door pair sits inside the trusses, 400 mm from both deck edges.
 
 #### Forecourt and yard
 
@@ -208,7 +207,7 @@ Then append the negative guidance.
 | Image | Matches | Deviates |
 |---|---|---|
 | KMU street view | Almost exact: three storeys, two shop windows and a centre double door, three windows per upper floor, plain render, coping | Windows wider than square; a door transom. Minor. **Kept.** |
-| Harbour aerial | Six storeys (four-storey glass base, two rendered floors), green roof, PV and plant box, two-storey arched warehouse with a centre entrance, bridge at level 1, play yard, parking behind the warehouse, plane trees on the quay | Glass wraps Building A's east end; more, smaller balconies than the brief. **Kept.** |
+| Harbour aerial | Six storeys (four-storey glass base, two rendered floors), green roof, PV and plant box, two-storey arched warehouse with all eight street bays intact, bridge at level 1, play yard, parking behind the warehouse, plane trees on the quay | Glass wraps Building A's east end; more, smaller balconies than the brief. **Kept.** |
 | Street view | The glass-to-render split, the Warren-truss bridge, the warehouse's long side to the street, plant enclosure, people and bikes | Glass wraps the west corner; the bridge reads longer than 9 m. **Probably kept.** |
 | Quay view | Plane trees, play area, benches, quay wall, barge, warehouse | Five storeys with a set-back top floor and balconies: **a different building. Regenerate.** |
 | Bridge from below | The best one: truss, gable with arched windows, clear sky for a title | Building A's east end glazed and balconied, which the brief made plain render. **Cover short-list.** |

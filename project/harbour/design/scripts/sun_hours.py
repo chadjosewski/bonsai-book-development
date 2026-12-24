@@ -87,13 +87,19 @@ def sun(when):
     return 90 - math.degrees(zen), az % 360
 
 
+def glazed(e):
+    """A window, or a glazed door such as a balcony door: the sun comes in through either."""
+    return e.is_a("IfcWindow") or (e.is_a("IfcDoor") and (U.get_pset(e, "Pset_DoorCommon", "GlazingAreaFraction") or 0) > 0)
+
+
 # The building, as triangles: every element with a body, except the windows' glass and the openings.
 triangles = []
 iterator = ifcopenshell.geom.iterator(settings, model, include=model.by_type("IfcElement"))
 if iterator.initialize():
     while True:
         shape = iterator.get()
-        if not model.by_id(shape.id).is_a("IfcWindow") and not model.by_id(shape.id).is_a("IfcFeatureElement"):
+        element = model.by_id(shape.id)
+        if not glazed(element) and not element.is_a("IfcFeatureElement"):
             verts = np.array(shape.geometry.verts).reshape(-1, 3)
             triangles.append(verts[np.array(shape.geometry.faces).reshape(-1, 3)])
         if not iterator.next():
@@ -126,10 +132,10 @@ FACING = {"north": np.array([0, 1.0]), "south": np.array([0, -1.0]), "east": np.
 storey = next(s for s in model.by_type("IfcBuildingStorey") if s.Name == "Level 5")
 windows = {}
 for w in U.get_decomposition(storey):
-    if not w.is_a("IfcWindow"):
+    if not glazed(w):
         continue
     verts = np.array(ifcopenshell.geom.create_shape(settings, w).geometry.verts).reshape(-1, 3)
-    out = FACING[w.Name.split()[3]]                                   # "Level 5 window north 3"
+    out = FACING[w.Name.split()[-2]]                                  # "Level 5 window north 3"
     centre = (verts.min(0) + verts.max(0)) / 2
     depth = np.abs((verts.max(0) - verts.min(0))[:2] @ np.abs(out))
     inside = centre[:2] - out * (depth / 2 + 0.02)                    # just inside the frame

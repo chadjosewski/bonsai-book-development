@@ -138,3 +138,32 @@ def export(path, objects, extra=()):
     print(f"USD {path}: {sunk} paving slab(s) sunk 10 mm")
     print(f"USD {path}: {moved} IFC values on {sum(1 for p in stage.Traverse() if p.HasAttribute('ifc:globalId'))} prims")
     return stage
+
+
+def omissions(path, tool, element, why=None):
+    """Beside the USD, a CSV of every IfcElement in the model that has no prim in it, and why: so the
+    difference between the model's count and the stage's is a list, not just a number. `why(entity)`,
+    from the render script, names the rule that hid an element, where it knows one."""
+    import csv
+    import pathlib
+    out = pathlib.Path(path).with_name(pathlib.Path(path).stem + "-omitted.csv")
+    rows = []
+    for entity in tool.Ifc.get().by_type("IfcElement"):
+        obj = tool.Ifc.get_object(entity)
+        if entity.is_a("IfcFeatureElementSubtraction"):
+            reason = "an opening: a void cut from its host, not a surface"
+        elif obj is None:
+            reason = "no object in the scene: no body representation to draw"
+        elif obj.type != "MESH":
+            reason = f"not a mesh in the scene ({obj.type.lower()})"
+        elif obj.hide_render:
+            reason = (why(entity) if why else None) or "hidden from rendering in the first view"
+        else:
+            continue
+        rows.append((entity.GlobalId, entity.is_a(), entity.Name or "", reason))
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["GlobalId", "Class", "Name", "Reason"])
+        writer.writerows(sorted(rows, key=lambda r: (r[3], r[1], r[2])))
+    print(f"USD omissions: {len(rows)} elements, listed in {out.name}")
+    return out

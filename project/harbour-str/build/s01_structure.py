@@ -21,7 +21,8 @@ import ifcpatch
 
 CHECKPOINT = "STR-01-structure"
 QUERY = ("IfcColumn + IfcBeam + IfcSlab, type!=BS-200 + IfcWall, type=/CW-250|BW-300|MW-.*/ "
-         "+ IfcRampFlight + IfcStairFlight + IfcMember, type=HEA-200")
+         "+ IfcRampFlight + IfcStairFlight + IfcMember, type=/HEA-200|TR-.*|TN-.*/ "
+         "+ IfcPlate, type=GP-20")
 
 
 def build(model=None):

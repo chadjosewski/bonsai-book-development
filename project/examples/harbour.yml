@@ -32,10 +32,10 @@ chapters:
   61: {slug: drawing-styles-per-scale, start: ARC-20-annotation, checkpoint: ARC-21-styles, files: [drawings/assets/kmu.css]}
   62: {slug: title-blocks-and-revisions, start: ARC-21-styles, checkpoint: ARC-22-titleblock, files: [layouts/titleblocks/KMU-A1.svg, schedules/RHQ-drawing-register.ods]}
   63: {slug: sheet-sets-and-batch-issue, start: ARC-22-titleblock, checkpoint: ARC-23-sheet-set, files: ["layouts/*.svg"]}
-  64: {slug: schedules-that-round-trip, start: ARC-23-sheet-set, checkpoint: ARC-24-schedules, files: ["schedules/*", exchange/RHQ-hardware-from-ironmonger.ods]}
+  64: {slug: schedules-that-round-trip, start: ARC-23-sheet-set, checkpoint: ARC-24-schedules, files: ["schedules/*.ods", exchange/RHQ-hardware-from-ironmonger.ods]}
   65: {slug: drawing-linked-models, start: ARC-24-schedules, checkpoint: ARC-25-linked}
   "75.1": {slug: hvac-construction-issue, start: ARC-31-basement-and-hall, checkpoint: ARC-32-riser-shaft}
   "77.2": {slug: construction-drawing-sets, start: ARC-32-riser-shaft, checkpoint: ARC-33-construction-issue}
-  78: {slug: 5d-costs-and-programme, start: ARC-25-linked, checkpoint: ARC-26-costs}
-  79: {slug: programmes-p6-msproject, start: ARC-26-costs, checkpoint: ARC-27-programme}
-  81: {slug: sustainability-energy-carbon, start: ARC-27-programme, checkpoint: ARC-28-sustainability}
+  78: {slug: 5d-costs-and-programme, start: ARC-25-linked, checkpoint: ARC-26-costs, files: [schedules/KG334-windows.csv, schedules/KG334-occurrences.csv]}
+  79: {slug: programmes-p6-msproject, start: ARC-26-costs, checkpoint: ARC-27-programme, files: [programme/RHQ-programme-contractor-1.xml, programme/progress-2027-07-30.csv]}
+  81: {slug: sustainability-energy-carbon, start: ARC-27-programme, checkpoint: ARC-28-sustainability, files: [ARC-08-warehouse-existing.ifc, ARC-26-costs.ifc, schedules/warehouse.py, "schedules/*.csv", standard/materials.csv]}

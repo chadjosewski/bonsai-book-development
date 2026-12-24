@@ -35,7 +35,11 @@ s.text(X(24), Y(8.4) + 4, "Building A, 6 storeys over B1", anchor="middle", weig
 bx, by = D.ORIGIN_B; fb = D.FOOTPRINT_B
 R(bx, by, bx + fb[0], by + fb[1], fill="#f1e3c8", stroke="#9a6b2f", width=1.8)
 s.text(X(bx + fb[0] / 2), Y(7) + 4, "Building B, warehouse (market hall)", anchor="middle", weight="bold", fill="#7a5320")
-R(48, D.BRIDGE_Y - 1.5, 57, D.BRIDGE_Y + 1.5, fill=ORANGE, stroke=ORANGE, opacity=0.45)
+ends = [(x, y + side * D.BRIDGE_WIDTH / 2) for x, y, side in
+        [(48, D.BRIDGE_START[1], 1), (57, D.BRIDGE_END[1], 1),
+         (57, D.BRIDGE_END[1], -1), (48, D.BRIDGE_START[1], -1)]]
+points = " ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in ends)
+s.add(f'<polygon points="{points}" fill="{ORANGE}" stroke="{ORANGE}" fill-opacity="0.45"/>')
 s.text(X(52.5), Y(D.BRIDGE_Y + 1.5) - 4, "bridge at L1", anchor="middle", size=10, fill="#a85a10")
 s.text(X(52.5), Y(3), "forecourt", anchor="middle", size=11)
 s.text(X(52.5), Y(3) + 13, "9.0 m", anchor="middle", size=10, fill="#666666")

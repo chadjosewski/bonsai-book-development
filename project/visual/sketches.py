@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, FancyArrow
 
 HERE = pathlib.Path(__file__).resolve().parent
-plt.rcParams.update({"font.family": "Source Sans 3", "font.size": 9})
+plt.rcParams.update({"font.family": ["Source Sans 3", "DejaVu Sans"], "font.size": 9})
 
 INK, MID, LIGHT, GLASS, BRICK, RENDER, GREEN, WATER = "#222", "#777", "#bbb", "#9fc3d6", "#a65a3c", "#ece6da", "#8fb56b", "#a9cbe0"
 
@@ -83,10 +83,11 @@ def harbour_site():
     label(ax, 75, 5.2, "32 × 14 m, 2 storeys, market hall + café", fontsize=8)
     label(ax, 88, 9, "ridge", fontsize=6.5, color=BRICK)
     # bridge
-    ax.add_patch(Rectangle((50, 7.5), 9, 3, fc=GLASS, ec=INK, lw=1.2))
-    label(ax, 54.5, 12.0, "glazed bridge\nat level 1", fontsize=7)
+    # Drawing origin lies 2 m west and 2 m south of the building grid.
+    ax.add_patch(Polygon([(50, 8.9), (59, 7.5), (59, 10.5), (50, 11.9)], fc=GLASS, ec=INK, lw=1.2))
+    label(ax, 54.5, 13.5, "glazed bridge\nat level 1", fontsize=7)
     # forecourt
-    ax.add_patch(Rectangle((50, 0), 9, 7.5, fc="#efe9df", ec="none"))
+    ax.add_patch(Polygon([(50, 0), (59, 0), (59, 7.5), (50, 8.9)], fc="#efe9df", ec="none"))
     label(ax, 54.5, 3.5, "forecourt\n(paved)", fontsize=7)
     # demolished shed
     ax.add_patch(Rectangle((59, 18), 18, 9, fill=False, ec="#c33", lw=1, ls=(0, (3, 2))))
@@ -212,10 +213,8 @@ def building_a_north():
                     ax.add_patch(Rectangle((x, z + 0.1), W, 2.4, fc=GLASS, ec=INK, lw=0.6))
                     ax.plot([x, x + W], [z + 1.0, z + 1.0], color=INK, lw=1.0)
     # bridge to the warehouse at level 1, on the east (left) end
-    ax.add_patch(Rectangle((-4.0, 4.5), 4.0, 3.4, fc=GLASS, ec=INK, lw=0.8))
-    for i in range(2):
-        ax.plot([-4 + 2 * i, -2 + 2 * i], [4.5, 7.9], color=INK, lw=0.8)
-    label(ax, -2.0, 8.6, "bridge", fontsize=6.5)
+    bridge_section(ax, -9, 4.2, 4.5)
+    label(ax, -4.5, 8.6, "bridge", fontsize=6.5)
     ax.add_patch(Rectangle((4, 22.4), 12, 2.8, fc="#a8a8a8", ec=INK, lw=0.8, hatch="---"))
     label(ax, 10, 26.0, "plant enclosure", fontsize=7)
     names = ["±0.00  shops: service doors and windows", "+4.50  offices", "+7.90  offices", "+11.30  offices",
@@ -227,7 +226,7 @@ def building_a_north():
         ax.plot([i * 8, i * 8], [-1.2, -0.2], color=MID, lw=0.6)
         label(ax, i * 8, -1.9, str(7 - i), fontsize=7, color=MID, box=False)
     label(ax, 24, -3.4, "two 1.35 m windows per 8 m bay, aligned on every floor; render (ETICS) throughout", fontsize=7.5)
-    ax.set_xlim(-6, 66)
+    ax.set_xlim(-10, 66)
     ax.set_ylim(-4.8, 27.5)
     ax.axis("off")
     ax.set_title("Rheinhafen Quarter · Building A, north elevation to the quay (sketch, 48 m long)", loc="left", fontsize=12, weight="bold")
@@ -235,6 +234,27 @@ def building_a_north():
 
 
 # --------------------------------------------------------------------------- warehouse south elevation
+def round_heads(ax, colour):
+    """The same eight bays in elevation and in the longitudinal section."""
+    for x in range(2, 32, 4):
+        for sill, spring in [(0.9, 2.9), (5.0, 7.2)]:
+            ax.add_patch(Rectangle((x - .8, sill), 1.6, spring - sill, fc=colour, ec=INK, lw=.6))
+            ax.add_patch(matplotlib.patches.Wedge((x, spring), .8, 0, 180, fc=colour, ec=INK, lw=.6))
+            for dx in (-.3675, 0., .3675):
+                ax.plot([x + dx] * 2, [sill, spring + math.sqrt(.8**2 - dx**2)], color=INK, lw=.5)
+            for z in np.linspace(sill, spring, 4)[1:]:
+                ax.plot([x - .8, x + .8], [z, z], color=INK, lw=.5)
+
+
+def bridge_section(ax, start, z0, z1):
+    """Four glazed panels and alternating braces. The ends remain vertical."""
+    x, z = np.linspace(start, start + 9, 5), np.linspace(z0, z1, 5)
+    ax.add_patch(Polygon([(x[0], z0), (x[-1], z1), (x[-1], z1 + 2.9), (x[0], z0 + 2.9)],
+                         fc=GLASS, ec=INK, lw=1))
+    ax.plot(x, z + np.array([0, 2.9, 0, 2.9, 0]), color=INK, lw=.8)
+    ax.vlines(x[1:-1], z[1:-1], z[1:-1] + 2.9, colors=INK, linewidths=.45)
+
+
 def warehouse_south():
     fig, ax = plt.subplots(figsize=(10, 4.6))
     ax.set_aspect("equal")
@@ -248,19 +268,9 @@ def warehouse_south():
         ax.plot([i, i], [eaves + 0.15, ridge], color="#5d656c", lw=0.4)
     label(ax, 16, 10.0, "new standing-seam metal roof (ridge beam, HEA rafters)", fontsize=7.5, color="white", box=False)
     # brick piers and arched windows, 8 bays of 4 m
-    for i in range(8):
-        x0 = 0.9 + i * 4.0
-        for z0, h in ([(4.8, 2.6)] if i in (3, 4) else [(0.6, 2.4), (4.8, 2.6)]):
-            ax.add_patch(Rectangle((x0, z0), 2.2, h, fc="#4b5a60", ec=INK, lw=0.6))
-            ax.add_patch(matplotlib.patches.Wedge((x0 + 1.1, z0 + h), 1.1, 0, 180, fc="#4b5a60", ec=INK, lw=0.6))
-            for k in range(1, 3):
-                ax.plot([x0 + k * 0.733, x0 + k * 0.733], [z0, z0 + h + 0.5], color="#ccc", lw=0.4)
-    ax.add_patch(Rectangle((13.6, 0), 4.8, 3.6, fc="#3b4a50", ec=INK, lw=1))
-    ax.add_patch(Rectangle((13.3, 3.6), 5.4, 0.35, fc="#555", ec=INK, lw=0.8))
-    label(ax, 16.0, -1.9, "new opening: two arched bays combined, steel lintel", fontsize=6.5)
-    label(ax, 16.0, 1.6, "market hall\nentrance", fontsize=7, color="white", box=False)
-    ax.plot([0, 13.3], [4.2, 4.2], color="#7a3f28", lw=1.6)
-    ax.plot([18.7, 32], [4.2, 4.2], color="#7a3f28", lw=1.6)
+    round_heads(ax, "#abc7d1")
+    label(ax, 16.0, -1.9, "eight bays · opening 1.60 m · arch rise 0.80 m · crowns +3.70 and +8.00", fontsize=7)
+    ax.plot([0, 32], [4.2, 4.2], color="#7a3f28", lw=1.6)
     label(ax, 6, 4.2, "brick string course, first floor +4.20", fontsize=6.5)
     for z, n in [(0, "±0.00"), (4.2, "+4.20 first floor"), (eaves, f"+{eaves:.2f} eaves"), (ridge, f"+{ridge:.2f} ridge")]:
         ax.plot([32.6, 34], [z, z], color=INK, lw=0.6)
@@ -302,7 +312,10 @@ def harbour_massing():
     ax.add_patch(Polygon([iso(59, 2, 8.4), iso(91, 2, 8.4), ridge[1], ridge[0]], fc="#8a9197", ec=INK, lw=0.8))
     ax.add_patch(Polygon([iso(59, 2, 8.4), ridge[0], iso(59, 16, 8.4)], fc="#c98a6b", ec=INK, lw=0.8))
     # bridge
-    box(ax, 50, 7.5, 4.5, 9, 3, 3.4, "#cfe1ea", GLASS, GLASS)
+    ax.add_patch(Polygon([iso(50, 8.9, 4.5), iso(59, 7.5, 4.2), iso(59, 7.5, 7.1), iso(50, 8.9, 7.4)],
+                         fc=GLASS, ec=INK, lw=.8))
+    ax.add_patch(Polygon([iso(50, 8.9, 7.4), iso(59, 7.5, 7.1), iso(59, 10.5, 7.1), iso(50, 11.9, 7.4)],
+                         fc="#cfe1ea", ec=INK, lw=.8))
     # building A: glazed base (levels 0-3) and rendered top (4-5)
     box(ax, 2, 2, 0, 48, 16.8, 14.7, "#ddd", "#d9d2c5", GLASS)
     box(ax, 2, 2, 14.7, 48, 16.8, 6.8, "#a9c48a", "#e4ddd0", RENDER)
@@ -363,14 +376,12 @@ def kmu_south():
 # --------------------------------------------------------------------------- warehouse interior
 # Local warehouse coordinates: x from the west gable (0) to the east gable (32), y from the
 # south wall (0) to the north wall (14), z from the ground floor (0). The bridge arrives through
-# the west gable at y 5.5-8.5 (site y 7.5-10.5).
+# the west gable at y 5.5-8.5 (site y 5.5-8.5).
 WH_L, WH_W, EAVES, RIDGE, GALLERY = 32.0, 14.0, 8.4, 11.4, 4.2
 GALLERY_DEPTH = 12.0                     # three 4 m bays of the 1928 floor kept at the west end
-BRIDGE_Y = (5.5, 8.5)
-STAIR = (12.0, 18.4, 11.0, 12.5)         # x0, x1, y0, y1: 24 risers of 175 mm, going 280 mm, down eastwards
-LIFT = (12.0, 14.0, 2.0, 4.0)            # glazed shaft standing in the hall at the gallery edge
-ENTRANCE = (13.6, 18.4)                  # south wall, two bays joined under a steel lintel
-STALLS = [(x, y) for x in (20.0, 25.0) for y in (3.0, 9.0)] + [(x, 9.0) for x in (14.5,)]
+STAIR = (12., 18.72, 12.29, 13.49)       # 24 steel treads at 280 mm, 1.20 m wide
+LIFT = (12.10, 13.95, .56, 2.66)            # west-facing doors onto the retained gallery
+STALLS = [(x, y) for x in (19.5, 22.8) for y in (3.0, 9.0)] + [(x, 9.0) for x in (14.5,)]
 
 
 def warehouse_interior_plan():
@@ -379,36 +390,42 @@ def warehouse_interior_plan():
     ax.add_patch(Rectangle((-0.5, -0.5), WH_L + 1, WH_W + 1, fc=BRICK, ec=INK, lw=1.2))
     ax.add_patch(Rectangle((0, 0), WH_L, WH_W, fc="white", ec="none"))
     ax.add_patch(Rectangle((0, 0), GALLERY_DEPTH, WH_W, fc="#f3e6cf", ec=INK, lw=1, ls=(0, (5, 3))))
-    label(ax, 6.0, 12.4, "GALLERY ABOVE at +4.20\ncafé and events, on the kept 1928 floor\n(three bays, 12 m)", fontsize=8)
-    ax.plot([GALLERY_DEPTH, GALLERY_DEPTH], [0, WH_W], color=INK, lw=2)
-    label(ax, GALLERY_DEPTH + 0.3, 6.5, "gallery edge\nand guard rail", fontsize=6.5, ha="left")
+    label(ax, 6.0, 12.4, "GALLERY ABOVE at +4.20\ncafé on the retained 1928 floor\n(three bays, 12 m)", fontsize=8)
+    ax.plot([GALLERY_DEPTH] * 2, [LIFT[3] + .025, STAIR[2]], color=INK, lw=2)
+    label(ax, GALLERY_DEPTH - 0.4, 6.5, "gallery edge\nand guard rail", fontsize=6.5, ha="right")
     x0, x1, y0, y1 = STAIR
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="#ddd", ec=INK, lw=0.8))
-    for i in range(1, 23):
+    for i in range(1, 24):
         ax.plot([x0 + i * 0.28, x0 + i * 0.28], [y0, y1], color=MID, lw=0.4)
     ax.annotate("", xy=(x1, (y0 + y1) / 2), xytext=(x0 + 0.3, (y0 + y1) / 2), arrowprops=dict(arrowstyle="->", lw=0.8))
-    label(ax, (x0 + x1) / 2, y0 - 0.6, "stair down to the hall", fontsize=7)
+    label(ax, (x0 + x1) / 2, y0 - 0.6, "steel stair down to the hall", fontsize=7)
     x0, x1, y0, y1 = LIFT
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=GLASS, ec=INK, lw=1))
-    ax.plot([x0, x1], [y0, y1], color=INK, lw=0.5)
-    ax.plot([x0, x1], [y1, y0], color=INK, lw=0.5)
-    label(ax, x1 + 0.3, (y0 + y1) / 2, "glazed lift", fontsize=7, ha="left")
-    ax.add_patch(Rectangle((-6.5, BRIDGE_Y[0]), 6.0, BRIDGE_Y[1] - BRIDGE_Y[0], fc=GLASS, ec=INK, lw=1))
-    label(ax, -3.5, BRIDGE_Y[1] + 0.8, "bridge from\nBuilding A (L1)", fontsize=7)
-    ax.add_patch(Rectangle((-0.5, BRIDGE_Y[0]), 0.5, BRIDGE_Y[1] - BRIDGE_Y[0], fc="white", ec="none"))
+    mid = (y0 + y1) / 2
+    ax.add_patch(Rectangle((x0 + .23, mid - .55), 1.40, 1.10, fc="white", ec=INK, lw=.7))
+    ax.plot([x0, x0], [mid - .45, mid + .45], color="white", lw=2)
+    label(ax, x1 + .35, mid - .44, "630 kg lift\n900 mm entrance", fontsize=7, ha="left")
+    ax.add_patch(Polygon([(-9, 6.9), (0, 5.5), (0, 8.5), (-9, 9.9)], fc=GLASS, ec=INK, lw=1))
+    label(ax, -4.5, 10.6, "bridge from\nBuilding A (L1)", fontsize=7)
+    ax.add_patch(Rectangle((-0.5, 5.9), 0.5, 2.2, fc="white", ec=INK, lw=.65))
     for x, y in STALLS:
         ax.add_patch(Rectangle((x - 1.5, y - 1.0), 3.0, 2.0, fc="#e2c99a", ec=INK, lw=0.6))
     label(ax, 22.5, 6.0, "DOUBLE-HEIGHT MARKET HALL\nopen to the roof (+11.40 at the ridge)", fontsize=8.5, weight="bold")
-    ax.add_patch(Rectangle((ENTRANCE[0], -0.5), ENTRANCE[1] - ENTRANCE[0], 0.5, fc="white", ec=INK, lw=0.8))
-    label(ax, sum(ENTRANCE) / 2, -1.4, "entrance from Hafenstraße", fontsize=7)
+    # Matching glazed entrances at site x = 83 m, measured from the west gable.
+    for wall in (-.5, WH_W):
+        ax.add_patch(Rectangle((24.2, wall), 3.6, .5, fc=GLASS, ec=INK, lw=.65))
+        for post in (25., 26., 27.):
+            ax.plot([post, post], [wall, wall + .5], color=INK, lw=.65)
+    label(ax, 26, -1.4, "street entrance", fontsize=7)
+    label(ax, 26, WH_W + 1.8, "quay entrance", fontsize=7)
     for i in range(9):
         ax.plot([i * 4, i * 4], [WH_W + 0.6, WH_W + 1.2], color=MID, lw=0.6)
-    label(ax, 16, WH_W + 1.8, "4 m bays (8), piers between the arched windows", fontsize=7, color=MID)
+    label(ax, 12, WH_W + 1.8, "Eight 4 m bays with the original brick piers", fontsize=7, color=MID)
     label(ax, -2.0, -1.4, "west gable", fontsize=7)
     label(ax, WH_L + 1.2, 7.0, "east\ngable", fontsize=7)
     ax.add_patch(FancyArrow(WH_L + 3.5, 10.5, 0, 2.5, width=0.15, head_width=0.7, head_length=0.8, color=INK))
     label(ax, WH_L + 3.5, 14.2, "N", fontsize=8)
-    ax.set_xlim(-8, 38)
+    ax.set_xlim(-10, 38)
     ax.set_ylim(-2.5, 17)
     ax.axis("off")
     ax.set_title("Rheinhafen Quarter · warehouse ground floor plan, gallery above (sketch, 32 × 14 m)", loc="left", fontsize=12, weight="bold")
@@ -422,11 +439,7 @@ def warehouse_long_section():
     ax.add_patch(Rectangle((-1, -0.6), WH_L + 2, 0.6, fc="#ccc", ec="none"))
     # north wall seen beyond, with its arched windows
     ax.add_patch(Rectangle((0, 0), WH_L, EAVES, fc="#e9cbbd", ec=INK, lw=0.8))
-    for i in range(8):
-        x0 = 0.9 + i * 4.0
-        for z0, h in ((0.6, 2.4), (4.8, 2.6)):
-            ax.add_patch(Rectangle((x0, z0), 2.2, h, fc="#9fb7c4", ec=INK, lw=0.5))
-            ax.add_patch(matplotlib.patches.Wedge((x0 + 1.1, z0 + h), 1.1, 0, 180, fc="#9fb7c4", ec=INK, lw=0.5))
+    round_heads(ax, "#a9c7d6")
     # cut gables and roof
     ax.add_patch(Rectangle((-0.5, 0), 0.5, RIDGE, fc=BRICK, ec=INK, lw=1))     # cut on the ridge line
     ax.add_patch(Rectangle((WH_L, 0), 0.5, RIDGE, fc=BRICK, ec=INK, lw=1))
@@ -448,13 +461,13 @@ def warehouse_long_section():
     zs = np.linspace(GALLERY, 0, 25)
     for i in range(24):
         ax.plot([xs[i], xs[i + 1], xs[i + 1]], [zs[i], zs[i], zs[i + 1]], color=INK, lw=0.8)
-    label(ax, 16.5, 3.3, "stair", fontsize=7)
+    ax.plot(xs, zs + 1.1, color=INK, lw=1)
+    ax.vlines(xs, zs, zs + 1.1, color=INK, linewidths=.4)
+    label(ax, 17.1, 3.6, "steel stair and rail", fontsize=7)
     label(ax, 13.0, GALLERY + 3.1, "(glazed lift on the south side,\nbehind the viewer)", fontsize=6.5, color=MID)
     # bridge arriving through the west gable
-    ax.add_patch(Polygon([[-6.5, GALLERY + 0.3], [-0.5, GALLERY], [-0.5, GALLERY + 3.4], [-6.5, GALLERY + 3.7]], fc=GLASS, ec=INK, lw=1))
-    for i in range(3):
-        ax.plot([-6.5 + 2 * i, -4.5 + 2 * i], [GALLERY + 0.3, GALLERY + 3.6], color=INK, lw=0.8)
-    ax.add_patch(Rectangle((-0.5, GALLERY), 0.5, 3.4, fc="white", ec=INK, lw=0.6))
+    bridge_section(ax, -9, 4.5, GALLERY)
+    ax.add_patch(Rectangle((-0.5, GALLERY), 0.5, 2.6, fc="white", ec=INK, lw=0.6))
     label(ax, -3.5, GALLERY + 4.4, "bridge: floor falls 0.30 m\nfrom +4.50 (Building A) to +4.20", fontsize=7)
     label(ax, 22, 5.5, "DOUBLE-HEIGHT MARKET HALL", fontsize=9, weight="bold")
     for z, n in ((0, "±0.00"), (GALLERY, "+4.20 gallery"), (EAVES, "+8.40 eaves"), (RIDGE, "+11.40 ridge")):
@@ -462,7 +475,7 @@ def warehouse_long_section():
         ax.text(WH_L + 2.2, z, n, va="center", fontsize=7.5)
     label(ax, -0.25, -1.2, "west gable", fontsize=7)
     label(ax, WH_L + 0.25, -1.2, "east gable", fontsize=7)
-    ax.set_xlim(-8, 40)
+    ax.set_xlim(-10, 40)
     ax.set_ylim(-1.8, 13.2)
     ax.axis("off")
     ax.set_title("Rheinhafen Quarter · warehouse long section, looking north (sketch)", loc="left", fontsize=12, weight="bold")
@@ -474,16 +487,12 @@ def warehouse_interior_view():
     Looking west, north is on the right."""
     fig, ax = plt.subplots(figsize=(10, 7.4))
     ax.set_aspect("equal")
-    X = lambda y: y                       # y (south 0 .. north 14) runs left to right
     ax.add_patch(Rectangle((-1.5, -0.5), WH_W + 3, 0.5, fc="#ccc", ec="none"))
-    # the west gable wall at the back, with the bridge opening and the high arched window
+    # The west gable bridge pair replaces the single upper arch.
     ax.add_patch(Polygon([[0, 0], [WH_W, 0], [WH_W, EAVES], [WH_W / 2, RIDGE], [0, EAVES]], fc="#d9a184", ec=INK, lw=1))
-    ax.add_patch(Rectangle((X(BRIDGE_Y[0]), GALLERY), BRIDGE_Y[1] - BRIDGE_Y[0], 3.4, fc="#cfe4ee", ec=INK, lw=1.2))
-    for k in range(3):
-        ax.plot([X(BRIDGE_Y[0]) + k, X(BRIDGE_Y[0]) + k + 1], [GALLERY, GALLERY + 3.4], color=INK, lw=0.6)
-    label(ax, 7.0, GALLERY + 4.0, "glazed bridge from Building A,\narriving onto the gallery floor", fontsize=7.5)
-    ax.add_patch(Rectangle((6.3, 8.7), 1.4, 1.0, fc="#a9c7d6", ec=INK, lw=0.6))
-    ax.add_patch(matplotlib.patches.Wedge((7.0, 9.7), 0.7, 0, 180, fc="#a9c7d6", ec=INK, lw=0.6))
+    for y in (5.9, 7.0):
+        ax.add_patch(Rectangle((y, GALLERY), 1.10, 2.6, fc="#cfe4ee", ec=INK, lw=1.2))
+    label(ax, 7.0, GALLERY + 3.95, "glazed bridge from Building A,\narriving onto the gallery floor", fontsize=7.5)
     # roof structure: rafters on the cut line, ridge beam, timber deck
     ax.plot([0, WH_W / 2, WH_W], [EAVES, RIDGE, EAVES], color="#333", lw=3)
     ax.plot([-0.6, WH_W / 2, WH_W + 0.6], [EAVES + 0.2, RIDGE + 0.25, EAVES + 0.2], color="#b48a5a", lw=3)
@@ -494,22 +503,23 @@ def warehouse_interior_view():
         ax.add_patch(Rectangle((x0, 0), 0.5, EAVES, fc=BRICK, ec=INK, lw=1))
     # the gallery front, 12 m in front of the gable: its edge beam, the floor and the guard rail
     ax.add_patch(Rectangle((0, GALLERY - 0.35), WH_W, 0.35, fc="#8a6a45", ec=INK, lw=1))
-    ax.plot([0, WH_W], [GALLERY + 1.1, GALLERY + 1.1], color=INK, lw=1.4)
-    for y in np.linspace(0, WH_W, 57):
+    ax.plot([LIFT[3] + .025, STAIR[2]], [GALLERY + 1.1, GALLERY + 1.1], color=INK, lw=1.4)
+    for y in np.linspace(LIFT[3] + .025, STAIR[2], 88):
         ax.plot([y, y], [GALLERY, GALLERY + 1.1], color=INK, lw=0.35)
-    for y in (3.5, 10.5):
-        ax.add_patch(Rectangle((y - 0.12, 0), 0.24, GALLERY - 0.35, fc="#444", ec="none"))
-    label(ax, 7.0, GALLERY + 1.75, "GALLERY +4.20: café and events, 12 m deep (behind this edge)", fontsize=7.5, weight="bold")
+    ax.add_patch(Rectangle((6.88, 0), 0.24, GALLERY - 0.35, fc="#444", ec="none"))
+    label(ax, 7.0, GALLERY + 2.95, "GALLERY +4.20 · café and events", fontsize=7.5, weight="bold")
     label(ax, 7.0, 2.2, "lower space under the gallery\n(old timber joists on steel beams overhead)", fontsize=7)
     # stair on the north (right), lift on the south (left)
-    xs = np.linspace(STAIR[2], STAIR[3], 2)
+    ax.vlines(STAIR[2:], GALLERY, GALLERY + 1.1, color=INK, linewidths=1.)
     for k in range(25):
         z = GALLERY * k / 24
         ax.plot([STAIR[2], STAIR[3]], [z, z], color="#666", lw=0.5)
     ax.add_patch(Rectangle((STAIR[2], 0), STAIR[3] - STAIR[2], GALLERY, fc="none", ec=INK, lw=1, hatch="---"))
-    label(ax, (STAIR[2] + STAIR[3]) / 2, GALLERY + 0.55, "stair", fontsize=7)
-    ax.add_patch(Rectangle((LIFT[2], 0), LIFT[3] - LIFT[2], GALLERY + 2.6, fc=GLASS, ec=INK, lw=1.2, alpha=0.9))
-    label(ax, (LIFT[2] + LIFT[3]) / 2, GALLERY + 3.0, "glazed lift", fontsize=7)
+    label(ax, (STAIR[2] + STAIR[3]) / 2, GALLERY + 1.65, "steel stair", fontsize=7)
+    ax.add_patch(Rectangle((LIFT[2], 0), LIFT[3] - LIFT[2], 8.18, fc=GLASS, ec=INK, lw=1.2, alpha=0.9))
+    ax.add_patch(Rectangle((1.06, 0), 1.10, 2.20, fc="none", ec=INK, lw=.7))
+    ax.plot(LIFT[2:], [GALLERY, GALLERY], color=INK, lw=.8)
+    label(ax, (LIFT[2] + LIFT[3]) / 2, 7.70, "630 kg lift", fontsize=7)
     # stalls in the double-height hall, in front of the gallery
     for y in (5.0, 9.0):
         ax.add_patch(Rectangle((y - 1.4, 0), 2.8, 1.0, fc="#e2c99a", ec=INK, lw=0.8))

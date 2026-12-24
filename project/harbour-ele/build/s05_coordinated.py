@@ -6,8 +6,8 @@ disciplines, answering ELE-03's part of the construction clash run:
   and the corridor bay's mains (y 2.0, 6.4, 9.6 and 13.1). Their circuits are made again with them.
 - Every other ceiling, wall and floor device that touches a duct, pipe, panel, stack or beam of
   MEC-05, PLU-05 or STR-02 moves to the nearest place in its room that is clear.
-- The market hall's pendants hang 3 m below the roof, under the ducts; the lights under the gallery
-  hang below its beams.
+- The market hall's pendants hang 3 m below the roof between the mains. The lights under
+  the gallery hang below its beams.
 - The west core's cable ladder in the basement runs beside the plumbing risers, not through them.
 - The office floors' corridor trays rise 60 mm, over the supply connector from the west core's
   riser; the PV inverter on the roof stands beside AHU-01, not inside it.

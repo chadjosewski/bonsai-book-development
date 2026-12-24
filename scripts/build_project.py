@@ -6,6 +6,8 @@ Usage:
     python scripts/build_project.py kmu --compare      # compare each result with the committed
                                                        # checkpoint in project/<project>/ (by fingerprint)
 
+    python scripts/build_project.py harbour --warehouse-arches  # build only the first nine steps in build/harbour-arches
+
 Steps are the modules project/build/<project>/sNN_*.py (or project/<project>/build/sNN_*.py),
 run in order. The first
 step creates the model; each later step changes the previous step's result.
@@ -68,7 +70,13 @@ def main():
     parser.add_argument("project")
     parser.add_argument("--until", type=int)
     parser.add_argument("--compare", action="store_true")
+    parser.add_argument("--warehouse-arches", action="store_true",
+                        help="build the revised Quarter survey and refurbishment in build/harbour-arches")
     args = parser.parse_args()
+    if args.warehouse_arches:
+        if args.project != "harbour" or args.until not in (None, 8, 9):
+            parser.error("--warehouse-arches is for harbour through ARC-08 or ARC-09")
+        args.until = args.until or 9
 
     # KMU's steps live in project/build/kmu/; the Rheinhafen Quarter's next to its brief, in
     # project/harbour/build/ (BRIEF.md § 12).
@@ -76,7 +84,7 @@ def main():
     if not step_dir.is_dir():
         step_dir = ROOT / "project" / args.project / "build"
     sys.path.insert(0, str(step_dir))
-    out_dir = ROOT / "build" / args.project
+    out_dir = ROOT / "build" / ("harbour-arches" if args.warehouse_arches else args.project)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     steps = sorted(step_dir.glob("s[0-9][0-9]_*.py"))
@@ -97,8 +105,15 @@ def main():
         # A revision rebuilt from scratch seeds from the issue it revises, so unchanged elements keep their GlobalIds.
         common.stable_guids(model, getattr(module, "GUID_SEED", module.CHECKPOINT), known)
         out = out_dir / f"{module.CHECKPOINT}.ifc"
-        write(model, out)
-        line = f"{module.CHECKPOINT:<28} {len(list(model)):>6} entities  {time.time() - started:5.1f} s"
+        # Detail the lift assemblies on the outgoing copy. Inserting their
+        # profiles earlier would renumber every later STEP example in the book.
+        output = model
+        if args.project == "harbour" and model.by_type("IfcTransportElement"):
+            from hoist import equip_checkpoint
+            sort_sets(model)
+            output = equip_checkpoint(model)
+        write(output, out)
+        line = f"{module.CHECKPOINT:<28} {len(list(output)):>6} entities  {time.time() - started:5.1f} s"
         corrections += getattr(module, "V1_CORRECTIONS", [])
         if args.compare:
             committed = ROOT / "project" / args.project / f"{module.CHECKPOINT}.ifc"

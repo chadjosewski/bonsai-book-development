@@ -30,8 +30,9 @@ import check_register  # noqa: E402
 
 R_SURFACE_WALL = 0.13 + 0.04   # Rsi + Rse, horizontal heat flow, DIN EN ISO 6946
 WINDOWS = {"W-135-200": 0.80, "W-135-240": 0.80, "W-135-120": 0.80,      # triple glazing, aluminium frame
-           "W-ST-160-200": 1.10, "W-ST-160-240": 1.10}                   # slim steel frames in the 1928 openings
-DOORS = {"D-129-230": "Rw 32 dB", "D-135-230": "Rw 27 dB", "D-100-210": "Rw 37 dB", "DP-100-210": "Rw 32 dB"}
+           "W-ST-160-300": 1.10, "W-ST-160-280": 1.10}                   # slim steel frames in the 1928 openings
+DOORS = {"D-360-315": "Rw 32 dB", "D-220-260": "Rw 32 dB", "D-129-230": "Rw 32 dB", "D-135-230": "Rw 27 dB", "D-100-210": "Rw 37 dB", "DP-100-210": "Rw 32 dB",
+         "D-135-250": "Rw 40 dB"}
 
 source, target = sys.argv[1:3]
 model = ifcopenshell.open(source)
@@ -67,6 +68,8 @@ for window in model.by_type("IfcWindow"):
     written["windows"] += 1
 for door in model.by_type("IfcDoor"):
     pset = U.get_pset(door, "Pset_DoorCommon")
+    if "DEMOLISH" in (pset.get("Status") or []):
+        continue
     p = model.by_id(pset["id"]) if pset else ifcopenshell.api.pset.add_pset(model, product=door, name="Pset_DoorCommon")
     ifcopenshell.api.pset.edit_pset(model, pset=p, properties={"AcousticRating": DOORS[U.get_type(door).Name]})
     written["doors"] += 1

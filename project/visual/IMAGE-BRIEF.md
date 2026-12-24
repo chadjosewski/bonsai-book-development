@@ -88,14 +88,14 @@ A fictional plot of 92 × 46 m on a Rhine harbour basin in south-west Germany. H
 - **Size:** 32 m along the street × 14 m deep, two storeys, standing 9 m east of Building A.
 - **Height:** eaves +8.40 m, ridge +11.40 m. The ridge runs east–west, so the street sees the long side and the roof slope, with gables at the east and west ends. *(Confirmed in `BRIEF.md`, 2026-12-05.)*
 - **Walls:** red-brown clinker brick, cleaned and repointed, with a darker brick string course at first-floor level (+4.20 m).
-- **Windows:** eight bays of tall round-arched openings on each floor, fitted with new slim dark steel windows divided into three vertical panes.
-- **Entrance:** a new wide opening in the middle of the ground floor, made by joining two arched bays, with a steel lintel and glazed doors into the market hall.
+- **Windows.** Eight bays on each long side. Round brick heads with a full 0.80 m rise above straight jambs. Slim dark steel divides the 1.60 m width into four lights. Three rows below the spring and vertical bars continuing into the arch. Lower openings 2.80 m tall, upper ones 3.00 m. Leave the deep brick reveals exposed inside and out.
+- **South wall.** Keep all eight arched bays at ground level. The early sketch of an entrance through two bays predates the window survey. The converted opening is upstairs in the west gable, at the bridge.
 - **Roof:** new standing-seam metal roof in mid-grey.
-- **Inside:** a double-height market hall with timber stalls, open up to the new steel roof. At the west end (the end facing Building A) the kept 1928 first floor is a gallery with a café and events space; the glazed bridge arrives onto it through the west gable, and a stair and lift lead down to the hall. *(Adopted from GPT round 2, with the gallery moved to the bridge end.)*
+- **Inside.** Double-height market with exposed brick and timber stalls. Keep the original timber gallery in the western three bays. Face west towards the glazed bridge doors. The open steel stair, wall handrail and steel balustrade are on your right, the glazed lift on your left. A slim steel guard follows the gallery edge between them.
 
 ### The bridge
 
-A fully glazed steel link bridge, 9 m long and 3 m wide, joins Building A to the warehouse at level 1 (underside about +4.5 m), across the paved forecourt between them. It is carried by slim steel Warren trusses (diagonal members) set in the side walls behind the glazing.
+A fully glazed steel bridge crosses the 9 m gap. In plan it skews 1.40 m south from the office corridor to the centre of the west gable. Keep two slender Warren trusses inside the glazing. The deck is 3 m wide at the walls and falls from +4.50 to +4.20 m. Each glazed door pair sits inside the trusses, 400 mm from both deck edges.
 
 ### Forecourt and yard
 
@@ -145,7 +145,7 @@ Then append the negative guidance.
 
 ## Round 1 results
 
-See `gpt-round1/NOTES.md`. Corner glazing and corner balconies were adopted into the brief; the quay view (H3) is due for regeneration.
+Corner glazing and corner balconies were adopted into the brief; the quay view (H3) is due for regeneration.
 
 ## Decisions and open questions
 

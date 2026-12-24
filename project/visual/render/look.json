@@ -1,14 +1,14 @@
 {
- "note": "Round 3: round 2 overshot brightness by 22-37. Exposure back to 0.3; a warmer grey for the polished screed and a warmer sun. The walls stay the lining's pale grey: the concept's warmth is mostly exposed brick, which the design covers with internal insulation.",
+ "note": "ARC-28 after the revised survey. Retain brick courses and four-light steel windows. Compare with the archived rounds using the same camera and daylight.",
  "camera": {
   "location": [
-   86.0,
-   7.0,
+   86,
+   7,
    1.6
   ],
   "target": [
-   57.0,
-   7.0,
+   57,
+   7,
    1.6
   ],
   "lens": 20,
@@ -17,10 +17,10 @@
  "sun": {
   "azimuth": 135,
   "elevation": 22,
-  "energy": 5.0,
+  "energy": 5,
   "angle": 0.6,
   "color": [
-   1.0,
+   1,
    0.82,
    0.6
   ]
@@ -41,8 +41,8 @@
     0.95,
     0.95
    ],
-   "roughness": 0.0,
-   "transmission": 1.0
+   "roughness": 0,
+   "transmission": 1
   },
   "Screed": {
    "base_color": [
@@ -71,10 +71,36 @@
   "Brick": {
    "base_color": [
     0.42,
-    0.18,
-    0.12
+    0.17,
+    0.1
    ],
-   "roughness": 0.85
+   "roughness": 0.85,
+   "metallic": 0,
+   "brick": {
+    "Scale": 1,
+    "Brick Width": 0.25,
+    "Row Height": 0.075,
+    "Mortar Size": 0.005,
+    "Mortar Smooth": 0.025,
+    "Color1": [
+     0.39,
+     0.117,
+     0.048,
+     1
+    ],
+    "Color2": [
+     0.18,
+     0.048,
+     0.025,
+     1
+    ],
+    "Mortar": [
+     0.39,
+     0.32,
+     0.245,
+     1
+    ]
+   }
   },
   "Steel": {
    "base_color": [
@@ -125,16 +151,36 @@
     0.64
    ],
    "roughness": 0.3,
-   "metallic": 1.0
+   "metallic": 1
+  },
+  "Dark steel": {
+   "base_color": [
+    0.035,
+    0.047,
+    0.062
+   ],
+   "roughness": 0.4,
+   "metallic": 0.42
   }
  },
  "unmaterialled": {
   "IfcWindow": "Glass",
-  "IfcRailing": "Glass",
+  "IfcRailing": "Dark steel",
   "IfcStairFlight": "Steel",
   "IfcTransportElement": "Glass",
   "IfcPlate": "Glass",
   "IfcMember": "Aluminium",
   "IfcDoor": "Timber"
+ },
+ "styles": {
+  "Market hall window steel": "Dark steel",
+  "Market hall window glass": "Glass",
+  "Bridge glass": "Glass",
+  "Bridge frames": "Dark steel",
+  "Balcony door glass": "Glass",
+  "Balcony door frames": "Aluminium",
+  "Circulation Steel": "Dark steel",
+  "Circulation Glass": "Glass",
+  "Circulation Aluminium": "Aluminium"
  }
 }

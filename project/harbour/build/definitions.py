@@ -120,6 +120,11 @@ STOREYS_B = [
     Storey("Gallery", 4.20, None, "Café and events, on the kept 1928 floor"),
 ]
 EAVES_B = 8.40
+# The hall roof's ties, one per rafter pair (roof_ties.py). Lengths in metres.
+TIE_LEVEL = 8.36                        # the bar's axis above ±0.00
+TIE_END = 1.10                          # the bar's end, in from the wall's outer face
+TIE_GUSSET_FOOT = 0.60                  # the gusset's outer edge, in from the wall's outer face
+TIE_TURNBUCKLE = 0.36                   # the turnbuckle's length
 WAREHOUSE_BAY = 4.0                     # the 1928 structure: 8 bays of 4.0 m east-west
 SHED = (77.0, 89.0, 14.0, 19.5)         # the lean-to shed against the north wall, x0, x1, y0, y1 (demolished)
 SHED_HEIGHTS = (4.0, 3.0)               # its roof at the warehouse wall and at its north wall
@@ -132,16 +137,18 @@ def roof_pitch_b() -> float:
     return math.degrees(math.atan2(RIDGE_B - EAVES_B, FOOTPRINT_B[1] / 2))
 
 
-# The bridge: level 1 of Building A to the warehouse gallery, centred on the corridor bay.
+# The bridge: level 1 of Building A to the warehouse gallery, from the corridor centre to the gable centre.
 BRIDGE_LENGTH = 9.0
 BRIDGE_WIDTH = 3.0
 BRIDGE_Y = (GRID_Y["B"] + GRID_Y["C"]) / 2
 BRIDGE_START = (FOOTPRINT_A[0], BRIDGE_Y, 4.50)
-BRIDGE_END = (ORIGIN_B[0], BRIDGE_Y, 4.20)
+BRIDGE_END = (ORIGIN_B[0], ORIGIN_B[1] + FOOTPRINT_B[1] / 2, 4.20)
+BRIDGE_SHIFT = BRIDGE_END[1] - BRIDGE_START[1]
+BRIDGE_RUN = math.hypot(BRIDGE_LENGTH, BRIDGE_SHIFT)
 
 
 def bridge_slope() -> float:
-    """The bridge floor's fall over its length (1:30 counts as level access)."""
+    """Fall per metre east. The walking gradient uses BRIDGE_RUN."""
     return (BRIDGE_START[2] - BRIDGE_END[2]) / BRIDGE_LENGTH
 
 
@@ -263,7 +270,8 @@ def window_positions(storey: str) -> list[tuple[str, str, float]]:
     """(façade, type, centre along the façade from its west or south end) for Building A's punched
     windows and service doors on `storey`: two per 8 m bay on the north, skipping a core's bay where
     the core reaches; one centred in each gable bay beyond the curtain wall; two per bay on the south
-    above it. The ground floor's north bays have a service door and a window each."""
+    above it, where each apartment's balcony has a door in place of one of its two French windows.
+    The ground floor's north bays have a service door and a window each."""
     if storey not in WINDOWS_BY_FLOOR:
         return []
     types = WINDOWS_BY_FLOOR[storey]
@@ -275,10 +283,12 @@ def window_positions(storey: str) -> list[tuple[str, str, float]]:
         bay = tuple(str(int(x / 8.0) + 1) for x in (a, b))
         if bay not in cores:
             for i, c in enumerate(WINDOW_CENTRES):
-                out.append(("north", types[i % len(types)], a + c))
+                balcony_door = storey in BALCONY_FLOORS and round(a + c, 6) in BALCONY_DOORS["north"]
+                out.append(("north", BALCONY_DOOR if balcony_door else types[i % len(types)], a + c))
         if storey not in CURTAIN_WALL_FLOORS:
             for c in WINDOW_CENTRES:
-                out.append(("south", types[-1], a + c))
+                balcony_door = storey in BALCONY_FLOORS and round(a + c, 6) in BALCONY_DOORS["south"]
+                out.append(("south", BALCONY_DOOR if balcony_door else types[-1], a + c))
     ys = sorted(GRID_Y.values())
     gable_from = 0 if storey not in CURTAIN_WALL_FLOORS else ys.index(GRID_Y[CURTAIN_WALL_RETURN_TO])
     for a, b in zip(ys[gable_from:], ys[gable_from + 1:]):
@@ -325,6 +335,7 @@ TYPES = [
     Type("W-135-240", "IfcWindowType", "Apartment French window with guard rail", size=(1.35, 2.40), sill=0.10),
     Type("W-135-120", "IfcWindowType", "Back-of-house window", size=(1.35, 1.20), sill=1.20),
     Type("D-135-230", "IfcDoorType", "Service door", size=(1.35, 2.30), sill=0.00),
+    Type("D-135-250", "IfcDoorType", "Apartment balcony door", size=(1.35, 2.50), sill=0.00, step=6),
     Type("D-129-230", "IfcDoorType", "Entrance door in the curtain wall", size=(1.29, 2.30), sill=0.00),
     Type("D-100-210", "IfcDoorType", "Core door", size=(1.00, 2.10), sill=0.00),
     Type("DP-100-210", "IfcDoorType", "Door in a partition", size=(1.00, 2.10), sill=0.00),
@@ -338,27 +349,32 @@ TYPES = [
     Type("SB-150x300", "IfcBeamType", "Existing steel beam", size=(0.15, 0.30), step=8),
     Type("CI-200", "IfcColumnType", "Existing cast-iron column", size=(0.20, 0.20), step=8),
     Type("TM-100x250", "IfcMemberType", "Existing roof truss member, timber", size=(0.10, 0.25), predefined_type="MEMBER", step=8),
-    Type("W-EX-160-240", "IfcWindowType", "Existing window, ground floor", size=(1.60, 2.40), sill=0.90, step=8),
-    Type("W-EX-160-200", "IfcWindowType", "Existing window, first floor", size=(1.60, 2.00), sill=0.80, step=8),
-    Type("HEA-200", "IfcMemberType", "New roof rafter, steel HEA 200", size=(0.20, 0.19, 0.0065, 0.010), predefined_type="RAFTER", step=9),
-    Type("HEA-300", "IfcBeamType", "New ridge beam, steel HEA 300", size=(0.30, 0.29, 0.0085, 0.014), predefined_type="BEAM", step=9),
+    Type("W-EX-160-280", "IfcWindowType", "Existing window, ground floor", size=(1.60, 2.80), sill=0.90, step=8),
+    Type("W-EX-160-300", "IfcWindowType", "Existing window, first floor", size=(1.60, 3.00), sill=0.80, step=8),
+    Type("HEA-200", "IfcMemberType", "New roof rafter, steel HEA 200, black", size=(0.20, 0.19, 0.0065, 0.010), predefined_type="RAFTER", step=9),
+    Type("TR-40", "IfcMemberType", "Roof tie bar, round steel 40 mm, black", size=(0.04,), predefined_type="MEMBER", step=9),
+    Type("TN-72", "IfcMemberType", "Roof tie turnbuckle, steel 72 mm, black", size=(0.072,), predefined_type="MEMBER", step=9),
+    Type("TR-24", "IfcMemberType", "Roof tie hanger, round steel 24 mm, black", size=(0.024,), predefined_type="MEMBER", step=9),
+    Type("GP-20", "IfcPlateType", "Roof tie gusset plate, steel 20 mm, black", [Layer("Steel", 0.020)], predefined_type="SHEET", step=9),
+    Type("HEA-300", "IfcBeamType", "New ridge beam, steel HEA 300, black", size=(0.30, 0.29, 0.0085, 0.014), predefined_type="BEAM", step=9),
     Type("SC-200", "IfcColumnType", "New steel column, SHS 200", size=(0.20, 0.20), step=9),
-    Type("HEB-200", "IfcBeamType", "Bridge truss chord and bearing beam, steel HEB 200", size=(0.20, 0.20, 0.009, 0.015),
+    Type("HEB-200", "IfcBeamType", "Bridge truss chord and bearing beam, steel HEB 200, dark brown", size=(0.20, 0.20, 0.009, 0.015),
          predefined_type="BEAM", step=9),
-    Type("SHS-120", "IfcMemberType", "Bridge truss diagonal and post, steel SHS 120", size=(0.12, 0.12),
+    Type("SHS-120", "IfcMemberType", "Bridge truss diagonal and post, steel SHS 120, dark brown", size=(0.12, 0.12),
          predefined_type="MEMBER", step=9),
     Type("BF-200", "IfcSlabType", "Bridge floor, concrete on steel deck",
          [Layer("Screed", 0.050), Layer("Concrete", 0.150)], predefined_type="FLOOR", step=9),
-    Type("BR-200", "IfcSlabType", "Bridge roof, standing-seam steel on insulation",
+    Type("BR-200", "IfcSlabType", "Bridge roof, dark brown standing-seam steel on insulation, timber lining",
          [Layer("Timber", 0.030), Layer("Mineral wool", 0.140), Layer("Steel", 0.030)], predefined_type="ROOF", step=9),
-    Type("RM-300", "IfcSlabType", "New roof, standing-seam steel on insulation",
+    Type("RM-300", "IfcSlabType", "New roof, dark brown standing-seam steel on insulation, timber lining",
          [Layer("Steel", 0.030), Layer("Mineral wool", 0.240), Layer("Timber", 0.030)], predefined_type="ROOF", step=9),
     Type("GN-350", "IfcSlabType", "New ground slab, insulated",
          [Layer("Screed", 0.080), Layer("XPS insulation", 0.120), Layer("Concrete", 0.150)], predefined_type="FLOOR", step=9),
-    Type("IN-80", "IfcCoveringType", "Internal insulation on the existing brick", [Layer("Calcium silicate", 0.080)],
-         predefined_type="INSULATION", step=9),
-    Type("W-ST-160-240", "IfcWindowType", "New steel window, ground floor", size=(1.60, 2.40), sill=0.90, step=9),
-    Type("W-ST-160-200", "IfcWindowType", "New steel window, first floor", size=(1.60, 2.00), sill=0.80, step=9),
+    Type("D-EX-360-315", "IfcDoorType", "1928 loading pair under a segmental arch", size=(3.60, 3.15), sill=0.00, step=8),
+    Type("D-360-315", "IfcDoorType", "Glazed hall entrance with sidelights and fanlight", size=(3.60, 3.15), sill=0.00, step=9),
+    Type("D-220-260", "IfcDoorType", "Glazed bridge pair", size=(2.20, 2.60), sill=0.00, step=9),
+    Type("W-ST-160-280", "IfcWindowType", "New steel window, ground floor", size=(1.60, 2.80), sill=0.90, step=9),
+    Type("W-ST-160-300", "IfcWindowType", "New steel window, first floor", size=(1.60, 3.00), sill=0.80, step=9),
     Type("RC-250", "IfcCoveringType", "Warm roof on the roof slab, bitumen membrane on EPS insulation",
          [Layer("Bitumen membrane", 0.010), Layer("EPS insulation", 0.240)], predefined_type="ROOFING", step=28),
     Type("RP-250", "IfcRampFlightType", "Car park ramp", [Layer("Waterproof concrete", 0.250)], predefined_type="STRAIGHT", step=2),
@@ -382,7 +398,12 @@ PARTITION = 0.10
 BALCONY_DEPTH = 1.8
 BALCONY_DROP = 0.10                     # the balcony's top below the floor inside
 GUARD_RAIL = 1.10                       # above the floor it guards (DIN 18065 / LBO: 1.10 m above 12 m)
-GLASS_BALUSTRADE = (0.02, 0.05)         # panel thickness, gap at each corner
+# The steel railing on the balconies and in the French windows, in metres (bar_railings.py).
+BAR_SPACING = 0.11                      # bars at most this far apart, centre to centre
+BAR_SIZE = 0.012                        # square bar
+BAR_POST = 0.04                         # square post at each end and corner
+BAR_RAIL = (0.04, 0.02)                 # top and bottom rail, width and depth
+BAR_FOOT = 0.08                         # the bottom rail's underside above the slab or sill
 
 
 def _rect(x0, y0, x1, y1):
@@ -454,26 +475,49 @@ PLANS = {
 PLAN_OF = {"Ground floor": "Ground floor", "Level 1": "Offices", "Level 2": "Offices", "Level 3": "Offices",
            "Level 4": "Apartments", "Level 5": "Apartments"}
 
-# Balconies on levels 4 and 5, one precast slab per apartment, meeting end to end; the corner
-# balconies wrap round to grid B. Outlines in plan, anticlockwise; railings along the free edges.
-_d = BALCONY_DEPTH
+# Balconies on levels 4 and 5, one precast slab per apartment in front of its living room, spanning
+# the room's two openings, one of which is a door (BALCONY_DOORS, from the façade's west end). No two
+# touch: neighbours stand BALCONY_GAP apart. The south balconies stop half the gap short of their
+# bay's grid lines, the corner ones wrap round to grid B, and the 2-room apartments' stand either
+# side of x 20, over the yard. The bedrooms' French windows open onto no balcony and get guard
+# rails. Outlines in plan, anticlockwise; railings along the free edges, the ends included.
+BALCONY_DOOR = "D-135-250"
+BALCONY_FLOORS = ("Level 4", "Level 5")
+BALCONY_GAP = 1.0
+BALCONY_DOORS = {"south": (2.0, 22.0, 26.0, 46.0), "north": (14.0, 26.0)}
+_d, _g, _y = BALCONY_DEPTH, BALCONY_GAP / 2, GRID_Y["D"]
 BALCONIES = {
-    "4-room apartment west": [(-_d, -_d), (8.0, -_d), (8.0, 0.0), (0.0, 0.0), (0.0, 6.0), (-_d, 6.0)],
-    "3-room apartment west": [(8.0, -_d), (24.0, -_d), (24.0, 0.0), (8.0, 0.0)],
-    "3-room apartment east": [(24.0, -_d), (40.0, -_d), (40.0, 0.0), (24.0, 0.0)],
-    "4-room apartment east": [(40.0, -_d), (48.0 + _d, -_d), (48.0 + _d, 6.0), (48.0, 6.0), (48.0, 0.0), (40.0, 0.0)],
+    "4-room apartment west": [(-_d, -_d), (8.0 - _g, -_d), (8.0 - _g, 0.0), (0.0, 0.0), (0.0, 6.0), (-_d, 6.0)],
+    "3-room apartment west": [(16.0 + _g, -_d), (24.0 - _g, -_d), (24.0 - _g, 0.0), (16.0 + _g, 0.0)],
+    "3-room apartment east": [(24.0 + _g, -_d), (32.0 - _g, -_d), (32.0 - _g, 0.0), (24.0 + _g, 0.0)],
+    "4-room apartment east": [(40.0 + _g, -_d), (48.0 + _d, -_d), (48.0 + _d, 6.0), (48.0, 6.0), (48.0, 0.0),
+                              (40.0 + _g, 0.0)],
+    "2-room apartment west": [(12.5, _y), (20.0 - _g, _y), (20.0 - _g, _y + _d), (12.5, _y + _d)],
+    "2-room apartment east": [(20.0 + _g, _y), (27.5, _y), (27.5, _y + _d), (20.0 + _g, _y + _d)],
 }
 
 
+def on_balcony(storey: str, side: str, centre: float) -> bool:
+    """Whether the French window or door centred `centre` along `side` opens onto a balcony."""
+    if storey not in BALCONY_FLOORS:
+        return False
+    if side in ("south", "north"):
+        return any(min(p[0] for p in o) < centre < max(p[0] for p in o) for name, o in BALCONIES.items()
+                   if name.startswith("2-room") == (side == "north"))
+    return centre < GRID_Y["B"]
+
+
 def balcony_railing(name: str) -> list[tuple[float, float]]:
-    """The railing's path along a balcony's free edges, the panels' centre inset from the edge."""
-    i = GLASS_BALUSTRADE[0] / 2 + 0.03
-    return {
-        "4-room apartment west": [(8.0, -_d + i), (-_d + i, -_d + i), (-_d + i, 6.0 - i), (0.0, 6.0 - i)],
-        "3-room apartment west": [(8.0, -_d + i), (24.0, -_d + i)],
-        "3-room apartment east": [(24.0, -_d + i), (40.0, -_d + i)],
-        "4-room apartment east": [(40.0, -_d + i), (48.0 + _d - i, -_d + i), (48.0 + _d - i, 6.0 - i), (48.0, 6.0 - i)],
-    }[name]
+    """The railing's path along a balcony's free edges, the posts' centre 40 mm in from the edge."""
+    i = 0.04
+    xs = [p[0] for p in BALCONIES[name]]
+    x0, x1 = min(xs) + i, max(xs) - i
+    if name == "4-room apartment west":
+        return [(x1, 0.0), (x1, -_d + i), (x0, -_d + i), (x0, 6.0 - i), (0.0, 6.0 - i)]
+    if name == "4-room apartment east":
+        return [(x0, 0.0), (x0, -_d + i), (x1, -_d + i), (x1, 6.0 - i), (48.0, 6.0 - i)]
+    wall, edge = (_y, _y + _d - i) if name.startswith("2-room") else (0.0, -_d + i)
+    return [(x0, wall), (x0, edge), (x1, edge), (x1, wall)]
 
 
 # ---------------------------------------------------------------- § 6 services
@@ -625,7 +669,7 @@ def check(brief: pathlib.Path = BRIEF) -> list[str]:
                f"model {m.code} differs from the brief")
 
     for needle in ("98 × 46 m", "48.0 × 16.8 m", "48.0 × 32.0 m", "32.0 × 14.0 m", "9.0 m east of Building A",
-                   "Eaves +8.40, ridge +11.40", "9.0 m long, 3.0 m wide", "`EPSG:25832`", "2.3° east of the map's north (UTM grid north), square to the quay wall, and 1.80° east of true north",
+                   "Eaves +8.40, ridge +11.40", "9.0 m gap, 3.0 m wide", "`EPSG:25832`", "2.3° east of the map's north (UTM grid north), square to the quay wall, and 1.80° east of true north",
                    "451 560 E, 5 429 027.5 N, 107.50 m", "1.35 m module", "3.0 m back from the street",
                    "1.5 m from the west boundary", "600 × 900 mm, along grids A and B from grid 3 to grid 5",
                    "the west core bay 2–3 and the east core bay 5–6", "26.5 m north of grid A",

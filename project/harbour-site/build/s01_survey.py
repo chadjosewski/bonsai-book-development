@@ -41,8 +41,8 @@ STREET = -3.0                           # the plot's street boundary; the kerb i
 KERB = -5.5
 QUAY = 43.0                             # the quay wall's top edge, the plot's north boundary
 QUAY_TOP, QUAY_BOTTOM = -0.82, -6.0     # the quay wall's coping and its foot in the harbour basin
-TREES = [(10.0, 38.5, 0.95, 14.0, 17.0, True), (30.0, 38.5, 1.10, 15.0, 18.0, True),
-         (64.0, 38.5, 1.40, 16.0, 19.0, True), (82.0, 38.5, 0.85, 12.0, 16.0, True)]   # x, y, girth, crown, height, kept
+TREES = [(10.0, 38.5, 0.95, 9.3, 14.0, True), (30.0, 38.5, 1.10, 10.2, 15.0, True),
+         (64.0, 38.5, 1.40, 12.0, 16.8, True), (82.0, 38.5, 0.85, 8.6, 13.3, True)]   # x, y, girth, crown, height, kept
 
 
 def ground(x, y):
@@ -104,7 +104,7 @@ def write_points(points):
             remark = remarks[code]
             if code == "TR":
                 tree = next(t for t in TREES if abs(t[0] - x) < 1e-6 and abs(t[1] - y) < 1e-6)
-                remark += f", Platanus x hispanica, girth {tree[2]:.2f} m, crown {tree[3]:.0f} m, height {tree[4]:.0f} m"
+                remark += f", Platanus x hispanica, girth {tree[2]:.2f} m, crown {tree[3]:.1f} m, height {tree[4]:.1f} m"
             w.writerow([i, code, f"{e:.3f}", f"{n:.3f}", f"{h:.3f}", remark])
 
 
@@ -122,12 +122,13 @@ def tree_mesh(model, girth, crown, height):
     verts, faces, n = [], [], 8
     for i in range(n):
         a = 2 * math.pi * i / n
-        verts += [(r * math.cos(a), r * math.sin(a), 0.0), (r * math.cos(a), r * math.sin(a), height * 0.4)]
+        # The trunk runs up into the crown, whose underside is 0.8 of its width below the top.
+        verts += [(r * math.cos(a), r * math.sin(a), 0.0), (r * math.cos(a), r * math.sin(a), height - 0.7 * crown)]
     for i in range(n):
         j = (i + 1) % n
         faces += [(2 * i, 2 * j, 2 * j + 1), (2 * i, 2 * j + 1, 2 * i + 1)]
     base = len(verts)
-    c, rc, cz = crown / 2, crown / 2, height - crown / 2
+    c, rc, cz = crown / 2, crown / 2, height - 0.4 * crown      # the crown is 0.8 as deep as it is wide
     rings, seg = 4, 10
     verts.append((0.0, 0.0, cz + rc * 0.8))
     for k in range(1, rings):

@@ -6,7 +6,8 @@ and its data beside it.
 
 Everything on the sheet is read from the model: the space's quantities and classifications, the doors
 and windows in the walls round it (found by plan geometry, within 0.4 m of its outline), and those
-walls' types. Prints the same data, for checking against the drawing.
+walls' types. A door whose Pset_DoorCommon has a GlazingAreaFraction, such as a balcony door, counts
+towards the room's openings like a window. Prints the same data, for checking against the drawing.
 
 Licence: GPL-3.0-or-later.
 """
@@ -67,7 +68,9 @@ codes = sorted(r.RelatingClassification.Identification for r in space.HasAssocia
                if r.is_a("IfcRelAssociatesClassification"))
 doors = [e for e, _ in openings if e.is_a("IfcDoor")]
 windows = [e for e, _ in openings if e.is_a("IfcWindow")]
-glass = sum(w.OverallWidth * w.OverallHeight for w in windows)
+# A glazed door, such as a balcony door, lights the room like a window, and its rough opening counts.
+glazed = [d for d in doors if (U.get_pset(d, "Pset_DoorCommon", "GlazingAreaFraction") or 0) > 0]
+glass = sum(e.OverallWidth * e.OverallHeight for e in windows + glazed)
 # A curtain wall's glass isn't a window: its panels are IfcPlates, CURTAIN_PANEL, parts of the curtain wall.
 panels = []
 for e in contents:
@@ -91,7 +94,8 @@ data = [
     ("Volume", f"{q['NetVolume']:.0f} m³"),
     ("Perimeter", f"{q['GrossPerimeter']:.1f} m"),
     ("Doors", ", ".join(sorted(f"{d.Tag or d.Name} ({U.get_type(d).Name if U.get_type(d) else '?'})" for d in doors)) or "none"),
-    ("Windows", f"{len(windows)}, {glass:.1f} m² of opening"),
+    ("Windows", f"{len(windows)}" + (f" and {len(glazed)} glazed door" + "s" * (len(glazed) > 1) if glazed else "")
+     + f", {glass:.1f} m² of opening"),
     ("Curtain wall", f"{len(panels)} panels, {curtain:.1f} m² of glass" if panels else "none"),
     ("Glass to floor", f"{(glass + curtain) / q['NetFloorArea']:.1%}"),
     ("Walls round it", ", ".join(f"{n} × {t}" for t, n in sorted(wall_types.items()))),

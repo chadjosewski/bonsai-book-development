@@ -4,7 +4,7 @@
 The first rafter from the west gable, on bay line x 61.0, where it lands on the first floor's
 380 mm brick wall: a concrete padstone built into the wall's top, a 10 mm bearing plate with two
 resin anchors, a tapered sole plate welded under the rafter to take up the roof's 23.2° pitch,
-the HEA 200 rafter itself, the roof build-up over it, and the internal insulation on the wall.
+the HEA 200 rafter itself, the roof build-up over it, and the exposed inner face of the brick.
 
 The rafter is exactly where the architecture model has it (build step 9, s09_refurbishment.py):
 its axis starts on the wall's outer face (y 0) with its top flange at the eaves, +8.40. The
@@ -42,7 +42,6 @@ def build(model=None):
     brick = d.material("Brick, 1928", "brick", (0.53, 0.26, 0.18), texture=TEXTURE)
     concrete = d.material("Concrete", "concrete", (0.62, 0.62, 0.60))
     steel = d.material("Steel S355", "steel", (0.35, 0.37, 0.40), specular=0.5)
-    calsil = d.material("Calcium silicate insulation", "insulation", (0.93, 0.91, 0.86))
     wool = d.material("Mineral wool", "insulation", (0.80, 0.72, 0.45))
     timber = d.material("Timber, OSB", "timber", (0.72, 0.58, 0.40))
     sheet = d.material("Steel, standing seam, coated", "steel", (0.33, 0.35, 0.36), specular=0.6)
@@ -102,8 +101,4 @@ def build(model=None):
         d.represent(e, [d.extrude(d.profile(f"{name} section", section), (x0, 0, 0), (1, 0, 0), (0, 1, 0), x1 - x0)])
         base += k
 
-    lining = d.element("IfcCovering", "Internal insulation", "INSULATION", "IN-80", calsil)
-    d.represent(lining, [d.box(x0, WALL, z0, PAD[0], WALL + 0.080, EAVES - 0.10),
-                         d.box(PAD[3], WALL, z0, x1, WALL + 0.080, EAVES - 0.10),
-                         d.box(PAD[0], WALL, z0, PAD[3], WALL + 0.080, underside(WALL) - 0.02)])
     return d.model

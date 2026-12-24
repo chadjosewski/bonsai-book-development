@@ -162,6 +162,10 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
 .scale-10 .IfcMaterialLayer.cut, .scale-20 .IfcMaterialLayer.cut { stroke-width: 0.35; }
 .scale-10 .projection, .scale-20 .projection { stroke-width: 0.25; }
 
+/* Railings of upright bars: two lines per bar, 110 mm apart, close up to solid black at 1:200 */
+.scale-100 .IfcRailing.projection { stroke: #666666; stroke-width: 0.1; }
+.scale-200 .IfcRailing.projection { stroke: #888888; stroke-width: 0.05; }
+
 /* The Rheinhafen Quarter's own material names (Chapter 61): the office's
    hatches, for the names this project's materials have. */
 .layer-material-Concrete,

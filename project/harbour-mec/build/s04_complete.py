@@ -318,24 +318,42 @@ def build(model):
     gallery, hall_storey = storey("Gallery", "Building B"), storey("Market hall", "Building B")
     gz = next(s for s in D.STOREYS_B if s.name == "Gallery").elevation
     ahu = C.box(model, "IfcUnitaryEquipment", types["AHU-02 6000 m³/h"], gallery, (59.5, 11.5, gz), (3.0, 1.6, 1.8), "AHU-02")
-    supply = [C.segment(model, "IfcDuctSegment", types["SD-RECT-500x300"], hall_storey, (61.0, 9.5, 6.8),
-                        (87.0, 9.5, 6.8), (0.5, 0.3), "Market hall supply main")]
-    extract = [C.segment(model, "IfcDuctSegment", types["SD-RECT-500x300"], hall_storey, (61.0, 4.0, 6.8),
-                         (87.0, 4.0, 6.8), (0.5, 0.3), "Market hall extract main")]
+    # The suspension lines at y = 4.055 and 9.945 continue above the lamp bodies.
+    # Keep the terminals with their mains. The south skin clears the lift by 290 mm.
+    north, south = 10.80, 3.20
+    supply = [C.segment(model, "IfcDuctSegment", types["SD-RECT-500x300"], hall_storey, (61.0, north, 6.8),
+                        (87.0, north, 6.8), (0.5, 0.3), "Market hall supply main")]
+    extract = [C.segment(model, "IfcDuctSegment", types["SD-RECT-500x300"], hall_storey, (61.0, south, 6.8),
+                         (87.0, south, 6.8), (0.5, 0.3), "Market hall extract main")]
     for i, x in enumerate(range(63, 88, 6), start=1):
-        nozzle = C.box(model, "IfcAirTerminal", types["AT-NOZZLE-250"], hall_storey, (x, 9.5, 6.4), (0.3, 0.3, 0.25),
+        nozzle = C.box(model, "IfcAirTerminal", types["AT-NOZZLE-250"], hall_storey, (x, north, 6.4), (0.3, 0.3, 0.25),
                        f"Market hall nozzle {i}")
         flow(nozzle, 6000 / 5)
-        grille = C.box(model, "IfcAirTerminal", types["AT-GRILLE-400"], hall_storey, (x, 4.0, 6.5), (0.4, 0.4, 0.05),
+        grille = C.box(model, "IfcAirTerminal", types["AT-GRILLE-400"], hall_storey, (x, south, 6.5), (0.4, 0.4, 0.05),
                        f"Market hall extract grille {i}")
         flow(grille, 6000 / 5)
         supply.append(nozzle)
         extract.append(grille)
     assign([ahu] + supply, "Market hall supply air")
     assign([ahu] + extract, "Market hall extract air")
-    loops = [plate("IfcSpaceHeater", "UFH-LOOP", hall_storey, outline.buffer(-0.3, join_style="mitre"), floor - 0.07, 0.03,
-                   f"{number} underfloor heating loop")
-             for building, name, number, long_name, outline, floor, height in spaces if name == "Market hall"]
+    # Keep the hall's 300 mm heating setback around the architectural lift pit as well.
+    pit, = (o for o in arc.by_type("IfcOpeningElement") if o.Name == "Market hall lift pit")
+    solid = pit.Representation.Representations[0].Items[0]
+    placement = ifcopenshell.util.placement.get_local_placement(pit.ObjectPlacement)
+    placement = placement @ ifcopenshell.util.placement.get_axis2placement(solid.Position)
+    cut = Polygon([(placement @ [x, y, 0., 1.])[:2] for x, y in solid.SweptArea.OuterCurve.Points.CoordList])
+    setback = cut.buffer(.30, join_style="mitre")
+    loops = []
+    for building, name, number, long_name, outline, floor, height in spaces:
+        if name != "Market hall":
+            continue
+        zone = outline.buffer(-.30, join_style="mitre")
+        if zone.intersects(setback):
+            zone = zone.difference(setback)
+            if zone.geom_type != "Polygon" or zone.interiors:
+                raise ValueError(f"Check the heating outline at the lift pit in {number}")
+        loops.append(plate("IfcSpaceHeater", "UFH-LOOP", hall_storey, zone, floor - .07, .03,
+                           f"{number} underfloor heating loop"))
     assign(loops, "Market hall heating")
 
     classify(model)

@@ -27,4 +27,5 @@ def build(model):
     views = [("L EXTERNAL WORKS", 0.0, *SITE, 1.2, SETTINGS)]
     DS.build_set(model, CHECKPOINT, HERE.parent, "L", "Landscape", "KMU Architekten", "KMU-L-A1", views, ISSUE,
                  underlay=DS.SITE_UNDERLAY_CSS)
+    DS.finished_views(model)
     return model
