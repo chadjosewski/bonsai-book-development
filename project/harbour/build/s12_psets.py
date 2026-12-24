@@ -23,12 +23,16 @@ import ifcopenshell.util.element
 CHECKPOINT = "ARC-12-psets"
 TEMPLATES = pathlib.Path(__file__).resolve().parent.parent / "standard" / "psets" / "KMU-psets.ifc"
 
-SECURITY = {"D-135-230": "RC2", "D-129-230": "RC2", "D-100-210": "NONE", "DP-100-210": "NONE"}
-HARDWARE = {"D-135-230": ["Lever handle", "Panic bar", "Mortice lock", "Door closer"],
+SECURITY = {"D-360-315": "NONE", "D-220-260": "NONE", "D-135-230": "RC2", "D-129-230": "RC2", "D-100-210": "NONE", "DP-100-210": "NONE",
+            "D-135-250": "NONE"}
+HARDWARE = {"D-360-315": ["Pull handle pair", "Door closer", "Door coordinator"],
+            "D-220-260": ["Pull handle", "Door closer", "Hold-open magnet", "Door coordinator"],
+            "D-135-230": ["Lever handle", "Panic bar", "Mortice lock", "Door closer"],
             "D-129-230": ["Pull handle", "Mortice lock", "Door closer", "Electric strike"],
             "D-100-210": ["Lever handle", "Mortice lock", "Door closer", "Hold-open magnet"],
-            "DP-100-210": ["Lever handle", "Latch"]}
-FIRE = {"D-100-210": ("T30-RS", True, True)}                     # rating, self-closing, smoke-tight
+            "DP-100-210": ["Lever handle", "Latch"],
+            "D-135-250": ["Lever handle", "Espagnolette lock", "Door stay"]}
+FIRE = {"D-220-260": ("T30-RS", True, True), "D-100-210": ("T30-RS", True, True)}                     # rating, self-closing, smoke-tight
 SOUND = ([125, 250, 500, 1000, 2000, 4000], [26, 31, 37, 41, 43, 45])   # Hz, dB: Rw 40, the street side
 
 

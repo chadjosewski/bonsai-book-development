@@ -12,13 +12,14 @@ Licence: GPL-3.0-or-later.
 import hashlib
 import json
 import math
+from pathlib import Path
 import sys
 
 import addon_utils
 import bpy
 from mathutils import Vector
 
-ALLOWED = {"camera", "sun", "sky", "exposure", "samples", "resolution", "materials", "unmaterialled", "note"}
+ALLOWED = {"camera", "sun", "sky", "exposure", "samples", "resolution", "materials", "unmaterialled", "styles", "note"}
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 MODEL, LOOK, OUT = argv[:3]
@@ -40,6 +41,13 @@ for mod in addon_utils.modules():
 import bonsai.tool as tool  # noqa: E402
 import ifcopenshell.util.element as element  # noqa: E402
 
+if not bpy.app.background:
+    sys.exit("Run this in background Blender. The script clears the startup scene.")
+for obj in list(bpy.data.objects):
+    bpy.data.objects.remove(obj, do_unlink=True)
+props = tool.Project.get_project_props()
+props.deflection_tolerance = .001
+props.angular_tolerance = .12
 bpy.ops.bim.load_project(filepath=MODEL, should_start_fresh_session=False)
 scene = bpy.context.scene
 
@@ -50,31 +58,25 @@ for obj in bpy.data.objects:
     entity = tool.Ifc.get_entity(obj)
     if not entity:
         continue
-    status = [v.get("Status") for v in element.get_psets(entity).values() if v.get("Status")]
-    demolished = any("DEMOLISH" in s for s in status)
+    status = [v.get("Status") for v in element.get_psets(entity).values() if isinstance(v, dict) and v.get("Status")]
+    demolished = any("DEMOLISH" in str(s) for s in status)
     if entity.is_a("IfcTypeObject") or any(entity.is_a(c) for c in HIDE) or demolished:
         obj.hide_render = True
 
-# Materials: Blender-side appearance only. Each element takes the first of its
-# IFC materials that the look describes, in the look's order (so a roof shows
-# its timber deck from inside, and a floor its screed). Elements with no IFC
-# material take one by class from "unmaterialled".
-looks = {}
-for name, settings in look.get("materials", {}).items():
-    material = bpy.data.materials.new(f"Look {name}")
-    bsdf = material.node_tree.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = (*settings["base_color"], 1)
-    bsdf.inputs["Roughness"].default_value = settings.get("roughness", 0.8)
-    bsdf.inputs["Metallic"].default_value = settings.get("metallic", 0)
-    bsdf.inputs["Transmission Weight"].default_value = settings.get("transmission", 0)
-    looks[name] = material
+# Preserve separate steel and glazing slots in this study and the C01 views.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts" / "render"))
+from ifc_looks import apply_slots, make_materials  # noqa: E402
+
+looks = make_materials(look)
 order = list(looks)
 unlooked = set()
 for obj in bpy.data.objects:
     entity = tool.Ifc.get_entity(obj)
     if obj.type != "MESH" or not entity or obj.hide_render or not entity.is_a("IfcElement"):
         continue
-    names = {m.Name for m in element.get_materials(entity)}
+    if apply_slots(obj, look, looks):
+        continue
+    names = {look.get("styles", {}).get(m.Name, m.Name) for m in element.get_materials(entity)}
     chosen = next((n for n in order if n in names), None)
     if not chosen:
         chosen = next((v for k, v in look.get("unmaterialled", {}).items() if entity.is_a(k)), None)

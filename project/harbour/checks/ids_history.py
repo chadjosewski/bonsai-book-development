@@ -39,7 +39,7 @@ for index, ((name, values), colour) in enumerate(zip(history.items(), COLOURS)):
     axes.plot(steps, [values[s] for s in steps], color=colour, linewidth=4 if index == 0 else 2,
               linestyle="-" if index != 1 else (0, (3, 2)), marker="o", markersize=3, label=name)
 axes.set_xticks(sorted({s for v in history.values() for s in v}))
-axes.set_xlabel("architecture checkpoint, ARC-01 to ARC-28", fontsize=8, color=MUTED)
+axes.set_xlabel("architecture checkpoint, ARC-01 to ARC-33", fontsize=8, color=MUTED)
 axes.set_ylabel("entities meeting it (%)", fontsize=8, color=MUTED)
 axes.set_ylim(-5, 105)
 axes.tick_params(colors=MUTED, labelsize=7, length=3)

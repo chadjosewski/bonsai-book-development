@@ -34,7 +34,7 @@ One model per discipline and originator, federated by reference, never merged ([
 
 ## 4. Level of information need
 
-Per stage, as the IDS files: what's in them is required, and what isn't is not. The design stage asks for classification, fire ratings and numbered spaces from architecture and structure; the tender stage adds thermal and acoustic values. Geometry is as the office standard's modelling rules. The requirements apply to what will stand after the works: elements with the status `DEMOLISH` are left out of the checks (added 2026-12-16, after the tender check asked for U-values on the warehouse's 38 windows to be removed).
+Per stage, as the IDS files: what's in them is required, and what isn't is not. The design stage asks for classification, fire ratings and numbered spaces from architecture and structure; the tender stage adds thermal and acoustic values. Geometry is as the office standard's modelling rules. The requirements apply to what will stand after the works: elements with the status `DEMOLISH` are left out of the checks (added 2026-12-16, after the tender check asked for U-values on the warehouse's outgoing windows. The current check omits 36 windows and two timber loading pairs).
 
 ## 5. Coordination
 

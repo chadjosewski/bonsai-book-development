@@ -12,8 +12,6 @@
 <path d="M 100.00,129.59 L 100.00,116.54 L 100.00,103.48 L 185.00,67.05 L 189.79,65.00 L 225.00,65.00 L 225.00,76.02 L 185.00,93.16 L 100.00,129.59 Z" fill="#fee798" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
 <path d="M 100.00,129.59 L 100.00,116.54 L 100.00,103.48 L 185.00,67.05 L 189.79,65.00 L 225.00,65.00 L 225.00,76.02 L 185.00,93.16 L 100.00,129.59 Z" fill="url(#wave)" fill-rule="evenodd" stroke="none"/>
 <path d="M 100.00,103.48 L 100.00,101.85 L 100.00,100.22 L 182.18,65.00 L 189.79,65.00 L 185.00,67.05 L 100.00,103.48 Z" fill="#757b7d" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
-<path d="M 168.00,193.19 L 168.00,126.39 L 172.00,126.39 L 176.00,126.39 L 176.00,193.19 L 176.00,205.00 L 168.00,205.00 L 168.00,193.19 Z" fill="#ffffff" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
-<path d="M 168.00,193.19 L 168.00,126.39 L 172.00,126.39 L 176.00,126.39 L 176.00,193.19 L 176.00,205.00 L 168.00,205.00 L 168.00,193.19 Z" fill="url(#wave)" fill-rule="evenodd" stroke="none"/>
 <path d="M 135.00,149.50 L 135.00,142.00 L 149.00,142.00 L 163.00,142.00 L 163.00,149.50 L 163.00,157.00 L 149.00,157.00 L 135.00,157.00 L 135.00,149.50 Z" fill="#cacac4" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
 <path d="M 135.00,149.50 L 135.00,142.00 L 149.00,142.00 L 163.00,142.00 L 163.00,149.50 L 163.00,157.00 L 149.00,157.00 L 135.00,157.00 L 135.00,149.50 Z" fill="url(#dots)" fill-rule="evenodd" stroke="none"/>
 <path d="M 190.60,94.03 L 225.00,79.29 L 225.00,99.96 L 198.08,111.49 L 133.74,139.07 L 133.42,138.31 L 133.39,138.25 L 133.34,138.13 L 133.33,138.11 L 133.30,138.04 L 133.28,137.98 L 133.23,137.87 L 133.19,137.79 L 133.13,137.63 L 133.08,137.53 L 133.00,137.34 L 132.95,137.21 L 132.86,137.01 L 132.80,136.86 L 132.71,136.67 L 132.64,136.49 L 130.00,130.34 L 127.36,124.18 L 127.29,124.01 L 127.20,123.81 L 127.14,123.66 L 127.05,123.46 L 127.00,123.33 L 126.92,123.15 L 126.87,123.04 L 126.81,122.88 L 126.77,122.80 L 126.72,122.69 L 126.70,122.63 L 126.67,122.56 L 126.66,122.55 L 126.65,122.52 L 126.58,122.36 L 126.26,121.60 L 190.60,94.03 Z" fill="#7b8089" fill-rule="evenodd" stroke="#111111" stroke-width="0.25"/>
@@ -27,34 +25,31 @@
 <polyline points="142.50,83.64 314.00,28.00 318.00,28.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
 <text x="320.0" y="29.00">Standing-seam steel</text>
 <circle cx="142.50" cy="98.32" r="0.6" fill="#c0392b"/>
-<polyline points="142.50,98.32 314.00,51.00 318.00,51.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
-<text x="320.0" y="52.00">Mineral wool 240</text>
+<polyline points="142.50,98.32 314.00,53.56 318.00,53.56" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="54.56">Mineral wool 240</text>
 <circle cx="187.42" cy="105.73" r="0.6" fill="#c0392b"/>
-<polyline points="187.42,105.73 314.00,74.00 318.00,74.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
-<text x="320.0" y="75.00">Rafter HEA 200, S355</text>
+<polyline points="187.42,105.73 314.00,79.11 318.00,79.11" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="80.11">Rafter HEA 200, S355</text>
 <circle cx="142.50" cy="113.01" r="0.6" fill="#c0392b"/>
-<polyline points="142.50,113.01 314.00,97.00 318.00,97.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
-<text x="320.0" y="98.00">OSB 30</text>
+<polyline points="142.50,113.01 314.00,104.67 318.00,104.67" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="105.67">OSB 30</text>
 <circle cx="140.50" cy="121.38" r="0.6" fill="#c0392b"/>
-<polyline points="140.50,121.38 314.00,120.00 318.00,120.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
-<text x="320.0" y="121.00">Web stiffeners 10, both sides</text>
+<polyline points="140.50,121.38 314.00,130.22 318.00,130.22" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="131.22">Web stiffeners 10, both sides</text>
 <circle cx="150.65" cy="134.11" r="0.6" fill="#c0392b"/>
-<polyline points="150.65,134.11 314.00,143.00 318.00,143.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
-<text x="320.0" y="144.00">Sole plate, tapered,</text>
-<text x="320.0" y="147.60">welded to the rafter</text>
+<polyline points="150.65,134.11 314.00,155.78 318.00,155.78" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="156.78">Sole plate, tapered,</text>
+<text x="320.0" y="160.38">welded to the rafter</text>
 <circle cx="148.00" cy="141.75" r="0.6" fill="#c0392b"/>
-<polyline points="148.00,141.75 314.00,166.00 318.00,166.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
-<text x="320.0" y="167.00">Bearing plate 10,</text>
-<text x="320.0" y="170.60">2 × M16 resin anchors</text>
+<polyline points="148.00,141.75 314.00,181.33 318.00,181.33" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="182.33">Bearing plate 10,</text>
+<text x="320.0" y="185.93">2 × M16 resin anchors</text>
 <circle cx="149.00" cy="145.75" r="0.6" fill="#c0392b"/>
-<polyline points="149.00,145.75 314.00,189.00 318.00,189.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
-<text x="320.0" y="190.00">Padstone, concrete, 150</text>
-<circle cx="172.00" cy="159.79" r="0.6" fill="#c0392b"/>
-<polyline points="172.00,159.79 314.00,212.00 318.00,212.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
-<text x="320.0" y="213.00">Calcium silicate 80</text>
+<polyline points="149.00,145.75 314.00,206.89 318.00,206.89" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="207.89">Padstone, concrete, 150</text>
 <circle cx="149.00" cy="181.00" r="0.6" fill="#c0392b"/>
-<polyline points="149.00,181.00 314.00,235.00 318.00,235.00" fill="none" stroke="#c0392b" stroke-width="0.2"/>
-<text x="320.0" y="236.00">Existing brick 380 (1928)</text>
+<polyline points="149.00,181.00 314.00,232.44 318.00,232.44" fill="none" stroke="#c0392b" stroke-width="0.2"/>
+<text x="320.0" y="233.44">Exposed brick 380 (1928)</text>
 <rect x="30.00" y="275.0" width="10.00" height="1.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.2"/>
 <text x="30.00" y="273.5" text-anchor="middle">0</text>
 <rect x="40.00" y="275.0" width="10.00" height="1.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="0.2"/>

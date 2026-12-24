@@ -3,7 +3,7 @@
 Every door and window gets a mark in its Tag, built from its building, its storey and a running
 number per storey, counted from the south-west corner along the façade and then inwards: A00-D001
 is Building A's ground floor's first door, B01-W004 the warehouse gallery's fourth window. The
-warehouse's demolished windows keep no mark, because they won't be built. Chapter 50 numbers them
+warehouse's demolished loading doors and windows keep no mark, because they won't be built. Chapter 50 numbers them
 with a short script in Blender's Python console. The project's Description records the release of
 the standard it follows, as section 6 of the standard asks.
 

@@ -238,10 +238,10 @@ Point,Code,Easting,Northing,Height,Remark
 1237,BLD,451637.721,5429043.894,107.133,"building corner, ground"
 1238,BLD,451649.711,5429043.413,107.119,"building corner, ground"
 1239,BLD,451637.500,5429038.399,107.233,"building corner, ground"
-1240,TR,451571.537,5429065.568,106.789,"tree, trunk centre, Platanus x hispanica, girth 0.95 m, crown 14 m, height 17 m"
-1241,TR,451591.521,5429064.765,106.770,"tree, trunk centre, Platanus x hispanica, girth 1.10 m, crown 15 m, height 18 m"
-1242,TR,451625.494,5429063.401,106.785,"tree, trunk centre, Platanus x hispanica, girth 1.40 m, crown 16 m, height 19 m"
-1243,TR,451643.479,5429062.678,106.768,"tree, trunk centre, Platanus x hispanica, girth 0.85 m, crown 12 m, height 16 m"
+1240,TR,451571.537,5429065.568,106.789,"tree, trunk centre, Platanus x hispanica, girth 0.95 m, crown 9.3 m, height 14.0 m"
+1241,TR,451591.521,5429064.765,106.770,"tree, trunk centre, Platanus x hispanica, girth 1.10 m, crown 10.2 m, height 15.0 m"
+1242,TR,451625.494,5429063.401,106.785,"tree, trunk centre, Platanus x hispanica, girth 1.40 m, crown 12.0 m, height 16.8 m"
+1243,TR,451643.479,5429062.678,106.768,"tree, trunk centre, Platanus x hispanica, girth 0.85 m, crown 8.6 m, height 13.3 m"
 1244,GR,451553.684,5429019.747,107.417,ground
 1245,GR,451555.730,5429070.696,106.714,ground
 1246,GR,451663.595,5429015.333,107.417,ground

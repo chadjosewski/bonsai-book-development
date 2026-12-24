@@ -22,7 +22,8 @@ import layouts  # noqa: E402
 import s22_titleblock  # noqa: E402
 
 CHECKPOINT = "ARC-24-schedules"
-HARDWARE = {"D-100-210": "HS-01", "D-129-230": "HS-02", "D-135-230": "HS-03", "DP-100-210": "HS-04"}
+HARDWARE = {"D-100-210": "HS-01", "D-129-230": "HS-02", "D-135-230": "HS-03", "DP-100-210": "HS-04", "D-220-260": "HS-05",
+            "D-360-315": "HS-06", "D-135-250": "HS-07"}
 
 
 def write_schedules(model, root):
@@ -31,7 +32,8 @@ def write_schedules(model, root):
     Doors: one row per type, with the marks of its doors and its hardware set. Rooms: a row per space,
     except that an apartment divided into rooms (step 29) is one row, its IfcZone: its rooms' net
     areas added, at one decimal, so the schedule and the area check (Chapter 57) give the same figure."""
-    door_types = sorted(model.by_type("IfcDoorType"), key=lambda t: t.Name)
+    door_types = sorted((t for t in model.by_type("IfcDoorType") if any(
+        d.Tag for rel in t.Types for d in rel.RelatedObjects)), key=lambda t: t.Name)
     doors = pandas.DataFrame([{
         "Type": t.Name,
         "Marks": ", ".join(sorted(d.Tag for d in t.Types[0].RelatedObjects if d.Tag)),
@@ -94,7 +96,8 @@ def write_schedules(model, root):
 
 def build(model):
     root = layouts.ROOT
-    door_types = sorted(model.by_type("IfcDoorType"), key=lambda t: t.Name)
+    door_types = sorted((t for t in model.by_type("IfcDoorType") if any(
+        d.Tag for rel in t.Types for d in rel.RelatedObjects)), key=lambda t: t.Name)
 
     # The ironmonger's reply: the sheet KMU sent, GlobalId and type, with the hardware set filled in.
     reply = pandas.DataFrame([{"GlobalId": t.GlobalId, "Type": t.Name, "Hardware set": HARDWARE[t.Name]}
@@ -110,7 +113,8 @@ def build(model):
     room_schedule = drawings.add_schedule(model, "room-schedule", "schedules/room-schedule.ods")
     sheet = drawings.add_sheet(model, "A-601", "SCHEDULES", "KMU-A1")
     s22_titleblock.stamp(model, sheet, [("P01", "2026-12-22", "Schedules added")])
-    items = [("SCHEDULE", drawings.add_schedule_to_sheet(model, sheet, door_schedule), door_schedule, 40.0, 40.0, 235.0, 220.0),
-             ("SCHEDULE", drawings.add_schedule_to_sheet(model, sheet, room_schedule), room_schedule, 300.0, 40.0, 240.0, 470.0)]
+    # Leave space for C01's final basement doors and parking rows above the view titles.
+    items = [("SCHEDULE", drawings.add_schedule_to_sheet(model, sheet, door_schedule), door_schedule, 40.0, 40.0, 245.0, 270.0),
+             ("SCHEDULE", drawings.add_schedule_to_sheet(model, sheet, room_schedule), room_schedule, 300.0, 40.0, 240.0, 500.0)]
     layouts.write(sheet, "KMU-A1", "A1", items)
     return model

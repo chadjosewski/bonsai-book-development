@@ -5,19 +5,17 @@ on grid lines and built up to the columns, and the spaces they bound: the shops,
 back-of-house rooms on the ground floor, the two office tenancies and their shared lobby on
 levels 1-3, and six apartments and their corridor on each of levels 4 and 5. Each core gets a
 space on every storey it serves. On levels 4 and 5 the south façade gets a precast balcony per
-apartment, the end apartments' wrapping the corners to grid B, each with a glass balustrade; the
-French windows that open onto no balcony get a glass guard rail in the opening.
+apartment, in front of its living room and clear of its neighbours, the end apartments' wrapping
+the corners to grid B, each with a steel balustrade of upright bars; the French windows that open
+onto no balcony get a guard rail of the same bars in the opening (bar_railings.py).
 
 Where two partitions meet, the junction is recorded as a join (Chapter 47).
 
-Railings carry Bonsai's BBIM_Railing parameters (FRAMELESS_PANEL), so Bonsai's railing tool can
-edit their path and height. Chapters 47 (partitions and spaces) and 50 (balconies and railings)
-work through it.
+Chapter 47 works through it.
 
 Licence: GPL-3.0-or-later.
 """
 import itertools
-import json
 
 import numpy as np
 import shapely
@@ -30,6 +28,7 @@ import ifcopenshell.api.root
 import ifcopenshell.api.spatial
 import ifcopenshell.util.placement
 
+import bar_railings
 import definitions as D
 import kit
 import s06_openings as openings
@@ -174,13 +173,18 @@ def _join_partitions(model, pieces):
                                                    relating_connection="ATPATH", related_connection=end)
 
 
-def _space(model, container, spec, name, long_name, area, height):
+def _space(model, container, spec, name, long_name, area, height, start=None):
     space = ifcopenshell.api.root.create_entity(model, ifc_class="IfcSpace", name=name, predefined_type="SPACE")
     space.LongName = long_name
     ifcopenshell.api.aggregate.assign_object(model, products=[space], relating_object=container)
     kit.place(model, space, 0.0, 0.0, spec.elevation)
     outline = shapely.geometry.polygon.orient(area.simplify(1e-6), 1.0)
-    body = kit.extrusion(model, [(round(x, 6), round(y, 6)) for x, y in list(outline.exterior.coords)[:-1]], height)
+    points = [(round(x, 6), round(y, 6)) for x, y in list(outline.exterior.coords)[:-1]]
+    if start is not None:
+        # GEOS may rotate a ring. Keep the setting-out corner used by the electrical plan.
+        first = points.index(start)
+        points = points[first:] + points[:first]
+    body = kit.extrusion(model, points, height)
     ifcopenshell.api.geometry.assign_representation(model, product=space, representation=body)
     pset = ifcopenshell.api.pset.add_pset(model, product=space, name="Pset_SpaceCommon")
     ifcopenshell.api.pset.edit_pset(model, pset=pset, properties={"IsExternal": False})
@@ -194,56 +198,27 @@ def _balconies(model, container, spec):
     for apartment, outline in D.BALCONIES.items():
         name = f"{spec.name} balcony {apartment.replace(' apartment', '')}"
         kit.slab(model, "BS-200", container, outline, name=name, z=top)
-        _railing(model, container, f"{name} balustrade", top, D.balcony_railing(apartment), D.GUARD_RAIL)
+        bar_railings.railing(model, container, f"{name} balustrade", top, D.balcony_railing(apartment), D.GUARD_RAIL,
+                             "BALUSTRADE")
 
 
 def _juliet_rails(model, container, spec):
-    """A glass guard rail in each French window that opens onto no balcony: on the north façade, and
-    on the east and west façades beyond the corner balconies, just outside the frame."""
+    """A guard rail in each French window that opens onto no balcony: on the north façade, in
+    the bedroom bays of the south façade, and on the east and west façades beyond the corner
+    balconies, just outside the frame."""
     x1, y1 = D.FOOTPRINT_A
-    inset = D.WINDOW_SETBACK - 0.05                            # the panel's centre line, behind the outer face
+    inset = D.WINDOW_SETBACK - 0.05                            # the rail's centre line, behind the outer face
     width = D.TYPES_BY_NAME["W-135-240"].size[0] - 0.02
     sill = D.TYPES_BY_NAME["W-135-240"].sill
     count = 0
     for side, type_name, c in D.window_positions(spec.name):
-        if side == "south" or (side in ("east", "west") and c < D.GRID_Y["B"]):
+        if type_name != "W-135-240" or D.on_balcony(spec.name, side, c):
             continue
         h = width / 2
         path = {"north": [(c - h, y1 - inset), (c + h, y1 - inset)],
+                "south": [(c - h, inset), (c + h, inset)],
                 "east": [(x1 - inset, c - h), (x1 - inset, c + h)],
                 "west": [(inset, c - h), (inset, c + h)]}[side]
         count += 1
-        _railing(model, container, f"{spec.name} guard rail {side} {count}", spec.elevation + sill, path,
-                 D.GUARD_RAIL - sill)
-
-
-def _railing(model, container, name, z, path, height):
-    """A frameless glass balustrade along `path` (plan), standing on `z`, as Bonsai's railing tool
-    makes one: panels along each edge, a gap at each corner, its parameters in BBIM_Railing."""
-    railing = ifcopenshell.api.root.create_entity(model, ifc_class="IfcRailing", name=name, predefined_type="USERDEFINED")
-    railing.ObjectType = "FRAMELESS_PANEL"
-    ifcopenshell.api.spatial.assign_container(model, products=[railing], relating_structure=container)
-    origin = np.array(path[0], float)
-    kit.place(model, railing, origin[0], origin[1], z)
-    thickness, gap = D.GLASS_BALUSTRADE
-    local = [np.array(p, float) - origin for p in path]
-    solids = []
-    for i, (a, b) in enumerate(zip(local, local[1:])):
-        d = (b - a) / np.linalg.norm(b - a)
-        n = np.array([-d[1], d[0]]) * thickness / 2
-        a = a + d * (gap / 2 if i > 0 else 0.0)
-        b = b - d * (gap / 2 if i < len(local) - 2 else 0.0)
-        outline = [tuple(a - n), tuple(b - n), tuple(b + n), tuple(a + n)]
-        representation = kit.extrusion(model, outline, height)
-        solids.extend(representation.Items)
-        model.remove(representation)
-    body = model.createIfcShapeRepresentation(kit.context(model, "Body", "MODEL_VIEW"), "Body", "SweptSolid", solids)
-    ifcopenshell.api.geometry.assign_representation(model, product=railing, representation=body)
-    pset = ifcopenshell.api.pset.add_pset(model, product=railing, name="BBIM_Railing")
-    data = {"railing_type": "FRAMELESS_PANEL", "height": height, "thickness": thickness, "spacing": gap,
-            "path_data": {"edges": [[i, i + 1] for i in range(len(local) - 1)],
-                          "verts": [[float(p[0]), float(p[1]), 0.0] for p in local]}}
-    ifcopenshell.api.pset.edit_pset(model, pset=pset, properties={"Data": json.dumps(data)})
-    pset = ifcopenshell.api.pset.add_pset(model, product=railing, name="Pset_RailingCommon")
-    ifcopenshell.api.pset.edit_pset(model, pset=pset, properties={"Height": height, "IsExternal": True})
-    return railing
+        bar_railings.railing(model, container, f"{spec.name} guard rail {side} {count}", spec.elevation + sill, path,
+                             D.GUARD_RAIL - sill, "GUARDRAIL")

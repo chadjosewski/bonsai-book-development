@@ -54,15 +54,19 @@ for share in SHARES:
         found = false = 0
         worst = 0.0
         for name, wall in walls.items():
+            unmatched = list(expected[name])
             for s in scan_openings(points, *wall):
-                m = min(expected[name], key=lambda m: abs(m[0] - s[0]) + abs(m[2] - s[2]), default=None)
+                m = min(unmatched, key=lambda m: abs(m[0] - s[0]) + abs(m[2] - s[2]), default=None)
                 if m is None or abs(m[0] - s[0]) > 0.5 or abs(m[2] - s[2]) > 0.5:
                     false += 1
                 else:
+                    unmatched.remove(m)
                     found += 1
                     worst = max(worst, *(abs(s[i] - m[i]) * 1000 for i in range(4)))
         results.append((found, false, worst, cell))
     total = sum(len(v) for v in expected.values())
     (f1, x1, w1, _), (f2, x2, w2, cell) = results
-    print(f"{share:>6.0%}{len(points):>9,}{south:>+12.1f}{lean:>+11.2f}{f'{f1}/{total}':>8}{x1:>7}{w1:>9.0f}"
-          f"{cell:>7.2f}m{f'{f2}/{total}':>8}{x2:>7}{w2:>9.0f}")
+    edge1 = f"{w1:.0f}" if f1 else "-"
+    edge2 = f"{w2:.0f}" if f2 else "-"
+    print(f"{share:>6.0%}{len(points):>9,}{south:>+12.1f}{lean:>+11.2f}{f'{f1}/{total}':>8}{x1:>7}{edge1:>9}"
+          f"{cell:>7.2f}m{f'{f2}/{total}':>8}{x2:>7}{edge2:>9}")

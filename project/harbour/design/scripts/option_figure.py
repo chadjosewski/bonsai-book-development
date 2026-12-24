@@ -38,7 +38,8 @@ storey = next(s for s in model.by_type("IfcBuildingStorey") if s.Name == "Level 
 contents = U.get_decomposition(storey)
 spaces = {s.Name: (s.LongName, plan(s)) for s in contents if s.is_a("IfcSpace") and "apartment" in (s.LongName or "")}
 walls = [plan(w) for w in contents if w.is_a("IfcWall")]
-windows = [plan(w) for w in contents if w.is_a("IfcWindow")]
+windows = [plan(w) for w in contents if w.is_a("IfcWindow") or (                      # and glazed doors
+    w.is_a("IfcDoor") and (U.get_pset(w, "Pset_DoorCommon", "GlazingAreaFraction") or 0) > 0)]
 partition = plan(next(w for w in contents if w.is_a("IfcWall") and w.Name == PARTITION))
 option = {n: v for n, v in spaces.items() if n not in MERGE}
 option[MERGE[0]] = ("4-room apartment north", shapely.ops.unary_union([spaces[n][1] for n in MERGE] + [partition]))

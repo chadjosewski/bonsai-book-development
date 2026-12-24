@@ -49,6 +49,8 @@ import ifcopenshell.util.element as U
 import ifcopenshell.util.placement
 
 import consult as C
+import definitions as D
+import kit
 
 CHECKPOINT = "ELE-03-construction"
 ARC = HERE.parent.parent / "harbour" / "ARC-31-basement-and-hall.ifc"
@@ -254,7 +256,20 @@ def build(model):
         def put(type_name, points, at, label, key):
             for i, (x, y) in enumerate(points, start=1):
                 counts[type_name] = counts.get(type_name, 0) + 1
-                element = device(type_name, building, storey_name, x, y, at, f"{number} {label} {i}")
+                level = at
+                if name == "Bridge":
+                    # Follow the deck rather than the skew space's axis-aligned bounds.
+                    xa, ya, za = D.BRIDGE_START
+                    if label == "socket":
+                        x = xa + .30
+                    y = ya + (x - xa) * D.BRIDGE_SHIFT / D.BRIDGE_LENGTH
+                    if label == "socket":
+                        y += D.BRIDGE_WIDTH / 2 - .35
+                    level = za - (x - xa) * D.bridge_slope() + (at - z)
+                element = device(type_name, building, storey_name, x, y, level, f"{number} {label} {i}")
+                if name == "Bridge":
+                    kit.place(model, element, x, y, level,
+                              (D.BRIDGE_LENGTH / D.BRIDGE_RUN, D.BRIDGE_SHIFT / D.BRIDGE_RUN))
                 if key is not None:
                     add(key, element)
 
@@ -291,7 +306,11 @@ def build(model):
             put("EM-3", grid(outline, 8.0), ceiling, "emergency luminaire", (emergency, board, "emergency"))
             put("SD-OPT", grid(outline, 7.0), ceiling, "smoke detector", (fire, None, building))
             if building == "Building B":
-                put("SO-2G", along_walls(outline, 6), z + 0.3, "socket", (power, board, "hall sockets"))
+                sockets = along_walls(outline, 6)
+                if number == "B-00.02":
+                    # The east edge under the gallery opens onto the lift. Keep its approach clear.
+                    sockets = [(x, .51 + .025) if x > 68 and y < 2.7 else (x, y) for x, y in sockets]
+                put("SO-2G", sockets, z + 0.3, "socket", (power, board, "hall sockets"))
             continue
         # Plant, stores, back of house, refuse: battens, a socket, a detector.
         put("BAT-1500", grid(outline, 4.5), ceiling, "light", (lighting, board, "plant and stores lighting"))

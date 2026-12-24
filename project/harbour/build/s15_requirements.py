@@ -20,7 +20,8 @@ IDS_FILE = pathlib.Path(__file__).resolve().parent.parent / "ids" / "RHQ-EIR-des
 ELEMENTS = ["IFCWALL", "IFCSLAB", "IFCCOLUMN", "IFCBEAM", "IFCMEMBER", "IFCPLATE", "IFCCURTAINWALL",
             "IFCDOOR", "IFCWINDOW", "IFCRAMPFLIGHT", "IFCCOVERING"]
 FIRE_RATINGS = ["T30-RS", "T30", "T90", "NONE"]
-DOOR_RATINGS = {"D-100-210": "T30-RS", "D-135-230": "NONE", "D-129-230": "NONE", "DP-100-210": "NONE"}
+DOOR_RATINGS = {"D-EX-360-315": "NONE", "D-360-315": "NONE", "D-220-260": "T30-RS", "D-100-210": "T30-RS", "D-135-230": "NONE", "D-129-230": "NONE", "DP-100-210": "NONE",
+                "D-135-250": "NONE"}
 
 
 def requirements():
@@ -73,7 +74,7 @@ def build(model):
     requirements()
     for door in model.by_type("IfcDoor"):                      # the occurrences' own copies go
         pset = ifcopenshell.util.element.get_pset(door, "Pset_DoorCommon", should_inherit=False)
-        if pset:
+        if pset and "FireRating" in pset:
             ifcopenshell.api.pset.remove_pset(model, product=door, pset=model.by_id(pset["id"]))
     for door_type in model.by_type("IfcDoorType"):
         pset = ifcopenshell.util.element.get_pset(door_type, "Pset_DoorCommon")

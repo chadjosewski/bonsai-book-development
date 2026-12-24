@@ -74,7 +74,7 @@ jobs:
           python-version: "3.13"
           cache: pip
       - name: Install
-        run: pip install ifcopenshell==0.9.0.post1 ifctester==0.9.0
+        run: pip install ifcopenshell==0.9.0.post1 ifctester==0.9.0 pytest==9.1.1
       - name: Check every issued model
         shell: bash
         working-directory: project/harbour

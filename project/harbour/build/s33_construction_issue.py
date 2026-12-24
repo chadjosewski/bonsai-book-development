@@ -3,8 +3,8 @@
 Every sheet of the design set, A-000 to A-601, drawn again from ARC-32 (the fit-out, the basement's
 rooms, the market hall's spaces and the riser shaft are all new since the design issue) and issued
 for construction: revision C01, suitability A1 "For construction", the construction stage. The
-register gets a row for each. Every plan's section and grid lines are pulled inside its crop
-(annotate_sets.inset_references, the services sets' rule), so no section head is cut by the
+register gets a row for each. Every plan's, elevation's and section's section and grid lines are pulled
+inside its crop (annotate_sets.inset_references, the services sets' rule), so no bubble is cut by the
 crop: the design issue printed "A-3" for "A-302" at the edge of every Building A plan.
 
 On the apartment plans (levels 4 and 5) the rooms' tags are placed again (place_room_tags): at
@@ -31,6 +31,7 @@ Licence: GPL-3.0-or-later.
 import re
 
 import ifcopenshell.api.document
+import ifcopenshell.api.pset
 import ifcopenshell.util.element
 import pandas
 
@@ -145,9 +146,16 @@ def build(model):
         ifcopenshell.api.document.edit_information(model, information=sheet, attributes={
             "Revision": revision, "LastRevisionTime": f"{date}T00:00:00", "Description": f"{revision} {description}",
             "Purpose": "A1 For construction", "IntendedUse": "Construction stage"})
+    # Every plan, elevation and section: the reference lines' ends 15 mm inside the crop at the view's
+    # scale, so no grid or section bubble is cut. (The first C01 run did the plans only, and the
+    # elevations and sections printed their grid bubbles as half circles.) Not the site plan, whose
+    # grid is the survey's, nor the details, which have no references.
     for camera in model.by_type("IfcAnnotation"):
-        if camera.ObjectType == "DRAWING" and drawings.target_view(camera) == "PLAN_VIEW" and camera.Name != "SITE PLAN":
-            annotate_sets.inset_references(camera)
+        if camera.ObjectType != "DRAWING" or camera.Name == "SITE PLAN" or camera.Name.startswith("DETAIL"):
+            continue
+        if drawings.target_view(camera) in ("PLAN_VIEW", "ELEVATION_VIEW", "SECTION_VIEW"):
+            scale = ifcopenshell.util.element.get_pset(camera, "EPset_Drawing", "Scale")
+            annotate_sets.inset_references(camera, inset=0.015 * float(scale.split("/")[1]))
     placed, crowded = place_room_tags(model)
     # The bridge's tag, from its centre on the section line B-B, to the south half of the bridge.
     level1 = drawings.camera(model, "A LEVEL 1 PLAN")
@@ -171,7 +179,15 @@ def build(model):
     schedule = next(d for d in model.by_type("IfcDocumentInformation") if d.Scope == "SCHEDULE"
                     and d.Name == "RHQ DRAWING REGISTER")
     layouts.write(cover, "KMU-A1", "A1", [("SCHEDULE", reference, schedule, 40.0, 40.0, 300.0, 420.0)])
+    # The elevations show the buildings, not the survey's trees: the site model is linked for the set
+    # (the site plan needs it), and its plane trees stood in front of both elevation sheets' façades.
+    for name in ("SOUTH ELEVATION", "NORTH ELEVATION", "EAST ELEVATION", "WEST ELEVATION"):
+        camera = drawings.camera(model, name)
+        pset = ifcopenshell.util.element.get_pset(camera, "EPset_Drawing")
+        ifcopenshell.api.pset.edit_pset(model, pset=model.by_id(pset["id"]), properties={
+            "Exclude": 'IfcGeographicElement, Name=/Plane tree.*/'})
     fit_sheets(model)
+    drawing_sets.finished_views(model)
     return model
 
 

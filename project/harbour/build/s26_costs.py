@@ -12,10 +12,13 @@ surveyor's estimate.
 
 Licence: GPL-3.0-or-later.
 """
+import math
+
 import ifc5d.qto
 import ifcopenshell
 import ifcopenshell.api.control
 import ifcopenshell.api.cost
+import ifcopenshell.api.pset
 import ifcopenshell.api.sequence
 import ifcopenshell.api.unit
 import ifcopenshell.util.element
@@ -38,13 +41,14 @@ TASKS = [
     ("A9", "Building A fit-out", 80, ["A7", "A8"], "fit-out"),
     ("B1", "Building B strip-out and demolition", 20, ["A0"], "demolish"),
     ("B2", "Building B new structure and roof", 30, ["B1"], "B new structure"),
-    ("B3", "Building B windows and insulation", 30, ["B2"], "B envelope"),
+    ("B3", "Building B arched steel windows", 30, ["B2"], "B envelope"),
     ("B4", "Building B fit-out", 30, ["B3"], "B fit-out"),
     ("X1", "External works", 15, ["A9", "B4"], "external"),
 ]
 
 ENVELOPE = ("IfcCurtainWall", "IfcWindow", "IfcPlate", "IfcMember", "IfcRailing")
 FIT_OUT = ("IfcDoor", "IfcTransportElement", "IfcCovering", "IfcFurniture")
+ENVELOPE_TYPES = {"EW-385", "D-135-250"}     # the render walls, and the balcony doors set with the windows
 FRAME_TYPES = {"EW-385", "IW-100"}           # walls the frame tasks leave for the envelope and fit-out
 
 # DIN 276 cost group 300 (teaching rates, euros): code, name, unit rate, query, quantity
@@ -54,13 +58,20 @@ COSTS = [
     ("330", "Außenwände", None, None, None),
     ("331", "Tragende Außenwände (basement)", 290, "IfcWall, type=BW-300", "NetSideArea"),
     ("335", "Außenwandbekleidungen (external walls)", 420, "IfcWall, type=EW-385", "NetSideArea"),
-    ("334", "Außenwandöffnungen (windows)", 1450, "IfcWindow, Pset_WindowCommon.Status!=DEMOLISH", ""),
+    # A balcony door stands in the place of a French window, at its rate.
+    ("334", "Außenwandöffnungen (windows)", 1450,
+     "IfcWindow, Pset_WindowCommon.Status!=DEMOLISH + IfcDoor, type=D-135-250", ""),
     ("337", "Elementierte Außenwände (curtain walls)", 850, "IfcPlate, type=GL-40", "NetArea"),
     ("340", "Innenwände", None, None, None),
     ("341", "Tragende Innenwände (cores)", 240, "IfcWall, type=CW-250", "NetSideArea"),
     ("342", "Nichttragende Innenwände", 95, "IfcWall, type=IW-100", "NetSideArea"),
     ("343", "Innenstützen", 650, "IfcColumn, type=CO-400", "NetVolume"),
-    ("344", "Innenwandöffnungen (doors)", 1100, "IfcDoor", ""),
+    # The bespoke exterior assemblies need a separate quotation (warehouse.py).
+    # Exclude both removed loading leaves and the new entrance assemblies from the generic door rate,
+    # and the balcony doors, which are priced with the windows.
+    ("344", "Innenwandöffnungen (doors)", 1100,
+     "IfcDoor, Pset_DoorCommon.Status!=DEMOLISH, Name!=/Market hall entrance .*/, "
+     "Name!=/.* balcony door .*/", ""),
     ("350", "Decken", None, None, None),
     ("351", "Deckenkonstruktionen", 190, "IfcSlab, type=SL-250 + IfcSlab, type=LD-250 + IfcSlab, type=BF-200", "NetArea"),
     ("359", "Decken, sonstiges (bridge steelwork)", 40000,
@@ -73,6 +84,18 @@ COSTS = [
 def quantify(model):
     elements = {e for e in model.by_type("IfcElement") if not e.is_a("IfcOpeningElement")}
     ifc5d.qto.edit_qtos(model, ifc5d.qto.quantify(model, elements, ifc5d.qto.rules["IFC4QtoBaseQuantities"]))
+    # A projected mesh can count the bars over the pane twice. Measure the rough opening.
+    for window in model.by_type("IfcWindow"):
+        kind = ifcopenshell.util.element.get_type(window)
+        if not kind or not kind.Name.startswith(("W-EX-160-", "W-ST-160-")):
+            continue
+        width, height = window.OverallWidth, window.OverallHeight
+        area = width * (height - width / 2) + math.pi * width ** 2 / 8
+        quantities = ifcopenshell.util.element.get_pset(window, "Qto_WindowBaseQuantities")
+        qto = model.by_id(quantities["id"])
+        ifcopenshell.api.pset.edit_qto(model, qto=qto, properties={
+            "Width": width, "Height": height, "Area": area,
+        })
 
 
 def status(element):
@@ -101,18 +124,18 @@ def outputs_of(model, key):
         kind = kind.Name if kind else None
         if name == "Building A":
             if key == "envelope":
-                ok = element.is_a() in ENVELOPE or kind == "EW-385"
+                ok = element.is_a() in ENVELOPE or kind in ENVELOPE_TYPES
             elif key == "fit-out":
-                ok = element.is_a() in FIT_OUT or kind == "IW-100"
+                ok = (element.is_a() in FIT_OUT or kind == "IW-100") and kind not in ENVELOPE_TYPES
             else:
                 ok = storey in key.split(",") and element.is_a() not in ENVELOPE + FIT_OUT and kind not in FRAME_TYPES
         elif name == "Building B":
             s = status(element)
             ok = {"demolish": s == "DEMOLISH",
-                  "B new structure": s == "NEW" and element.is_a() not in ("IfcWindow", "IfcCovering", "IfcRailing",
+                  "B new structure": s == "NEW" and element.is_a() not in ("IfcWindow", "IfcDoor", "IfcCovering", "IfcRailing",
                                                                          "IfcTransportElement", "IfcStairFlight"),
-                  "B envelope": s == "NEW" and element.is_a() in ("IfcWindow", "IfcCovering"),
-                  "B fit-out": s == "NEW" and element.is_a() in ("IfcRailing", "IfcTransportElement", "IfcStairFlight"),
+                  "B envelope": s == "NEW" and element.is_a("IfcWindow"),
+                  "B fit-out": s == "NEW" and element.is_a() in ("IfcDoor", "IfcRailing", "IfcTransportElement", "IfcStairFlight"),
                   }.get(key, False)
         else:
             ok = key == "external"
@@ -183,4 +206,3 @@ def build(model):
     programme(model)
     cost_plan(model)
     return model
-

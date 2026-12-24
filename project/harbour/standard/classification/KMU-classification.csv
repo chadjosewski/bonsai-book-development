@@ -13,8 +13,6 @@ MW-380,Uniclass,EF_25_10_25,External walls
 MW-380,DIN 276,331,Tragende Außenwände
 MW-240,Uniclass,EF_25_10_40,Internal walls
 MW-240,DIN 276,341,Tragende Innenwände
-IN-80,Uniclass,EF_25_10_25,External walls
-IN-80,DIN 276,336,"Außenwandbekleidungen, innen"
 RF-400,Uniclass,EF_20_05_30,Foundations
 RF-400,DIN 276,322,Flachgründungen und Bodenplatten
 GS-150,Uniclass,EF_30_20,Floors
@@ -41,6 +39,14 @@ RM-300,Uniclass,EF_30_10_64,Pitched roofs
 RM-300,DIN 276,361,Dachkonstruktionen
 HEA-200,Uniclass,EF_30_10_64,Pitched roofs
 HEA-200,DIN 276,361,Dachkonstruktionen
+TR-40,Uniclass,EF_30_10_64,Pitched roofs
+TR-40,DIN 276,361,Dachkonstruktionen
+TN-72,Uniclass,EF_30_10_64,Pitched roofs
+TN-72,DIN 276,361,Dachkonstruktionen
+TR-24,Uniclass,EF_30_10_64,Pitched roofs
+TR-24,DIN 276,361,Dachkonstruktionen
+GP-20,Uniclass,EF_30_10_64,Pitched roofs
+GP-20,DIN 276,361,Dachkonstruktionen
 TM-100x250,Uniclass,EF_30_10_64,Pitched roofs
 TM-100x250,DIN 276,361,Dachkonstruktionen
 CO-400,Uniclass,EF_20_10_30,Framed structures
@@ -69,8 +75,16 @@ MU-60x200,Uniclass,EF_25_10_25,External walls
 MU-60x200,DIN 276,337,Elementierte Außenwandkonstruktionen
 GL-40,Uniclass,EF_25_10_25,External walls
 GL-40,DIN 276,337,Elementierte Außenwandkonstruktionen
+D-EX-360-315,Uniclass,EF_25_30_25,Doors
+D-EX-360-315,DIN 276,334,Außenwandöffnungen
+D-360-315,Uniclass,EF_25_30_25,Doors
+D-360-315,DIN 276,334,Außenwandöffnungen
+D-220-260,Uniclass,EF_25_30_25,Doors
+D-220-260,DIN 276,334,Außenwandöffnungen
 D-135-230,Uniclass,EF_25_30_25,Doors
 D-135-230,DIN 276,334,Außenwandöffnungen
+D-135-250,Uniclass,EF_25_30_25,Doors
+D-135-250,DIN 276,334,Außenwandöffnungen
 D-129-230,Uniclass,EF_25_30_25,Doors
 D-129-230,DIN 276,337,Elementierte Außenwandkonstruktionen
 D-100-210,Uniclass,EF_25_30_25,Doors
@@ -83,14 +97,14 @@ W-135-200,Uniclass,EF_25_30_97,Windows
 W-135-200,DIN 276,334,Außenwandöffnungen
 W-135-240,Uniclass,EF_25_30_97,Windows
 W-135-240,DIN 276,334,Außenwandöffnungen
-W-EX-160-240,Uniclass,EF_25_30_97,Windows
-W-EX-160-240,DIN 276,334,Außenwandöffnungen
-W-EX-160-200,Uniclass,EF_25_30_97,Windows
-W-EX-160-200,DIN 276,334,Außenwandöffnungen
-W-ST-160-240,Uniclass,EF_25_30_97,Windows
-W-ST-160-240,DIN 276,334,Außenwandöffnungen
-W-ST-160-200,Uniclass,EF_25_30_97,Windows
-W-ST-160-200,DIN 276,334,Außenwandöffnungen
+W-EX-160-280,Uniclass,EF_25_30_97,Windows
+W-EX-160-280,DIN 276,334,Außenwandöffnungen
+W-EX-160-300,Uniclass,EF_25_30_97,Windows
+W-EX-160-300,DIN 276,334,Außenwandöffnungen
+W-ST-160-280,Uniclass,EF_25_30_97,Windows
+W-ST-160-280,DIN 276,334,Außenwandöffnungen
+W-ST-160-300,Uniclass,EF_25_30_97,Windows
+W-ST-160-300,DIN 276,334,Außenwandöffnungen
 Velo 2,Uniclass,Pr_40_30_21,Cycle stands and lockers
 Velo 2,DIN 276,560,Einbauten in Außenanlagen und Freiflächen
 Office lobby,Uniclass,SL_90_10_51,Lobbies

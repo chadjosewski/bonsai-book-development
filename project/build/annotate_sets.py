@@ -1,6 +1,6 @@
 """The services sets' annotation and sections (Chapter 77.3): what turns a printed model into drawings.
 
-- Size tags: a text annotation on each run of duct, pipe or cable tray, in each plan it's drawn in,
+- Size tags: a text annotation on each long run with room for it of duct, pipe or cable tray, in each plan it's drawn in,
   tied to the run's first segment and printing its type's name, `{{type.Name}}` (SD-RECT-500x300,
   CW-DN32, LAD-300), as Bonsai fills it in when it creates the drawing. A run is the collinear
   segments of one type at one height; one tag per run, beside it and turned to read along it, at
@@ -9,7 +9,7 @@
   board, drawn from the set's own symbols file, with the fittings' own outlines left out by the
   stylesheet, as an electrical drawing shows them.
 - Sections: a long section along Building A's corridor and a cross section through the riser shaft,
-  on sheets of their own, with their marks on every plan.
+  on sheets of their own, with marks on the plans the sections cross.
 
 Licence: GPL-3.0-or-later.
 """
@@ -73,7 +73,7 @@ def _at(x, y, z, along_y=False):
 
 
 def tag_runs(model, classes):
-    """A size tag on every run and riser of the classes, in every plan it's drawn in."""
+    """Report visible runs and risers, short runs and tags that could not fit on each plan."""
     plan_context = drawings.context(model, "Plan", "PLAN_VIEW")
     runs, risers = {}, []
     for element, lo, hi in _shapes(model, [e for c in classes for e in model.by_type(c)]):
@@ -91,8 +91,9 @@ def tag_runs(model, classes):
         across = round((lo[1 - k] + hi[1 - k]) / 2, 2)
         z = round((lo[2] + hi[2]) / 2, 2)
         runs.setdefault((name, k, across, z), []).append((lo[k], hi[k], element, size[1 - k]))
-    tags = 0
+    tags = short = crowded = 0
     for camera, (x0, y0, x1, y1), z_lo, z_hi in _plans(model):
+        before = tags, short, crowded
         z = z_hi - OFFSET
         placed = []   # the tags' boxes on this plan, (x0, y0, x1, y1) in metres: no tag on another
 
@@ -122,7 +123,10 @@ def tag_runs(model, classes):
             others = [f[:4] for f in footprints if f[4] != (name, k, across, rz)]   # no tag across another run
             for a, b, element, width in merged:
                 lo_, hi_ = max(a, (x0, y0)[k]), min(b, (x1, y1)[k])
-                if hi_ - lo_ < MIN_RUN or not (y0, x0)[k] <= across <= (y1, x1)[k]:
+                if hi_ <= lo_ or not (y0, x0)[k] <= across <= (y1, x1)[k]:
+                    continue
+                if hi_ - lo_ < MIN_RUN:
+                    short += 1
                     continue
                 length = len(name) * CHAR
                 for t in (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.125, 0.875):
@@ -138,6 +142,7 @@ def tag_runs(model, classes):
                         continue
                     break
                 else:
+                    crowded += 1
                     continue                              # nowhere clear on this plan
                 placed.append(box)
                 x, y = (mid, c) if k == 0 else (c, mid)
@@ -159,12 +164,16 @@ def tag_runs(model, classes):
                 if free(box):
                     break
             else:
+                crowded += 1
                 continue
             placed.append(box)
             drawings.add_annotation(model, camera, "TEXT", _at(box[0] + length / 2, y, z), plan_context,
                                     [drawings.text_literal(model, "{{type.Name}}")], product=element,
                                     properties={"Classes": "small"})
             tags += 1
+        print(f"  {camera.Name}: {tags - before[0]} tagged, {short - before[1]} short, "
+              f"{crowded - before[2]} without a clear position")
+    print(f"  Size tags: {tags + crowded} eligible, {tags} placed, {short} short, {crowded} without a clear position")
     return tags
 
 
@@ -330,4 +339,5 @@ def add_sections(model, checkpoint, folder, letter, discipline, titleblock, issu
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(keep + rows)
+    DS.finished_views(model)
     return rows

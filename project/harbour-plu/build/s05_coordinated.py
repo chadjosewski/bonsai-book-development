@@ -1,6 +1,6 @@
 """PLU, step 5: the plumbing model coordinated with the construction issues of the other
 disciplines. The clash run of the five construction models found PLU-04's part
-of the 181 clashes; this issue answers them:
+of the 175 clashes. This issue answers them.
 
 - The apartments' stacks and risers stood in the bathrooms' north-west corners, which on the office
   floors below put two of them in the corridor bay's supply main, and others in ceiling panels and

@@ -19,7 +19,7 @@ HARBOUR = HERE.parent
 INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 KINDS = {"Walls": ["IfcWall"], "Slabs, roofs, coverings": ["IfcSlab", "IfcRoof", "IfcCovering"],
          "Columns, beams, members": ["IfcColumn", "IfcBeam", "IfcMember"],
-         "Curtain wall plates": ["IfcPlate"], "Doors and windows": ["IfcDoor", "IfcWindow"],
+         "Plates": ["IfcPlate"], "Doors and windows": ["IfcDoor", "IfcWindow"],
          "Spaces": ["IfcSpace"], "Annotation and drawings": ["IfcAnnotation"]}
 COLOURS = ["#257de0", "#9ec5f4", "#1f1f1f", "#8f9db0", "#ec4647", "#2e8b57", "#e3a21a"]
 
@@ -40,7 +40,7 @@ top.legend(loc="upper left", fontsize=7, frameon=False, labelcolor=INK, ncols=2)
 bottom.bar(steps, sizes, color="#8f9db0", width=0.6)
 bottom.set_ylabel("file (MB)", fontsize=8, color=MUTED)
 bottom.set_xticks(steps)
-bottom.set_xlabel("architecture checkpoint, ARC-01 to ARC-28", fontsize=8, color=MUTED)
+bottom.set_xlabel("architecture checkpoint, ARC-01 to ARC-33", fontsize=8, color=MUTED)
 for axes in (top, bottom):
     axes.grid(color=GRID, linewidth=0.6)
     axes.set_axisbelow(True)

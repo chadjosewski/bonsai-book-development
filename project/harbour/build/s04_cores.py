@@ -14,6 +14,7 @@ import ifcopenshell.api.aggregate
 import ifcopenshell.api.root
 import ifcopenshell.api.spatial
 
+import circulation
 import definitions as D
 import kit
 
@@ -37,6 +38,7 @@ def build(model):
         x0, x1, y0 = xa + w, xb - w, ya + w                       # the core's inside
         top = names.index(D.CORE_TOPS[core])
         storeys = D.STOREYS_A[:top + 1]
+        shaft_walls = []
         for index, spec in enumerate(storeys):
             container = kit.storey(model, spec.name)
             roof = spec.height is None
@@ -73,7 +75,8 @@ def build(model):
 
             # The lift shaft in the north-east corner of the core.
             sx, sy = x1 - D.LIFT_SHAFT, y_inner - D.LIFT_SHAFT
-            kit.wall(model, "CW-250", container, (x1, sy), (sx - w, sy), height, name=f"{short} lift shaft wall south")
+            shaft_walls.append(kit.wall(model, "CW-250", container, (x1, sy), (sx - w, sy), height,
+                                        name=f"{short} lift shaft wall south"))
             kit.wall(model, "CW-250", container, (sx, sy), (sx, y_inner), height, name=f"{short} lift shaft wall west")
 
             if not roof and index + 1 < len(storeys):
@@ -99,18 +102,7 @@ def build(model):
                      [(xa, ya), (xb, ya), (xb, D.GRID_Y["D"]), (xa, D.GRID_Y["D"])],
                      name=f"{short} core housing roof", z=roof.elevation + D.CORE_WALL_TOP + D.thickness("RS-280"))
 
-        lift = ifcopenshell.api.root.create_entity(model, ifc_class="IfcTransportElement", name=f"{short} core lift",
-                                                   predefined_type="ELEVATOR")
-        ifcopenshell.api.spatial.assign_container(model, products=[lift], relating_structure=kit.storey(model, "B1"))
-        # A 2.1 × 1.6 × 2.3 m car standing in the shaft at the bottom stop, its origin at its
-        # centre: Chapter 50 makes it from a cube.
-        kit.place(model, lift, x1 - D.LIFT_SHAFT / 2, y_inner - D.LIFT_SHAFT + 1.25, D.STOREYS_A[0].elevation + 1.15)
-        body = kit.extrusion(model, [(-1.05, -0.8), (1.05, -0.8), (1.05, 0.8), (-1.05, 0.8)], 2.3,
-                             position=model.createIfcAxis2Placement3D(model.createIfcCartesianPoint((0.0, 0.0, -1.15)), None, None))
-        ifcopenshell.api.geometry.assign_representation(model, product=lift, representation=body)
-        # Contained in B1, its bottom stop; referenced in every other storey it serves.
-        for served in storeys[1:]:
-            ifcopenshell.api.spatial.reference_structure(model, products=[lift], relating_structure=kit.storey(model, served.name))
+        circulation.core_lift(model, short, storeys, shaft_walls, x1 - D.LIFT_SHAFT / 2, sy, D.LIFT_SHAFT)
     return model
 
 

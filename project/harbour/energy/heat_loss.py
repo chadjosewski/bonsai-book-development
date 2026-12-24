@@ -59,7 +59,8 @@ def facing(lo, hi):
 areas = defaultdict(lambda: defaultdict(float))
 for wall, (lo, hi) in boxes.items():
     areas[facing(lo, hi)]["wall"] += U.get_pset(wall, "Qto_WallBaseQuantities", "NetSideArea")
-for window in model.by_type("IfcWindow"):
+glazed_doors = [d for d in model.by_type("IfcDoor") if U.get_pset(d, "Pset_DoorCommon", "GlazingAreaFraction")]
+for window in [*model.by_type("IfcWindow"), *glazed_doors]:   # a balcony door loses heat like a window
     if in_building_a(window):
         host = window.FillsVoids[0].RelatingOpeningElement.VoidsElements[0].RelatingBuildingElement
         areas[facing(*boxes[host])]["window"] += window.OverallWidth * window.OverallHeight

@@ -1,0 +1,9 @@
+Status,Type,Count,Material,ModelVolume_m3,Density_kg_m3,GWP_A1A3_kgCO2e_kg
+DEMOLISH,W-EX-160-280,18,1928 window glass,0.5317,2500.0,1.4
+DEMOLISH,W-EX-160-280,18,1928 window steel,0.8973,7850.0,1.5
+DEMOLISH,W-EX-160-300,18,1928 window glass,0.5740,2500.0,1.4
+DEMOLISH,W-EX-160-300,18,1928 window steel,0.9426,7850.0,1.5
+NEW,W-ST-160-280,18,Market hall window glass,0.5317,2500.0,1.4
+NEW,W-ST-160-280,18,Market hall window steel,0.8973,7850.0,1.5
+NEW,W-ST-160-300,17,Market hall window glass,0.5421,2500.0,1.4
+NEW,W-ST-160-300,17,Market hall window steel,0.8902,7850.0,1.5

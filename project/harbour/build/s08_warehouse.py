@@ -3,7 +3,7 @@
 The 1928 warehouse before the refurbishment: brick walls 510 mm on the ground floor and 380 mm
 above, the gables clipped under the roof; the timber first floor on steel beams and a middle
 row of cast-iron columns; two brick cross walls; the concrete ground slab; seven timber trusses
-under a clay-tiled roof; the existing windows; and the lean-to shed against the north wall.
+under a clay-tiled roof; the arched windows and two boarded loading pairs; and the lean-to shed against the north wall.
 Every element's Status is EXISTING. Chapter 45 works through it in Bonsai, and Chapter 46
 marks what's demolished and adds what's new.
 
@@ -16,13 +16,15 @@ import ifcopenshell.api.material
 import ifcopenshell.api.root
 import ifcopenshell.api.spatial
 
+import arched_windows
+import hall_entrances
 import definitions as D
 import kit
 import s06_openings as openings
 
 CHECKPOINT = "ARC-08-warehouse-existing"
 
-WINDOWS = {name: openings.WINDOWS["W-135-200"] for name in ("W-EX-160-240", "W-EX-160-200")}
+WINDOWS = ("W-EX-160-280", "W-EX-160-300")
 
 
 def build(model):
@@ -34,7 +36,8 @@ def build(model):
     for spec in D.TYPES:
         if spec.step == 8:
             kit.make_type(model, spec, made)
-    types = {name: openings._window_type(model, name, *spec) for name, spec in WINDOWS.items()}
+    arched_windows.expose_brick(model, made["Brick"])
+    types = arched_windows.window_types(model, WINDOWS, existing=True)
 
     hall, gallery = kit.storey(model, "Market hall", "Building B"), kit.storey(model, "Gallery", "Building B")
     x0, y0 = D.ORIGIN_B
@@ -128,20 +131,24 @@ def build(model):
         kit.regenerate(model, [wall], column_height)
         existing.append(wall)
 
-    # The 1928 windows: one per bay on the long walls, two in each ground floor gable and one in
-    # each first floor gable.
+    # Keep the original bay numbers. Bay 7 has loading doors below and windows above.
+    # Each gable has two ground-floor windows and one upper window.
     maps = {}
     centres = [x0 + D.WAREHOUSE_BAY / 2 + k * D.WAREHOUSE_BAY for k in range(int(D.FOOTPRINT_B[0] / D.WAREHOUSE_BAY))]
     walls = {(w.Name.split()[2], "ground" if "ground" in w.Name else "first"): w for w in ground + upper}
-    for floor, container, type_name, gable in [("ground", hall, "W-EX-160-240", [3.5, 10.5]),
-                                               ("first", gallery, "W-EX-160-200", [7.0])]:
+    for floor, container, type_name, gable in [("ground", hall, "W-EX-160-280", [3.5, 10.5]),
+                                               ("first", gallery, "W-EX-160-300", [7.0])]:
         n = 0
         for side, points in [("south", [(c, y0) for c in centres]), ("north", [(c, y1) for c in centres]),
                              ("east", [(x1, y0 + g) for g in gable]), ("west", [(x0, y0 + g) for g in gable])]:
             for point in points:
                 n += 1
+                if floor == "ground" and side in ("north", "south") and point[0] == hall_entrances.CENTRE:
+                    continue
                 existing.append(openings._fill(model, container, walls[(side, floor)], types[type_name], maps, point,
                                                f"Warehouse window {floor} floor {n}"))
+
+    existing += hall_entrances.add_loading_doors(model, hall, walls)
 
     # The lean-to shed: brick walls on three sides, its roof falling north, a doorway in the east wall.
     sx0, sx1, sy0, sy1 = D.SHED

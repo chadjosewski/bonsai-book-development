@@ -1,6 +1,8 @@
 {
+ "deflection_tolerance": 0.001,
+ "angular_tolerance": 0.12,
  "sky": 0.45,
- "sun": 4.0,
+ "sun": 4,
  "samples": 96,
  "resolution": [
   1920,
@@ -41,7 +43,7 @@
    "shift_y": 0.22,
    "sun_azimuth": 160,
    "sun_elevation": 30,
-   "exposure": 0.0
+   "exposure": 0
   },
   {
    "name": "03-from-the-north-east",
@@ -63,21 +65,21 @@
   {
    "name": "04-market-hall",
    "camera": [
-    86,
-    7,
+    88.14,
+    7.5,
     1.6
    ],
    "target": [
-    57,
-    7,
+    62,
+    -3,
     1.6
    ],
-   "lens": 20,
+   "lens": 16.5,
    "level": true,
-   "shift_y": 0.15,
+   "shift_y": 0.125,
    "sun_azimuth": 135,
    "sun_elevation": 22,
-   "exposure": 1.0,
+   "exposure": 0.32,
    "lights": [
     [
      62,

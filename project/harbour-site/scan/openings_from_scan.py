@@ -58,15 +58,41 @@ def scan_openings(points, normal, on, lo, hi):
         z_top = origin[1] + cell_slice[1].stop * CELL
         if z_top >= hi[2] - CELL:                               # open to the top: the gable's slope, not an opening
             continue
-        # The gap's middle, then the nearest points either side of it and below and above it, along
-        # strips through its middle three fifths: wide strips have many points, so their nearest are close.
+        # The lower part of the gap has straight jambs. The shoulders of a round
+        # head would bias a span measured above the middle of the opening.
         cu, cz = origin + (np.array(scipy.ndimage.center_of_mass(labels == index)) + 0.5) * CELL
-        half_width = (cell_slice[0].stop - cell_slice[0].start) * CELL * STRIP / 2
         half_height = (cell_slice[1].stop - cell_slice[1].start) * CELL * STRIP / 2
-        row = face[np.abs(face[:, 1] - cz) < half_height]
-        column = face[np.abs(face[:, 0] - cu) < half_width]
-        start, end = row[row[:, 0] < cu, 0].max(), row[row[:, 0] > cu, 0].min()
-        bottom, top = column[column[:, 1] < cz, 1].max(), column[column[:, 1] > cz, 1].min()
+        row = face[(face[:, 1] > cz - half_height) & (face[:, 1] < cz)]
+        left, right = row[row[:, 0] < cu, 0], row[row[:, 0] > cu, 0]
+        if not len(left) or not len(right):
+            continue
+        start, end = left.max(), right.min()
+        centre, radius = (start + end) / 2, (end - start) / 2
+        column = face[np.abs(face[:, 0] - centre) < STRIP * radius]
+        below, above = column[column[:, 1] < cz], column[column[:, 1] > cz]
+        if not len(above):
+            continue
+        if cell_slice[1].start == 0:
+            # A floor-level loading bay has no wall samples below the gap. Use the
+            # survey baseline and estimate the shallow head from the cloud itself.
+            bottom = origin[1]
+            band = face[face[:, 1] > cz]
+            distances = np.abs(band[:, 0] - centre)
+            middle = band[distances < .20, 1]
+            shoulder = band[(distances > .72 * radius) & (distances < .80 * radius), 1]
+            if not len(middle) or not len(shoulder):
+                continue
+            drop = middle.min() - shoulder.min()
+            if not 0 < drop < radius:
+                continue
+            radius = ((.76 * radius)**2 + drop**2) / (2 * drop)
+        elif len(below):
+            bottom = below[:, 1].max()
+        else:
+            continue
+        # Refer each point over the head to its equivalent height at the crown.
+        dx = above[:, 0] - centre
+        top = (above[:, 1] + radius - np.sqrt(radius**2 - dx**2)).min()
         found.append((start, end, bottom, top))
     return sorted(found)
 
@@ -85,10 +111,13 @@ def main(ply, ifc):
             if m is None or abs(m[0] - s[0]) > 0.5 or abs(m[2] - s[2]) > 0.5:
                 print(f"  {s[0]:6.2f} to {s[1]:6.2f}, {s[2]:.2f} to {s[3]:.2f}: not in the model  <-- check")
                 continue
+            modelled.remove(m)
             d = [(s[i] - m[i]) * 1000 for i in range(4)]
             worst = max(worst, *map(abs, d))
             print(f"  {s[0]:6.2f} to {s[1]:6.2f}, {s[2]:.2f} to {s[3]:.2f}: "
                   f"{s[1] - s[0]:.2f} x {s[3] - s[2]:.2f} m, the model's {m[1] - m[0]:.2f} x {m[3] - m[2]:.2f} m")
+        if modelled:
+            raise ValueError(f"{name}: {len(modelled)} opening(s) missing from the scan")
     print(f"Largest difference at an opening's edge: {worst:.0f} mm")
 
 

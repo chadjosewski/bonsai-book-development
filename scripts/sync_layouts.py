@@ -1,7 +1,10 @@
-"""Keep the sheet layouts in project/kmu/layouts in step with the scripted checkpoints.
+"""Keep KMU and Rheinhafen Quarter sheet layouts in step with the scripted checkpoints.
 
     python scripts/sync_layouts.py kmu            # rewrite the layouts' IDs from build/kmu/
     python scripts/sync_layouts.py kmu --check    # only report layouts that are out of step
+
+    python scripts/sync_layouts.py quarter --check  # six issued models in project/harbour*
+    python scripts/sync_layouts.py quarter          # repair those layouts in place
 
 A layout SVG places each drawing or schedule in a group that names it three ways: the drawing's
 GlobalId (data-drawing), the sheet's IfcDocumentReference to it (data-id, an entity number) and,
@@ -22,6 +25,14 @@ import ifcopenshell
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LAYOUTS = ROOT / "project" / "kmu" / "layouts"
+QUARTER = {
+    "harbour": "ARC-33-construction-issue.ifc",
+    "harbour-str": "STR-03-drawings.ifc",
+    "harbour-mec": "MEC-08-annotation.ifc",
+    "harbour-plu": "PLU-08-annotation.ifc",
+    "harbour-ele": "ELE-07-annotation.ifc",
+    "harbour-site": "SIT-04-drawings.ifc",
+}
 GROUP = re.compile(r'<g (?P<attrs>[^>]*data-type="(?P<type>drawing|schedule)"[^>]*)>(?P<body>.*?)</g>', re.S)
 HREF = re.compile(r'data-type="(?:foreground|content)" xlink:href="(?P<href>[^"]+)"')
 
@@ -32,9 +43,10 @@ def expected(model, sheet_id, kind, href):
     if sheet is None:
         return None
     location = href.replace("\\", "/").removeprefix("../")
-    reference = next((r for r in sheet.HasDocumentReferences or [] if r.Location == location), None)
-    if reference is None:
-        return f"sheet {sheet_id} has no reference to {location}"
+    matches = [r for r in sheet.HasDocumentReferences or [] if r.Location == location]
+    if len(matches) != 1:
+        return f"sheet {sheet_id} has {len(matches)} references to {location}, expected one"
+    reference, = matches
     ids = {"data-id": str(reference.id())}
     stem = pathlib.PurePosixPath(location).stem
     if kind == "drawing":
@@ -63,6 +75,9 @@ def problems(model, layout):
     sheet_id = layout.stem.split(" - ")[0]
     found = []
     for _, kind, href, attrs in groups(layout):
+        if href is None:
+            found.append(f"{layout.name}: missing {kind} image path")
+            continue
         ids = expected(model, sheet_id, kind, href)
         if ids is None:
             return []          # this checkpoint doesn't have the sheet yet
@@ -75,15 +90,10 @@ def problems(model, layout):
     return found
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("project")
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
-    checkpoints = sorted((ROOT / "build" / args.project).glob("[0-9][0-9]-*.ifc"))
-    models = [ifcopenshell.open(str(p)) for p in reversed(checkpoints)]   # newest first
+def sync(layouts, models, check):
+    """For each layout use the newest supplied checkpoint containing that sheet."""
     bad = 0
-    for layout in sorted(LAYOUTS.glob("*.svg")):
+    for layout in sorted(layouts.glob("*.svg")):
         sheet_id = layout.stem.split(" - ")[0]
         model = next((m for m in models if any(d.Identification == sheet_id and d.Scope == "SHEET"
                                                 for d in m.by_type("IfcDocumentInformation"))), None)
@@ -92,13 +102,15 @@ def main():
             bad += 1
             continue
         found = problems(model, layout)
-        if args.check or not found:
+        if check or not found:
             for line in found:
                 print(line)
             bad += len(found)
             continue
         data = layout.read_bytes().decode("utf-8")
         for m, kind, href, attrs in reversed(list(groups(layout))):
+            if href is None:
+                sys.exit(f"{layout.name}: missing {kind} image path")
             ids = expected(model, sheet_id, kind, href)
             if isinstance(ids, str):
                 sys.exit(f"{layout.name}: {ids}")
@@ -108,7 +120,33 @@ def main():
                 new = re.sub(rf'{key}="[^"]*"', f'{key}="{value}"', new)
             data = data[:start] + new + data[m.end("attrs"):]
         layout.write_bytes(data.encode("utf-8"))
+        remaining = problems(model, layout)
+        if remaining:
+            sys.exit("\n".join(remaining))
         print(f"{layout.name}: updated ({len(found)} ID(s))")
+    return bad
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("project")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if args.project == "quarter":
+        bad = 0
+        for folder, name in QUARTER.items():
+            root = ROOT / "project" / folder
+            model = ifcopenshell.open(str(root / name))
+            layouts = root / "layouts"
+            expected_sheets = {s.Identification for s in model.by_type("IfcDocumentInformation") if s.Scope == "SHEET"}
+            numbers = [p.stem.split(" - ")[0] for p in layouts.glob("*.svg")]
+            if not expected_sheets or set(numbers) != expected_sheets or len(set(numbers)) != len(numbers):
+                sys.exit(f"{folder}: missing, duplicate or unexpected sheet layouts")
+            bad += sync(layouts, [model], args.check)
+    else:
+        checkpoints = sorted((ROOT / "build" / args.project).glob("[0-9][0-9]-*.ifc"))
+        models = [ifcopenshell.open(str(p)) for p in reversed(checkpoints)]
+        bad = sync(LAYOUTS, models, args.check)
     sys.exit(1 if bad else 0)
 
 

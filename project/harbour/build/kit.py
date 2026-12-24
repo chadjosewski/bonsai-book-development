@@ -51,7 +51,6 @@ MATERIALS_EXISTING = {
 MATERIALS_NEW = {
     "Screed": ("concrete", "Cement screed"),
     "XPS insulation": (None, "Extruded polystyrene, under the new ground slab"),
-    "Calcium silicate": (None, "Internal insulation boards on the existing brick"),
 }
 
 ENGINE = {"IfcWallType": "Bonsai.DumbLayer2", "IfcSlabType": "Bonsai.DumbLayer3", "IfcRampFlightType": "Bonsai.DumbLayer3",
@@ -59,7 +58,7 @@ ENGINE = {"IfcWallType": "Bonsai.DumbLayer2", "IfcSlabType": "Bonsai.DumbLayer3"
           "IfcMemberType": "Bonsai.DumbProfile", "IfcPlateType": "Bonsai.DumbLayer3"}
 PROFILE_MATERIAL = {"IfcMemberType": "Aluminium", "SB-150x300": "Steel", "CI-200": "Steel", "TM-100x250": "Timber",
                     "HEA-200": "Steel", "HEA-300": "Steel", "SC-200": "Steel",
-                    "HEB-200": "Steel", "SHS-120": "Steel"}
+                    "HEB-200": "Steel", "SHS-120": "Steel", "TR-40": "Steel", "TR-24": "Steel", "TN-72": "Steel"}
 
 
 # ---------------------------------------------------------------- lookups
@@ -144,7 +143,10 @@ def make_type(model, spec: D.Type, made_materials):
                                                                                  "Name": layer.material})
         ifcopenshell.api.material.assign_material(model, products=[element], type="IfcMaterialLayerSet", material=layer_set)
     elif spec.ifc_class in ("IfcColumnType", "IfcBeamType", "IfcMemberType"):
-        if len(spec.size) == 4:                      # an I-section: width, depth, web, flange
+        if len(spec.size) == 1:                      # a round bar: its diameter
+            profile = model.create_entity("IfcCircleProfileDef", ProfileType="AREA", ProfileName=spec.name,
+                                          Radius=spec.size[0] / 2)
+        elif len(spec.size) == 4:                    # an I-section: width, depth, web, flange
             width, depth, web, flange = spec.size
             profile = model.create_entity("IfcIShapeProfileDef", ProfileType="AREA", ProfileName=spec.name,
                                           OverallWidth=width, OverallDepth=depth, WebThickness=web,
@@ -297,7 +299,8 @@ def member(model, type_name, container, origin, rotation, length, name="Member",
     return element
 
 
-def plate(model, type_name, container, origin, rotation, width, height, name="Plate", predefined_type="CURTAIN_PANEL"):
+def plate(model, type_name, container, origin, rotation, width, height, name="Plate", predefined_type="CURTAIN_PANEL",
+          fall=0.0):
     """A layered plate as the Plate Tool draws it: a `width` x `height` outline from `origin`, its
     layers building up from the outline (POSITIVE), turned by `rotation`. Rotation (90, 0, 0)
     stands it up facing south, its layers to the south of `origin`; (90, 0, 90) faces it west,
@@ -311,14 +314,14 @@ def plate(model, type_name, container, origin, rotation, width, height, name="Pl
     usage.DirectionSense = "POSITIVE"
     body = ifcopenshell.api.geometry.add_slab_representation(
         model, context=context(model, "Body", "MODEL_VIEW"), depth=D.thickness(type_name),
-        direction_sense="POSITIVE", polyline=[(0.0, 0.0), (width, 0.0), (width, height), (0.0, height)])
+        direction_sense="POSITIVE", polyline=[(0.0, 0.0), (width, -fall), (width, height - fall), (0.0, height)])
     ifcopenshell.api.geometry.assign_representation(model, product=element, representation=body)
     _parametric(model, element, "Bonsai.DumbLayer3")
     return element
 
 
 def tilted_slab(model, type_name, container, origin, rotation, width, length, name="Slab", predefined_type=None,
-                direction_sense="POSITIVE"):
+                direction_sense="POSITIVE", shift=0.0):
     """A layered slab drawn flat as a `width` x `length` outline from `origin` and turned by
     `rotation` (X, Y, Z in degrees), as a roof plane or a ramp is made from the Slab Tool."""
     spec = D.TYPES_BY_NAME[type_name]
@@ -332,7 +335,7 @@ def tilted_slab(model, type_name, container, origin, rotation, width, length, na
     usage.DirectionSense = direction_sense
     body = ifcopenshell.api.geometry.add_slab_representation(
         model, context=context(model, "Body", "MODEL_VIEW"), depth=D.thickness(type_name),
-        direction_sense=direction_sense, polyline=[(0.0, 0.0), (width, 0.0), (width, length), (0.0, length)])
+        direction_sense=direction_sense, polyline=[(0.0, 0.0), (width, shift), (width, length + shift), (0.0, length)])
     ifcopenshell.api.geometry.assign_representation(model, product=element, representation=body)
     _parametric(model, element, "Bonsai.DumbLayer3")
     return element

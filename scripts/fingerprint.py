@@ -20,6 +20,7 @@ Licence: GPL-3.0-or-later.
 """
 import json
 import sys
+from decimal import Decimal
 
 import ifcopenshell
 import ifcopenshell.geom
@@ -99,16 +100,35 @@ def material(element):
     return mat.is_a()
 
 
+def round_volume(value):
+    # The same solid can mesh in a different triangle order after extraction.
+    # Remove summation noise at 1 mm³, then round decimal ties to even at
+    # the usual 0.001 m³. Keep the fingerprint's precision and exact comparison.
+    return float(round(Decimal(f"{value:.9f}"), ROUND))
+
+
 def geometry(element, settings):
     if not getattr(element, "Representation", None):
         return None
     try:
         shape = ifcopenshell.geom.create_shape(settings, element)
     except Exception as error:
+        # Closed polyline sweeps may not mesh; compare their defining geometry without IFC IDs.
+        reps = element.Representation.Representations
+        if len(reps) == 1 and len(reps[0].Items) == 1:
+            solid = reps[0].Items[0]
+            if solid.is_a() == "IfcSweptDiskSolid" and solid.Directrix.is_a("IfcPolyline"):
+                return {"unmeshed_swept_disk": {
+                    "representation": [reps[0].RepresentationIdentifier, reps[0].RepresentationType],
+                    "points": r([list(p.Coordinates) for p in solid.Directrix.Points]),
+                    "radius": r(solid.Radius), "inner_radius": r(solid.InnerRadius),
+                    "start": r(solid.StartParam), "end": r(solid.EndParam),
+                    "placement": r(P.get_local_placement(element.ObjectPlacement).tolist()),
+                }}
         return f"error: {error}"
     g = shape.geometry
     lo, hi = ifcopenshell.util.shape.get_bbox(ifcopenshell.util.shape.get_vertices(g))
-    return {"volume": r(ifcopenshell.util.shape.get_volume(g)), "bbox": r([list(lo), list(hi)])}
+    return {"volume": round_volume(ifcopenshell.util.shape.get_volume(g)), "bbox": r([list(lo), list(hi)])}
 
 
 def _items(representation):

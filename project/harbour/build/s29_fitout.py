@@ -105,6 +105,20 @@ def layouts():
     return out
 
 
+# First footprint vertex of each room in the issued apartment plans (levels 04 and 05).
+# Electrical fittings follow the boundary from this point.
+SET_OUT = {
+    "11": (0.785, 0.385), "12": (0.385, 10.6), "13": (3.05, 8.35), "14": (6.0, 8.45),
+    "15": (0.385, 16.015), "16": (7.95, 16.415), "21": (8.2, 0.385), "22": (16.2, 0.385),
+    "23": (8.2, 5.8), "24": (11.05, 4.05), "25": (16.45, 0.385), "31": (35.65, 0.385),
+    "32": (32.2, 0.385), "33": (37.05, 4.05), "34": (32.2, 5.8), "35": (24.2, 0.385),
+    "41": (47.615, 0.785), "42": (47.615, 6.2), "43": (44.95, 6.05), "44": (41.95, 8.4),
+    "45": (47.215, 16.415), "46": (43.55, 16.415), "51": (8.05, 12.75), "52": (11.05, 10.9),
+    "53": (12.55, 16.415), "54": (19.95, 16.415), "61": (32.0, 10.9), "62": (25.05, 12.75),
+    "63": (32.0, 16.415), "64": (20.0, 10.9),
+}
+
+
 def build(model):
     door_type = next(t for t in model.by_type("IfcDoorType") if t.Name == "DP-100-210")
     uniclass = next(c for c in model.by_type("IfcClassification") if c.Name == "Uniclass")
@@ -148,7 +162,9 @@ def build(model):
                 area = shape.intersection(floor).difference(walls)
                 area = max(getattr(area, "geoms", [area]), key=lambda g: g.area)
                 level, number = apartment.Name.split(".")
-                room = interiors._space(model, container, spec, f"{level}.{int(number)}{n}", room_name, area, height)
+                room_id = f"{int(number)}{n}"
+                room = interiors._space(model, container, spec, f"{level}.{room_id}", room_name, area, height,
+                                        start=SET_OUT[room_id])
                 ifcopenshell.api.classification.add_reference(model, products=[room], classification=uniclass,
                                                               identification=ROOM_CODES[room_name.rstrip(" 0123456789")][0],
                                                               name=ROOM_CODES[room_name.rstrip(" 0123456789")][1])
@@ -238,7 +254,7 @@ def _mark_new_doors(model):
         if door.Tag:
             prefix, number = door.Tag.rsplit("-D", 1)
             top[prefix] = max(top.get(prefix, 0), int(number))
-    new = [d for d in model.by_type("IfcDoor") if not d.Tag]
+    new = [d for d in model.by_type("IfcDoor") if not d.Tag and standard.status(d) != "DEMOLISH"]
     key = lambda d: tuple(ifcopenshell.util.placement.get_local_placement(d.ObjectPlacement)[[1, 0], 3].round(2))  # noqa: E731
     for door in sorted(new, key=lambda d: (standard.mark(d), *key(d), d.Name)):
         prefix = standard.mark(door)
