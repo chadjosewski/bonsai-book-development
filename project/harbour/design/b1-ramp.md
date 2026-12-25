@@ -1,6 +1,6 @@
 # B1 car park ramps: design note
 
-**Status:** layout approved by Chad on 2026-12-14, from his sketch of two ramps side by side (`D:\Bonsai_Book\v2\project_files\parking_garage_fixed_design_01.dxf`) and the review that followed. Replaces the single-lane proposal of the same morning. The brief carries the site changes; the model doesn't have the ramps yet (Chapter 48 builds them).
+**Status:** layout approved by Chad on 2026-12-14, from his sketch of two ramps side by side (`parking_garage_fixed_design_01.dxf`) and the review that followed. Replaces the single-lane proposal of the same morning. The brief carries the site changes; the model doesn't have the ramps yet (Chapter 48 builds them).
 
 **In short:** two ramps side by side along the basement's north wall, one in and one out, both at 15 %. Cars reach them from a public alley east of the plot, along a level driveway north of the warehouse. The ramps leave the basement through its east wall with 2.50 m of headroom under the podium's edge, so most of their length is an open cut in the yard, and B1 stays at −3.40. Separate in and out lanes meet the rule for a *Großgarage* (over 1000 m²) without traffic lights. B1 holds **21 spaces**, and five more stand at the surface beside the warehouse, off the alley.
 
