@@ -4,6 +4,7 @@ The bridge runs here with stand-in commands; the MCP server runs as its own proc
 client would start it, and the test talks to it over stdio like a client.
 """
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -37,7 +38,7 @@ def session(tmp_path, monkeypatch):
                 time.sleep(0.01)
         threading.Thread(target=pump, daemon=True).start()
         server = subprocess.Popen([sys.executable, str(SERVER)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                  text=True, env={"CCW_BRIDGE_FILE": str(bridge_file), "SYSTEMROOT": "C:\\Windows",
+                                  text=True, env={"CCW_BRIDGE_FILE": str(bridge_file), "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""),
                                                   "PATH": ""})
         counter = iter(range(1, 1000))
 
